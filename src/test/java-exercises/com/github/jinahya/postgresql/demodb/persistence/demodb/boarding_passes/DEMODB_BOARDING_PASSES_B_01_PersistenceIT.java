@@ -21,9 +21,9 @@ package com.github.jinahya.postgresql.demodb.persistence.demodb.boarding_passes;
  */
 
 import com.github.jinahya.postgresql.demodb.persistence.BoardingPass;
+import com.github.jinahya.postgresql.demodb.persistence.SegmentId_;
 import com.github.jinahya.postgresql.demodb.persistence.__Exercises_TestUtils;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedBoardingPass_;
-import com.github.jinahya.postgresql.demodb.persistence.mapped.SegmentId_;
 import jakarta.persistence.criteria.Nulls;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;

@@ -22,7 +22,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedFlight;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedTicket;
-import com.github.jinahya.postgresql.demodb.persistence.mapped.SegmentId;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;

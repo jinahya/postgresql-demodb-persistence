@@ -20,9 +20,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
  * #L%
  */
 
-import com.github.jinahya.postgresql.demodb.persistence.mapped.SegmentId;
-import com.github.jinahya.postgresql.demodb.persistence.mapped.SeatId;
-import com.github.jinahya.postgresql.demodb.persistence.mapped.SegmentId_;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import lombok.extern.slf4j.Slf4j;

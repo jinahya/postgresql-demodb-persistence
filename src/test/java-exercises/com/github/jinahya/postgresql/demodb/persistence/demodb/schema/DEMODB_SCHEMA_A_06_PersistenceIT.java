@@ -24,6 +24,7 @@ import com.github.jinahya.postgresql.demodb.persistence.BoardingPass;
 import com.github.jinahya.postgresql.demodb.persistence.BoardingPass_;
 import com.github.jinahya.postgresql.demodb.persistence.Flight;
 import com.github.jinahya.postgresql.demodb.persistence.Segment;
+import com.github.jinahya.postgresql.demodb.persistence.SegmentId_;
 import com.github.jinahya.postgresql.demodb.persistence.Segment_;
 import com.github.jinahya.postgresql.demodb.persistence.Ticket;
 import com.github.jinahya.postgresql.demodb.persistence.__Exercises_TestUtils;
@@ -31,7 +32,6 @@ import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedBoardingPas
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedFlight.FlightStatus;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedFlight_;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedSegment_;
-import com.github.jinahya.postgresql.demodb.persistence.mapped.SegmentId_;
 import jakarta.persistence.criteria.JoinType;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;

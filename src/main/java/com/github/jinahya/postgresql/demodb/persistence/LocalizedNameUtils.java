@@ -1,4 +1,4 @@
-package com.github.jinahya.postgresql.demodb.persistence.mapped;
+package com.github.jinahya.postgresql.demodb.persistence;
 
 /*-
  * #%L
@@ -45,7 +45,7 @@ import java.util.regex.Pattern;
  *
  * @author Jin Kwon &lt;onacit_at_gmail.com&gt;
  */
-final class LocalizedNameUtils {
+public final class LocalizedNameUtils {
 
     /**
      * The regular expression which a language matches: an ISO 639-1 code, two letters in lower
@@ -70,7 +70,7 @@ final class LocalizedNameUtils {
      * @throws IllegalArgumentException if {@code language} does not match
      *                                  {@link #REGEXP_LANGUAGE}.
      */
-    static String requireValidLanguage(final String language) {
+    public static String requireValidLanguage(final String language) {
         Objects.requireNonNull(language, "language is null");
         if (!PATTERN_LANGUAGE.matcher(language).matches()) {
             throw new IllegalArgumentException("invalid language " + language);
@@ -91,7 +91,7 @@ final class LocalizedNameUtils {
      *                                  {@link #REGEXP_LANGUAGE}.
      * @see #requireValidLanguage(String)
      */
-    static String language(final Locale locale) {
+    public static String language(final Locale locale) {
         Objects.requireNonNull(locale, "locale is null");
         return requireValidLanguage(locale.getLanguage());
     }
@@ -104,7 +104,7 @@ final class LocalizedNameUtils {
      * @throws NullPointerException     if {@code name} is {@code null}.
      * @throws IllegalArgumentException if {@code name} is blank.
      */
-    static String requireValidName(final String name) {
+    public static String requireValidName(final String name) {
         Objects.requireNonNull(name, "name is null");
         if (name.isBlank()) {
             throw new IllegalArgumentException("name is blank");
@@ -123,7 +123,7 @@ final class LocalizedNameUtils {
      * @throws IllegalArgumentException if {@code language} does not match
      *                                  {@link #REGEXP_LANGUAGE}.
      */
-    static String get(final JsonObject names, final String language) {
+    public static String get(final JsonObject names, final String language) {
         requireValidLanguage(language);
         return Optional.ofNullable(names).map(v -> v.getString(language, null)).orElse(null);
     }
@@ -140,7 +140,7 @@ final class LocalizedNameUtils {
      * @throws IllegalArgumentException if {@code language} does not match
      *                                  {@link #REGEXP_LANGUAGE}, or {@code name} is blank.
      */
-    static JsonObject set(final JsonObject names, final String language, final String name) {
+    public static JsonObject set(final JsonObject names, final String language, final String name) {
         requireValidLanguage(language);
         return builder(names).add(language, requireValidName(name)).build();
     }
@@ -156,7 +156,7 @@ final class LocalizedNameUtils {
      * @throws IllegalArgumentException if {@code language} does not match
      *                                  {@link #REGEXP_LANGUAGE}.
      */
-    static JsonObject remove(final JsonObject names, final String language) {
+    public static JsonObject remove(final JsonObject names, final String language) {
         requireValidLanguage(language);
         return builder(names).remove(language).build();
     }

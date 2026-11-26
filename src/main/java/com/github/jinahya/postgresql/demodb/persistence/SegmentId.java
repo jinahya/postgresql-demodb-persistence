@@ -1,4 +1,4 @@
-package com.github.jinahya.postgresql.demodb.persistence.mapped;
+package com.github.jinahya.postgresql.demodb.persistence;
 
 /*-
  * #%L
@@ -20,6 +20,10 @@ package com.github.jinahya.postgresql.demodb.persistence.mapped;
  * #L%
  */
 
+import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedBoardingPass;
+import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedFlight;
+import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedSegment;
+import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedTicket;
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;

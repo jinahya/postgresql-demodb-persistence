@@ -21,10 +21,10 @@ package com.github.jinahya.postgresql.demodb.persistence.demodb.seats;
  */
 
 import com.github.jinahya.postgresql.demodb.persistence.Seat;
+import com.github.jinahya.postgresql.demodb.persistence.SeatId_;
 import com.github.jinahya.postgresql.demodb.persistence.__Exercises_TestUtils;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedSeat.FareConditions;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedSeat_;
-import com.github.jinahya.postgresql.demodb.persistence.mapped.SeatId_;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

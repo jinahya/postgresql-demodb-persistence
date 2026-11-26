@@ -20,7 +20,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
  * #L%
  */
 
-import com.github.jinahya.postgresql.demodb.persistence.mapped.SegmentId;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedBoardingPass;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedSegment;
 

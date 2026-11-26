@@ -21,9 +21,9 @@ package com.github.jinahya.postgresql.demodb.persistence.demodb.routes;
  */
 
 import com.github.jinahya.postgresql.demodb.persistence.Route;
+import com.github.jinahya.postgresql.demodb.persistence.RouteId_;
 import com.github.jinahya.postgresql.demodb.persistence.__Exercises_TestUtils;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedRoute_;
-import com.github.jinahya.postgresql.demodb.persistence.mapped.RouteId_;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

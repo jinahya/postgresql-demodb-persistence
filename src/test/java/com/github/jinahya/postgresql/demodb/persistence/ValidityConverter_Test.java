@@ -1,4 +1,4 @@
-package com.github.jinahya.postgresql.demodb.persistence.mapped;
+package com.github.jinahya.postgresql.demodb.persistence;
 
 /*-
  * #%L
@@ -20,7 +20,7 @@ package com.github.jinahya.postgresql.demodb.persistence.mapped;
  * #L%
  */
 
-import com.github.jinahya.postgresql.demodb.persistence.mapped.RouteId.ValidityConverter;
+import com.github.jinahya.postgresql.demodb.persistence.RouteId.ValidityConverter;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;

@@ -22,6 +22,9 @@ package com.github.jinahya.postgresql.demodb.persistence.mapped;
 
 import com.github.jinahya.persistence.more.converter.jakartajson.JsonpAttributeConverter;
 import com.github.jinahya.persistence.more.converter.javatime.ZoneIdStringAttributeConverter;
+import com.github.jinahya.postgresql.demodb.persistence.LocalizedNameMapAttributeConverter;
+import com.github.jinahya.postgresql.demodb.persistence.LocalizedNameUtils;
+import com.github.jinahya.postgresql.demodb.persistence.PointAttributeConverter;
 import jakarta.json.JsonObject;
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;

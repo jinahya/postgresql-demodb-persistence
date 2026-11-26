@@ -29,8 +29,8 @@
     <!--    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>-->
     <provider>${persistence-unit.provider}</provider>
     <class>com.github.jinahya.persistence.more.converter.jakartajson.JsonpAttributeConverter$OfString$OfJsonObject</class>
-    <class>com.github.jinahya.postgresql.demodb.persistence.mapped.PointAttributeConverter</class>
-    <class>com.github.jinahya.postgresql.demodb.persistence.mapped.RouteId$ValidityConverter</class>
+    <class>com.github.jinahya.postgresql.demodb.persistence.PointAttributeConverter</class>
+    <class>com.github.jinahya.postgresql.demodb.persistence.RouteId$ValidityConverter</class>
     <class>com.github.jinahya.persistence.more.converter.javatime.ZoneIdStringAttributeConverter</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.AirplaneData</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.AirportData</class>
@@ -38,7 +38,7 @@
     <class>com.github.jinahya.postgresql.demodb.persistence.Ticket</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.Flight</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.Route</class>
-    <class>com.github.jinahya.postgresql.demodb.persistence.mapped.RouteId</class>
+    <class>com.github.jinahya.postgresql.demodb.persistence.RouteId</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.Seat</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.Segment</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.BoardingPass</class>
@@ -73,8 +73,8 @@
     <!--    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>-->
     <provider>${persistence-unit.provider}</provider>
     <class>com.github.jinahya.persistence.more.converter.jakartajson.JsonpAttributeConverter$OfString$OfJsonObject</class>
-    <class>com.github.jinahya.postgresql.demodb.persistence.mapped.PointAttributeConverter</class>
-    <class>com.github.jinahya.postgresql.demodb.persistence.mapped.RouteId$ValidityConverter</class>
+    <class>com.github.jinahya.postgresql.demodb.persistence.PointAttributeConverter</class>
+    <class>com.github.jinahya.postgresql.demodb.persistence.RouteId$ValidityConverter</class>
     <class>com.github.jinahya.persistence.more.converter.javatime.ZoneIdStringAttributeConverter</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.AirplaneData</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.AirportData</class>
@@ -82,7 +82,7 @@
     <class>com.github.jinahya.postgresql.demodb.persistence.Ticket</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.Flight</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.Route</class>
-    <class>com.github.jinahya.postgresql.demodb.persistence.mapped.RouteId</class>
+    <class>com.github.jinahya.postgresql.demodb.persistence.RouteId</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.Seat</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.Segment</class>
     <class>com.github.jinahya.postgresql.demodb.persistence.BoardingPass</class>

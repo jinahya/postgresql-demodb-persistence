@@ -1,4 +1,4 @@
-package com.github.jinahya.postgresql.demodb.persistence.mapped;
+package com.github.jinahya.postgresql.demodb.persistence;
 
 /*-
  * #%L

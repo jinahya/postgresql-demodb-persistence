@@ -21,6 +21,7 @@ package com.github.jinahya.postgresql.demodb.persistence.mapped;
  */
 
 import com.github.jinahya.persistence.more.converter.javatime.ZoneIdStringAttributeConverter;
+import com.github.jinahya.postgresql.demodb.persistence.PointAttributeConverter;
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;

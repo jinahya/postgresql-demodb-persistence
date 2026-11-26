@@ -1,4 +1,4 @@
-package com.github.jinahya.postgresql.demodb.persistence.mapped;
+package com.github.jinahya.postgresql.demodb.persistence;
 
 /*-
  * #%L
@@ -20,6 +20,8 @@ package com.github.jinahya.postgresql.demodb.persistence.mapped;
  * #L%
  */
 
+import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedAirport;
+import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedAirportData;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 

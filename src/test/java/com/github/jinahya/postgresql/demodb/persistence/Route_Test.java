@@ -21,7 +21,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
  */
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedRoute;
-import com.github.jinahya.postgresql.demodb.persistence.mapped.RouteId;
 import lombok.extern.slf4j.Slf4j;
 
 import nl.jqno.equalsverifier.Warning;

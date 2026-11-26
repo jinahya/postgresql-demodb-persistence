@@ -20,6 +20,7 @@ package com.github.jinahya.postgresql.demodb.persistence.mapped;
  * #L%
  */
 
+import com.github.jinahya.postgresql.demodb.persistence.SegmentId;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedSeat.FareConditions;
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;

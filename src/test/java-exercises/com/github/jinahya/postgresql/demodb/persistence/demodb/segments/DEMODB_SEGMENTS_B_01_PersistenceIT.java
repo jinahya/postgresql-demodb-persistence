@@ -21,10 +21,10 @@ package com.github.jinahya.postgresql.demodb.persistence.demodb.segments;
  */
 
 import com.github.jinahya.postgresql.demodb.persistence.Segment;
+import com.github.jinahya.postgresql.demodb.persistence.SegmentId_;
 import com.github.jinahya.postgresql.demodb.persistence.__Exercises_TestUtils;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedSeat.FareConditions;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedSegment_;
-import com.github.jinahya.postgresql.demodb.persistence.mapped.SegmentId_;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
