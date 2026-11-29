@@ -17,10 +17,6 @@
   <description>Persistence for the PostgreSQL Demonstration Database</description>
   <url>https://github.com/jinahya/${project.artifactId}</url>
   <inceptionYear>2026</inceptionYear>
-  <organization>
-    <name>Jinahya, Inc.</name>
-    <url>https://jinahya.com</url>
-  </organization>
 
   <developers>
     <developer>
