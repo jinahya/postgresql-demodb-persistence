@@ -105,8 +105,7 @@ FROM routes
 SELECT departure_airport, COUNT(DISTINCT route_no) AS routes
 FROM routes
 GROUP BY departure_airport
-ORDER BY routes DESC, departure_airport ASC
-LIMIT 5
+ORDER BY routes DESC, departure_airport ASC LIMIT 5
 ;
 
 -- a pair of airports flown one way only.
@@ -135,8 +134,7 @@ WHERE NOT EXISTS (SELECT 1
 SELECT airplane_code, COUNT(DISTINCT route_no) AS routes
 FROM routes
 GROUP BY airplane_code
-ORDER BY routes DESC, airplane_code ASC
-LIMIT 5
+ORDER BY routes DESC, airplane_code ASC LIMIT 5
 ;
 
 
@@ -191,5 +189,5 @@ FROM routes
 SELECT route_no, validity, duration
 FROM routes
 WHERE duration <= INTERVAL '0'
-   OR EXTRACT(SECOND FROM duration) <> 0
+   OR EXTRACT (SECOND FROM duration) <> 0
 ;

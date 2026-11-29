@@ -39,8 +39,8 @@ SELECT TO_CHAR(f.scheduled_departure AT TIME ZONE 'UTC', 'YYYY-MM') AS month,
        COUNT(*)                                  AS segments,
        SUM(s.price)                              AS revenue
 FROM segments s
-         JOIN flights f
-              ON f.flight_id = s.flight_id
+    JOIN flights f
+ON f.flight_id = s.flight_id
 GROUP BY month
 ORDER BY month
 ;
@@ -63,14 +63,14 @@ ORDER BY month
 SELECT a.airport_code, a.airport_name, COUNT(*) AS boarded
 FROM boarding_passes bp
          JOIN flights f ON f.flight_id = bp.flight_id
-         JOIN routes r ON r.route_no = f.route_no AND r.validity @> f.scheduled_departure
+         JOIN routes r ON r.route_no = f.route_no AND r.validity @ > f.scheduled_departure
          JOIN airports a ON a.airport_code = r.departure_airport
 WHERE f.scheduled_departure >= TIMESTAMPTZ '2025-10-01 00:00:00+00'
   AND f.scheduled_departure < TIMESTAMPTZ '2025-10-08 00:00:00+00'
   AND bp.boarding_no IS NOT NULL
 GROUP BY a.airport_code, a.airport_name
 ORDER BY boarded DESC, a.airport_code
-LIMIT 10
+    LIMIT 10
 ;
 
 -- ------------------------------------------------------------------------------ DEMODB_SCHEMA_I_03
@@ -89,7 +89,7 @@ LIMIT 10
 SELECT a.airplane_code, a.model, SUM(s.price) AS revenue
 FROM segments s
          JOIN flights f ON f.flight_id = s.flight_id
-         JOIN routes r ON r.route_no = f.route_no AND r.validity @> f.scheduled_departure
+         JOIN routes r ON r.route_no = f.route_no AND r.validity @ > f.scheduled_departure
          JOIN airplanes a ON a.airplane_code = r.airplane_code
 GROUP BY a.airplane_code, a.model
 ORDER BY revenue DESC, a.airplane_code
@@ -114,8 +114,7 @@ SELECT a.country, COUNT(*) AS arrivals
 FROM timetable t
          JOIN airports a ON a.airport_code = t.arrival_airport
 GROUP BY a.country
-ORDER BY arrivals DESC, a.country
-LIMIT 10
+ORDER BY arrivals DESC, a.country LIMIT 10
 ;
 
 -- ------------------------------------------------------------------------------ DEMODB_SCHEMA_I_05
@@ -153,7 +152,7 @@ FROM flights f
 WHERE NOT EXISTS (SELECT 1
                   FROM routes r
                   WHERE r.route_no = f.route_no
-                    AND r.validity @> f.scheduled_departure)
+                    AND r.validity @ > f.scheduled_departure)
 ORDER BY f.scheduled_departure, f.flight_id
 ;
 
@@ -193,10 +192,8 @@ SELECT a.airplane_code,
        a.model,
        a.range,
        a.speed,
-       COUNT(s.seat_no)                                                 AS seats,
-       COUNT(s.seat_no) FILTER (WHERE s.fare_conditions = 'Economy')  AS economy,
-       COUNT(s.seat_no) FILTER (WHERE s.fare_conditions = 'Comfort')  AS comfort,
-       COUNT(s.seat_no) FILTER (WHERE s.fare_conditions = 'Business') AS business
+       COUNT(s.seat_no) AS seats,
+       COUNT(s.seat_no)    FILTER (WHERE s.fare_conditions = 'Economy')  AS economy, COUNT(s.seat_no) FILTER (WHERE s.fare_conditions = 'Comfort')  AS comfort, COUNT(s.seat_no) FILTER (WHERE s.fare_conditions = 'Business') AS business
 FROM airplanes a
          LEFT JOIN seats s ON s.airplane_code = a.airplane_code
 GROUP BY a.airplane_code, a.model, a.range, a.speed

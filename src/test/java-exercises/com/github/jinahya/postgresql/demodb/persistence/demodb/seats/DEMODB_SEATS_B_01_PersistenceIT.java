@@ -76,7 +76,7 @@ class DEMODB_SEATS_B_01_PersistenceIT {
             final var id = s.get(MappedSeat_.id);
             cq.select(s)
                     .where(cb.equal(id.get(SeatId_.airplaneCode), "32N"),
-                           cb.equal(s.get(MappedSeat_.fareConditions), FareConditions.BUSINESS))
+                            cb.equal(s.get(MappedSeat_.fareConditions), FareConditions.BUSINESS))
                     .orderBy(cb.asc(id.get(SeatId_.seatNo)));
             return em.createQuery(cq)
                     .getResultList();

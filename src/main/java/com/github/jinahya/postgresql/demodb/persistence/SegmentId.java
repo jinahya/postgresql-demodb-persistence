@@ -110,9 +110,9 @@ public class SegmentId {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "ticketNo=" + ticketNo +
-               ",flightId=" + flightId +
-               '}';
+                "ticketNo=" + ticketNo +
+                ",flightId=" + flightId +
+                '}';
     }
 
     /**
@@ -121,10 +121,10 @@ public class SegmentId {
      * @param obj {@inheritDoc}
      * @return {@inheritDoc}
      * @implSpec Equality is by {@value #ATTRIBUTE_NAME_TICKET_NO} and
-     *         {@value #ATTRIBUTE_NAME_FLIGHT_ID}.
+     * {@value #ATTRIBUTE_NAME_FLIGHT_ID}.
      * @implNote The class is the identifier of both {@link MappedSegment} and
-     *         {@link MappedBoardingPass}, for the {@code boarding_passes} key is the
-     *         {@code segments} key it references.
+     * {@link MappedBoardingPass}, for the {@code boarding_passes} key is the
+     * {@code segments} key it references.
      */
     @Override
     public final boolean equals(final Object obj) {
@@ -132,7 +132,7 @@ public class SegmentId {
             return false;
         }
         return Objects.equals(getTicketNo(), that.getTicketNo())
-               && Objects.equals(getFlightId(), that.getFlightId());
+                && Objects.equals(getFlightId(), that.getFlightId());
     }
 
     /**
@@ -140,7 +140,7 @@ public class SegmentId {
      *
      * @return {@inheritDoc}
      * @implSpec The hash is over {@value #ATTRIBUTE_NAME_TICKET_NO} and
-     *         {@value #ATTRIBUTE_NAME_FLIGHT_ID}, consistent with {@link #equals(Object)}.
+     * {@value #ATTRIBUTE_NAME_FLIGHT_ID}, consistent with {@link #equals(Object)}.
      */
     @Override
     public final int hashCode() {

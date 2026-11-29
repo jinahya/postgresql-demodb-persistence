@@ -59,13 +59,13 @@ class DEMODB_BOARDING_PASSES_B_03_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(BoardingPass::getTicketNo,
-                            BoardingPass::getFlightId,
-                            BoardingPass::getSeatNo,
-                            BoardingPass::getBoardingNo,
-                            BoardingPass::getBoardingTime)
+                        BoardingPass::getFlightId,
+                        BoardingPass::getSeatNo,
+                        BoardingPass::getBoardingNo,
+                        BoardingPass::getBoardingTime)
                 .containsExactly(
                         tuple("0005432000000", 108, "39F", 343,
-                              Instant.parse("2025-10-01T14:35:05.617326Z")));
+                                Instant.parse("2025-10-01T14:35:05.617326Z")));
     }
 
     @Test
@@ -84,13 +84,13 @@ class DEMODB_BOARDING_PASSES_B_03_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(BoardingPass::getTicketNo,
-                            BoardingPass::getFlightId,
-                            BoardingPass::getSeatNo,
-                            BoardingPass::getBoardingNo,
-                            BoardingPass::getBoardingTime)
+                        BoardingPass::getFlightId,
+                        BoardingPass::getSeatNo,
+                        BoardingPass::getBoardingNo,
+                        BoardingPass::getBoardingTime)
                 .containsExactly(
                         tuple("0005432000000", 108, "39F", 343,
-                              Instant.parse("2025-10-01T14:35:05.617326Z")));
+                                Instant.parse("2025-10-01T14:35:05.617326Z")));
     }
 
 }

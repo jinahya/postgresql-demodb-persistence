@@ -157,11 +157,11 @@ public abstract class MappedBoardingPass {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "id=" + id +
-               ",seatNo=" + seatNo +
-               ",boardingNo=" + boardingNo +
-               ",boardingTime=" + boardingTime +
-               '}';
+                "id=" + id +
+                ",seatNo=" + seatNo +
+                ",boardingNo=" + boardingNo +
+                ",boardingTime=" + boardingTime +
+                '}';
     }
 
     /**
@@ -216,7 +216,7 @@ public abstract class MappedBoardingPass {
      * Returns the {@value SegmentId#ATTRIBUTE_NAME_TICKET_NO} of the identifier.
      *
      * @return the {@value SegmentId#ATTRIBUTE_NAME_TICKET_NO} of the identifier;
-     *         {@code null} when the identifier is {@code null}.
+     * {@code null} when the identifier is {@code null}.
      */
     public String getTicketNo() {
         return Optional.ofNullable(getId())
@@ -230,7 +230,7 @@ public abstract class MappedBoardingPass {
      * Returns the {@value SegmentId#ATTRIBUTE_NAME_FLIGHT_ID} of the identifier.
      *
      * @return the {@value SegmentId#ATTRIBUTE_NAME_FLIGHT_ID} of the identifier;
-     *         {@code null} when the identifier is {@code null}.
+     * {@code null} when the identifier is {@code null}.
      */
     public Integer getFlightId() {
         return Optional.ofNullable(getId())

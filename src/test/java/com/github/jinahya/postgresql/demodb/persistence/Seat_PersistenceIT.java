@@ -46,9 +46,9 @@ class Seat_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param instance {@inheritDoc}
+     * @param instance             {@inheritDoc}
      * @implNote The airplane, a lazy association over the identifier, resolves to the
-     *         airplane of the code.
+     * airplane of the code.
      */
     @Override
     protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,

@@ -54,10 +54,11 @@ ORDER BY a.airplane_code
 --  35X           | Airbus A350F            |       0
 --  76F           | Boeing 767-300F         |       0
 -- (10 rows)
-SELECT a.airplane_code, a.model ->> 'en' AS model, COUNT(f.flight_id) AS flights
+SELECT a.airplane_code, a.model ->> 'en' AS model, COUNT (f.flight_id) AS flights
 FROM airplanes_data a
-         LEFT JOIN routes r ON r.airplane_code = a.airplane_code
-         LEFT JOIN flights f ON f.route_no = r.route_no AND r.validity @> f.scheduled_departure
+    LEFT JOIN routes r
+ON r.airplane_code = a.airplane_code
+    LEFT JOIN flights f ON f.route_no = r.route_no AND r.validity @> f.scheduled_departure
 GROUP BY a.airplane_code, a.model
 ORDER BY flights DESC, a.airplane_code
 ;

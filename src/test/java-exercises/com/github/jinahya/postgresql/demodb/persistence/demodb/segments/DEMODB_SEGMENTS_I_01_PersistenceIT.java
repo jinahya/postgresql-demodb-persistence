@@ -62,11 +62,11 @@ class DEMODB_SEGMENTS_I_01_PersistenceIT {
                 .extracting(r -> r[0], r -> r[1], r -> ((Number) r[2]).doubleValue(), r -> r[3])
                 .containsExactly(
                         tuple(FareConditions.BUSINESS, new BigDecimal("3500.00"), 11826.86,
-                              new BigDecimal("119500.00")),
+                                new BigDecimal("119500.00")),
                         tuple(FareConditions.COMFORT, new BigDecimal("2275.00"), 6422.43,
-                              new BigDecimal("65325.00")),
+                                new BigDecimal("65325.00")),
                         tuple(FareConditions.ECONOMY, new BigDecimal("1750.00"), 5492.63,
-                              new BigDecimal("59750.00")));
+                                new BigDecimal("59750.00")));
     }
 
     @Test
@@ -78,7 +78,7 @@ class DEMODB_SEGMENTS_I_01_PersistenceIT {
             final var fareConditions = s.get(MappedSegment_.fareConditions);
             final var price = s.get(MappedSegment_.price);
             cq.select(cb.array(fareConditions, cb.min(price), cb.round(cb.avg(price), 2),
-                               cb.max(price)))
+                            cb.max(price)))
                     .groupBy(fareConditions)
                     .orderBy(cb.asc(fareConditions));
             return em.createQuery(cq)
@@ -90,11 +90,11 @@ class DEMODB_SEGMENTS_I_01_PersistenceIT {
                 .extracting(r -> r[0], r -> r[1], r -> ((Number) r[2]).doubleValue(), r -> r[3])
                 .containsExactly(
                         tuple(FareConditions.BUSINESS, new BigDecimal("3500.00"), 11826.86,
-                              new BigDecimal("119500.00")),
+                                new BigDecimal("119500.00")),
                         tuple(FareConditions.COMFORT, new BigDecimal("2275.00"), 6422.43,
-                              new BigDecimal("65325.00")),
+                                new BigDecimal("65325.00")),
                         tuple(FareConditions.ECONOMY, new BigDecimal("1750.00"), 5492.63,
-                              new BigDecimal("59750.00")));
+                                new BigDecimal("59750.00")));
     }
 
 }

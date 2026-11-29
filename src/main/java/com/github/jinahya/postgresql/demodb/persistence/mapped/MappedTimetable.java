@@ -360,21 +360,21 @@ public abstract class MappedTimetable {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "flightId=" + flightId +
-               ",routeNo=" + routeNo +
-               ",departureAirport=" + departureAirport +
-               ",arrivalAirport=" + arrivalAirport +
-               ",status=" + status +
-               ",airplaneCode=" + airplaneCode +
-               ",scheduledDeparture=" + scheduledDeparture +
-               ",scheduledDepartureLocal=" + scheduledDepartureLocal +
-               ",actualDeparture=" + actualDeparture +
-               ",actualDepartureLocal=" + actualDepartureLocal +
-               ",scheduledArrival=" + scheduledArrival +
-               ",scheduledArrivalLocal=" + scheduledArrivalLocal +
-               ",actualArrival=" + actualArrival +
-               ",actualArrivalLocal=" + actualArrivalLocal +
-               '}';
+                "flightId=" + flightId +
+                ",routeNo=" + routeNo +
+                ",departureAirport=" + departureAirport +
+                ",arrivalAirport=" + arrivalAirport +
+                ",status=" + status +
+                ",airplaneCode=" + airplaneCode +
+                ",scheduledDeparture=" + scheduledDeparture +
+                ",scheduledDepartureLocal=" + scheduledDepartureLocal +
+                ",actualDeparture=" + actualDeparture +
+                ",actualDepartureLocal=" + actualDepartureLocal +
+                ",scheduledArrival=" + scheduledArrival +
+                ",scheduledArrivalLocal=" + scheduledArrivalLocal +
+                ",actualArrival=" + actualArrival +
+                ",actualArrivalLocal=" + actualArrivalLocal +
+                '}';
     }
 
     /**
@@ -383,7 +383,7 @@ public abstract class MappedTimetable {
      * @param obj {@inheritDoc}
      * @return {@inheritDoc}
      * @implSpec Equality is by the {@link Id @Id} attribute,
-     *         {@value #ATTRIBUTE_NAME_FLIGHT_ID}, alone.
+     * {@value #ATTRIBUTE_NAME_FLIGHT_ID}, alone.
      */
     @Override
     public final boolean equals(final Object obj) {
@@ -398,7 +398,7 @@ public abstract class MappedTimetable {
      *
      * @return {@inheritDoc}
      * @implSpec The hash is over the {@link Id @Id} attribute, consistent with
-     *         {@link #equals(Object)}.
+     * {@link #equals(Object)}.
      */
     @Override
     public final int hashCode() {

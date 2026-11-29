@@ -61,9 +61,9 @@ class DEMODB_AIRPORTS_B_02_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Airport::getAirportCode,
-                            Airport::getAirportName,
-                            Airport::getCity,
-                            Airport::getCountry)
+                        Airport::getAirportName,
+                        Airport::getCity,
+                        Airport::getCountry)
                 .containsExactly(
                         tuple("BKA", "Bykovo", "Moscow", "Russia"),
                         tuple("DME", "Domodedovo", "Moscow", "Russia"),
@@ -87,9 +87,9 @@ class DEMODB_AIRPORTS_B_02_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Airport::getAirportCode,
-                            Airport::getAirportName,
-                            Airport::getCity,
-                            Airport::getCountry)
+                        Airport::getAirportName,
+                        Airport::getCity,
+                        Airport::getCountry)
                 .containsExactly(
                         tuple("BKA", "Bykovo", "Moscow", "Russia"),
                         tuple("DME", "Domodedovo", "Moscow", "Russia"),

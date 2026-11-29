@@ -49,7 +49,7 @@ public final class ___Persistence_TestUtils {
      * @param <T>                  the type of the entity.
      * @param <R>                  the type of the result.
      * @return the result of the {@code function}; {@code null} when no row is selected, the
-     *         {@code function} not applied.
+     * {@code function} not applied.
      */
     public static <T, R> R selectRandomEntityInstance(
             final EntityManagerFactory entityManagerFactory,

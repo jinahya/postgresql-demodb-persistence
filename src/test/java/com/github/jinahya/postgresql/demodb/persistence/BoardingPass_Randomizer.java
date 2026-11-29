@@ -22,7 +22,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
 
 import com.github.jinahya.object.randomizer.PodamObjectRandomizer;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedBoardingPass;
-
 import uk.co.jemos.podam.api.ClassInfoStrategy;
 import uk.co.jemos.podam.api.DataProviderStrategy;
 import uk.co.jemos.podam.api.PodamFactory;
@@ -69,7 +68,7 @@ class BoardingPass_Randomizer
         final var instance = super.get();
         instance.setSeatNo(__Random_TestUtils.seatNo());
         instance.setBoardingNo(ThreadLocalRandom.current()
-                                       .nextBoolean() ? __Random_TestUtils.positiveInt() : null);
+                .nextBoolean() ? __Random_TestUtils.positiveInt() : null);
         instance.setBoardingTime(
                 ThreadLocalRandom.current().nextBoolean() ? __Random_TestUtils.instant() : null);
         return instance;

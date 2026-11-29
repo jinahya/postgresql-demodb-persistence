@@ -65,8 +65,8 @@ class DEMODB_TICKETS_A_01_PersistenceIT {
             final var o = cq.from(Ticket.class);
             final var r = o.join(Ticket.class);
             r.on(cb.equal(r.get(Ticket_.booking), o.get(Ticket_.booking)),
-                 cb.equal(r.get(MappedTicket_.passengerId), o.get(MappedTicket_.passengerId)),
-                 cb.isFalse(r.get(MappedTicket_.outbound)));
+                    cb.equal(r.get(MappedTicket_.passengerId), o.get(MappedTicket_.passengerId)),
+                    cb.isFalse(r.get(MappedTicket_.outbound)));
             cq.select(cb.count(o))
                     .where(cb.isTrue(o.get(MappedTicket_.outbound)));
             return em.createQuery(cq)

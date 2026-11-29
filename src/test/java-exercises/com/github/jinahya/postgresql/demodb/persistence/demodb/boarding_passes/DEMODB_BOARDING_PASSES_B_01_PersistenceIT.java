@@ -63,30 +63,30 @@ class DEMODB_BOARDING_PASSES_B_01_PersistenceIT {
                 .hasSize(48)
                 .allSatisfy(e -> assertThat(e.getFlightId()).isEqualTo(1))
                 .extracting(BoardingPass::getTicketNo,
-                            BoardingPass::getSeatNo,
-                            BoardingPass::getBoardingNo,
-                            BoardingPass::getBoardingTime)
+                        BoardingPass::getSeatNo,
+                        BoardingPass::getBoardingNo,
+                        BoardingPass::getBoardingTime)
                 .startsWith(
                         tuple("0005432486526", "24A", 1,
-                              Instant.parse("2025-09-30T23:32:30.846267Z")),
+                                Instant.parse("2025-09-30T23:32:30.846267Z")),
                         tuple("0005432803911", "13C", 2,
-                              Instant.parse("2025-09-30T23:33:02.37625Z")),
+                                Instant.parse("2025-09-30T23:33:02.37625Z")),
                         tuple("0005432498784", "14B", 3,
-                              Instant.parse("2025-09-30T23:33:33.290931Z")),
+                                Instant.parse("2025-09-30T23:33:33.290931Z")),
                         tuple("0005432803924", "20A", 4,
-                              Instant.parse("2025-09-30T23:34:21.750622Z")),
+                                Instant.parse("2025-09-30T23:34:21.750622Z")),
                         tuple("0005432533210", "29D", 5,
-                              Instant.parse("2025-09-30T23:34:23.70731Z")),
+                                Instant.parse("2025-09-30T23:34:23.70731Z")),
                         tuple("0005432821450", "24D", 6,
-                              Instant.parse("2025-09-30T23:34:34.584991Z")),
+                                Instant.parse("2025-09-30T23:34:34.584991Z")),
                         tuple("0005432099637", "28D", 7,
-                              Instant.parse("2025-09-30T23:34:38.218385Z")),
+                                Instant.parse("2025-09-30T23:34:38.218385Z")),
                         tuple("0005432175472", "9B", 8,
-                              Instant.parse("2025-09-30T23:34:48.710511Z")),
+                                Instant.parse("2025-09-30T23:34:48.710511Z")),
                         tuple("0005432928358", "20E", 9,
-                              Instant.parse("2025-09-30T23:35:28.204127Z")),
+                                Instant.parse("2025-09-30T23:35:28.204127Z")),
                         tuple("0005432229264", "27B", 10,
-                              Instant.parse("2025-09-30T23:35:53.553426Z")));
+                                Instant.parse("2025-09-30T23:35:53.553426Z")));
     }
 
     @Test
@@ -99,7 +99,7 @@ class DEMODB_BOARDING_PASSES_B_01_PersistenceIT {
             cq.select(bp)
                     .where(cb.equal(id.get(SegmentId_.flightId), 1))
                     .orderBy(cb.asc(bp.get(MappedBoardingPass_.boardingNo), Nulls.LAST),
-                             cb.asc(id.get(SegmentId_.ticketNo)));
+                            cb.asc(id.get(SegmentId_.ticketNo)));
             return em.createQuery(cq)
                     .getResultList();
         });
@@ -109,30 +109,30 @@ class DEMODB_BOARDING_PASSES_B_01_PersistenceIT {
                 .hasSize(48)
                 .allSatisfy(e -> assertThat(e.getFlightId()).isEqualTo(1))
                 .extracting(BoardingPass::getTicketNo,
-                            BoardingPass::getSeatNo,
-                            BoardingPass::getBoardingNo,
-                            BoardingPass::getBoardingTime)
+                        BoardingPass::getSeatNo,
+                        BoardingPass::getBoardingNo,
+                        BoardingPass::getBoardingTime)
                 .startsWith(
                         tuple("0005432486526", "24A", 1,
-                              Instant.parse("2025-09-30T23:32:30.846267Z")),
+                                Instant.parse("2025-09-30T23:32:30.846267Z")),
                         tuple("0005432803911", "13C", 2,
-                              Instant.parse("2025-09-30T23:33:02.37625Z")),
+                                Instant.parse("2025-09-30T23:33:02.37625Z")),
                         tuple("0005432498784", "14B", 3,
-                              Instant.parse("2025-09-30T23:33:33.290931Z")),
+                                Instant.parse("2025-09-30T23:33:33.290931Z")),
                         tuple("0005432803924", "20A", 4,
-                              Instant.parse("2025-09-30T23:34:21.750622Z")),
+                                Instant.parse("2025-09-30T23:34:21.750622Z")),
                         tuple("0005432533210", "29D", 5,
-                              Instant.parse("2025-09-30T23:34:23.70731Z")),
+                                Instant.parse("2025-09-30T23:34:23.70731Z")),
                         tuple("0005432821450", "24D", 6,
-                              Instant.parse("2025-09-30T23:34:34.584991Z")),
+                                Instant.parse("2025-09-30T23:34:34.584991Z")),
                         tuple("0005432099637", "28D", 7,
-                              Instant.parse("2025-09-30T23:34:38.218385Z")),
+                                Instant.parse("2025-09-30T23:34:38.218385Z")),
                         tuple("0005432175472", "9B", 8,
-                              Instant.parse("2025-09-30T23:34:48.710511Z")),
+                                Instant.parse("2025-09-30T23:34:48.710511Z")),
                         tuple("0005432928358", "20E", 9,
-                              Instant.parse("2025-09-30T23:35:28.204127Z")),
+                                Instant.parse("2025-09-30T23:35:28.204127Z")),
                         tuple("0005432229264", "27B", 10,
-                              Instant.parse("2025-09-30T23:35:53.553426Z")));
+                                Instant.parse("2025-09-30T23:35:53.553426Z")));
     }
 
 }

@@ -59,12 +59,12 @@ class DEMODB_SEGMENTS_B_01_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Segment::getTicketNo,
-                            Segment::getFlightId,
-                            Segment::getFareConditions,
-                            Segment::getPrice)
+                        Segment::getFlightId,
+                        Segment::getFareConditions,
+                        Segment::getPrice)
                 .containsExactly(
                         tuple("0005432000000", 108, FareConditions.ECONOMY,
-                              new BigDecimal("3250.00")));
+                                new BigDecimal("3250.00")));
     }
 
     @Test
@@ -83,12 +83,12 @@ class DEMODB_SEGMENTS_B_01_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Segment::getTicketNo,
-                            Segment::getFlightId,
-                            Segment::getFareConditions,
-                            Segment::getPrice)
+                        Segment::getFlightId,
+                        Segment::getFareConditions,
+                        Segment::getPrice)
                 .containsExactly(
                         tuple("0005432000000", 108, FareConditions.ECONOMY,
-                              new BigDecimal("3250.00")));
+                                new BigDecimal("3250.00")));
     }
 
 }

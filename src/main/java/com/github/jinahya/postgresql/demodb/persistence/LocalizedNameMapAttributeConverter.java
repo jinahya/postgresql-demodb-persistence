@@ -61,7 +61,7 @@ public class LocalizedNameMapAttributeConverter
      *
      * @param attribute {@inheritDoc} -- names keyed by language.
      * @return {@code attribute} as a JSON object keyed by language, or {@code null} if
-     *         {@code attribute} is {@code null}.
+     * {@code attribute} is {@code null}.
      * @throws NullPointerException if a language or a name of {@code attribute} is {@code null}.
      */
     @Override
@@ -79,7 +79,7 @@ public class LocalizedNameMapAttributeConverter
      *
      * @param dbData {@inheritDoc} -- a JSON object keyed by language.
      * @return a map of the names {@code dbData} holds, keyed by language, or {@code null} if
-     *         {@code dbData} is {@code null}.
+     * {@code dbData} is {@code null}.
      * @throws IllegalArgumentException if {@code dbData} is not a JSON object.
      * @throws ClassCastException       if a name of {@code dbData} is not a JSON string.
      */

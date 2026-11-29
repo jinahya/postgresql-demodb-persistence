@@ -290,14 +290,14 @@ public abstract class MappedRoute {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "id=" + id +
-               ",departureAirport=" + departureAirport +
-               ",arrivalAirport=" + arrivalAirport +
-               ",airplaneCode=" + airplaneCode +
-               ",daysOfWeek=" + daysOfWeek +
-               ",scheduledTime=" + scheduledTime +
-               ",duration=" + duration +
-               '}';
+                "id=" + id +
+                ",departureAirport=" + departureAirport +
+                ",arrivalAirport=" + arrivalAirport +
+                ",airplaneCode=" + airplaneCode +
+                ",daysOfWeek=" + daysOfWeek +
+                ",scheduledTime=" + scheduledTime +
+                ",duration=" + duration +
+                '}';
     }
 
     /**
@@ -306,9 +306,9 @@ public abstract class MappedRoute {
      * @param obj {@inheritDoc}
      * @return {@inheritDoc}
      * @implSpec Equality is by the identifier,
-     *         {@value RouteId#ATTRIBUTE_NAME_ROUTE_NO} and
-     *         {@value RouteId#ATTRIBUTE_NAME_VALIDITY}, the latter's bounds compared as
-     *         instants.
+     * {@value RouteId#ATTRIBUTE_NAME_ROUTE_NO} and
+     * {@value RouteId#ATTRIBUTE_NAME_VALIDITY}, the latter's bounds compared as
+     * instants.
      */
     @Override
     public final boolean equals(final Object obj) {
@@ -355,7 +355,7 @@ public abstract class MappedRoute {
      * Returns the {@value RouteId#ATTRIBUTE_NAME_ROUTE_NO} of the identifier.
      *
      * @return the {@value RouteId#ATTRIBUTE_NAME_ROUTE_NO} of the identifier; {@code null}
-     *         when the identifier is {@code null}.
+     * when the identifier is {@code null}.
      */
     public String getRouteNo() {
         return Optional.ofNullable(getId())
@@ -372,7 +372,7 @@ public abstract class MappedRoute {
      * @param <R>      the type of the result.
      * @param function a function of the lower bound, inclusive, and the upper bound, exclusive.
      * @return the result of {@code function}; or {@code null} when the identifier, or its
-     *         {@value RouteId#ATTRIBUTE_NAME_VALIDITY}, is {@code null}.
+     * {@value RouteId#ATTRIBUTE_NAME_VALIDITY}, is {@code null}.
      */
     public <R> R getValidityRange(
             final BiFunction<? super Instant, ? super Instant, ? extends R> function) {
@@ -403,8 +403,8 @@ public abstract class MappedRoute {
      *
      * @param departureAirport new value for {@value #ATTRIBUTE_NAME_DEPARTURE_AIRPORT} attribute.
      * @apiNote The attribute is read-only, so the value is never written: an extending
-     *         entity which maps the column's writable side, an association, calls this method to
-     *         keep the attribute in step with what the association writes.
+     * entity which maps the column's writable side, an association, calls this method to
+     * keep the attribute in step with what the association writes.
      */
     protected void setDepartureAirport(final String departureAirport) {
         this.departureAirport = departureAirport;
@@ -429,8 +429,8 @@ public abstract class MappedRoute {
      *
      * @param arrivalAirport new value for {@value #ATTRIBUTE_NAME_ARRIVAL_AIRPORT} attribute.
      * @apiNote The attribute is read-only, so the value is never written: an extending
-     *         entity which maps the column's writable side, an association, calls this method to
-     *         keep the attribute in step with what the association writes.
+     * entity which maps the column's writable side, an association, calls this method to
+     * keep the attribute in step with what the association writes.
      */
     protected void setArrivalAirport(final String arrivalAirport) {
         this.arrivalAirport = arrivalAirport;
@@ -455,8 +455,8 @@ public abstract class MappedRoute {
      *
      * @param airplaneCode new value for {@value #ATTRIBUTE_NAME_AIRPLANE_CODE} attribute.
      * @apiNote The attribute is read-only, so the value is never written: an extending
-     *         entity which maps the column's writable side, an association, calls this method to
-     *         keep the attribute in step with what the association writes.
+     * entity which maps the column's writable side, an association, calls this method to
+     * keep the attribute in step with what the association writes.
      */
     protected void setAirplaneCode(final String airplaneCode) {
         this.airplaneCode = airplaneCode;
@@ -469,7 +469,7 @@ public abstract class MappedRoute {
      *
      * @return current value of {@value #ATTRIBUTE_NAME_DAYS_OF_WEEK} attribute.
      * @apiNote This method is {@code protected}: the attribute is the column's numbers, and
-     *         the days are read as {@link DayOfWeek}s with {@link #getDaysOfWeekSet()}.
+     * the days are read as {@link DayOfWeek}s with {@link #getDaysOfWeekSet()}.
      */
     protected List<Integer> getDaysOfWeek() {
         return daysOfWeek;
@@ -481,7 +481,7 @@ public abstract class MappedRoute {
      *
      * @param daysOfWeek new value for {@value #ATTRIBUTE_NAME_DAYS_OF_WEEK} attribute.
      * @apiNote This method is {@code protected}: the attribute is the column's numbers, and
-     *         the days are written as {@link DayOfWeek}s with {@link #setDaysOfWeekSet(Set)}.
+     * the days are written as {@link DayOfWeek}s with {@link #setDaysOfWeekSet(Set)}.
      */
     protected void setDaysOfWeek(final List<Integer> daysOfWeek) {
         this.daysOfWeek = daysOfWeek;
@@ -493,7 +493,7 @@ public abstract class MappedRoute {
      * {@link DayOfWeek#SUNDAY}, as {@link DayOfWeek#of(int)} reads them.
      *
      * @return a new set of the days, from Monday to Sunday; {@code null} when the attribute is
-     *         {@code null}. Changing the set does not change the attribute.
+     * {@code null}. Changing the set does not change the attribute.
      * @throws java.time.DateTimeException when the attribute holds a number other than {@code 1} to
      *                                     {@code 7}, which no check constraint of the column
      *                                     forbids.
@@ -566,8 +566,8 @@ public abstract class MappedRoute {
      *
      * @param duration new value for {@value #ATTRIBUTE_NAME_DURATION} attribute.
      * @implNote An {@code interval} holds microseconds; a finer part would be rounded by
-     *         the server, and read back as another value. Truncated here, the attribute holds what
-     *         the column holds.
+     * the server, and read back as another value. Truncated here, the attribute holds what
+     * the column holds.
      */
     public void setDuration(final Duration duration) {
         this.duration = Optional.ofNullable(duration)

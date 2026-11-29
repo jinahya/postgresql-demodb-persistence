@@ -28,6 +28,6 @@ import org.junit.jupiter.api.DisplayName;
  */
 @DisplayName(
         "DEMODB_SEGMENTS_I_04: the tickets of more than one segment that fly Business on every " +
-        "one")
+                "one")
 class DEMODB_SEGMENTS_I_04_PersistenceIT {
 }

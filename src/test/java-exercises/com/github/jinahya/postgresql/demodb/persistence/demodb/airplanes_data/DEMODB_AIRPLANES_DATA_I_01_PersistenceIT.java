@@ -59,8 +59,8 @@ class DEMODB_AIRPLANES_DATA_I_01_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((AirplaneData) r[0]).getAirplaneCode(),
-                            r -> r[1],
-                            r -> ((AirplaneData) r[0]).getRange())
+                        r -> r[1],
+                        r -> ((AirplaneData) r[0]).getRange())
                 .containsExactly(
                         tuple("32N", "Airbus A320neo", 6500),
                         tuple("339", "Airbus A330-900neo", 13300),
@@ -84,7 +84,7 @@ class DEMODB_AIRPLANES_DATA_I_01_PersistenceIT {
             final var cq = cb.createQuery(Object[].class);
             final var a = cq.from(AirplaneData.class);
             cq.select(cb.array(a, cb.function("jsonb_extract_path_text", String.class,
-                                              a.get(MappedAirplaneData_.model), cb.literal("en"))))
+                            a.get(MappedAirplaneData_.model), cb.literal("en"))))
                     .orderBy(cb.asc(a.get(MappedAirplaneData_.airplaneCode)));
             return em.createQuery(cq)
                     .getResultList();
@@ -92,8 +92,8 @@ class DEMODB_AIRPLANES_DATA_I_01_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((AirplaneData) r[0]).getAirplaneCode(),
-                            r -> r[1],
-                            r -> ((AirplaneData) r[0]).getRange())
+                        r -> r[1],
+                        r -> ((AirplaneData) r[0]).getRange())
                 .containsExactly(
                         tuple("32N", "Airbus A320neo", 6500),
                         tuple("339", "Airbus A330-900neo", 13300),

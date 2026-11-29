@@ -96,11 +96,11 @@ class DEMODB_SEATS_A_01_PersistenceIT {
             sq.select(bp)
                     .where(cb.equal(bp.get(MappedBoardingPass_.id).get(SegmentId_.flightId),
                                     t.get(MappedTimetable_.flightId)),
-                           cb.equal(bp.get(MappedBoardingPass_.seatNo),
+                            cb.equal(bp.get(MappedBoardingPass_.seatNo),
                                     seatId.get(SeatId_.seatNo)));
             cq.select(s)
                     .where(cb.equal(t.get(MappedTimetable_.flightId), 1),
-                           cb.not(cb.exists(sq)))
+                            cb.not(cb.exists(sq)))
                     .orderBy(cb.asc(seatId.get(SeatId_.seatNo)));
             return em.createQuery(cq)
                     .getResultList();

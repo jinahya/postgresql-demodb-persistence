@@ -67,7 +67,7 @@ class PersistenceUnit_PersistenceTest {
                 final var count = JinahyaEntityManagerFactoryUtils.applyEntityManager(
                         emf, em -> JinahyaEntityManagerUtils.applyInTransactionAndRollback(
                                 em, m -> JinahyaEntityManagerUtils.selectEntityCount(m,
-                                                                                     e.getJavaType())));
+                                        e.getJavaType())));
                 assertThat(count).as("row count of %s", e.getName()).isNotNegative();
             });
             return null;

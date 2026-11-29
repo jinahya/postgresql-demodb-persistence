@@ -21,7 +21,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
  */
 
 import com.github.jinahya.persistence.test.util.AbstractEntityPersister;
-
 import jakarta.persistence.EntityManager;
 
 /**

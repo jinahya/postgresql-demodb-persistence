@@ -70,9 +70,9 @@ class Airport_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param entityInstance {@inheritDoc}
+     * @param entityInstance       {@inheritDoc}
      * @implNote The name is the name in the session's language, no longer JSON, and the
-     *         association reaches the airport data of the code.
+     * association reaches the airport data of the code.
      */
     @Override
     protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
@@ -94,9 +94,9 @@ class Airport_PersistenceIT
      * same query, and checks that the fetch join, an inner join, loses no row of the view.
      *
      * @implNote The number of instances is counted with
-     *         {@link JinahyaEntityManagerUtils#selectEntityCount(jakarta.persistence.EntityManager,
-     *         Class)}, of the view and of the table alike; the view reads every row of the table,
-     *         so the three numbers are the same.
+     * {@link JinahyaEntityManagerUtils#selectEntityCount(jakarta.persistence.EntityManager,
+     * Class)}, of the view and of the table alike; the view reads every row of the table,
+     * so the three numbers are the same.
      */
     @DisplayName("a fetch join loads the airport data with every airport")
     @Test
@@ -143,7 +143,7 @@ class Airport_PersistenceIT
             for (final var entityInstance : list) {
                 final var timezone = TimeZone.getTimeZone(entityInstance.getTimezone());
                 log.info("entity.timezone: {}, timeZone: {}", entityInstance.getTimezone(),
-                         timezone);
+                        timezone);
             }
         }
 
@@ -158,7 +158,7 @@ class Airport_PersistenceIT
                 try {
                     final var zoneId = entityInstance.getTimezone();
                     log.info("entity.timezone: {}, zoneId: {}", entityInstance.getTimezone(),
-                             zoneId);
+                            zoneId);
                 } catch (final DateTimeException dte) {
                     log.error("failed to get ZoneId from " + entityInstance.getTimezone(), dte);
                 }

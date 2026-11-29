@@ -50,8 +50,7 @@ WHERE scheduled_departure_local::date <> (scheduled_departure AT TIME ZONE 'UTC'
 SELECT departure_airport, arrival_airport, COUNT(*) AS flights
 FROM timetable
 GROUP BY departure_airport, arrival_airport
-ORDER BY flights DESC, departure_airport, arrival_airport
-LIMIT 5
+ORDER BY flights DESC, departure_airport, arrival_airport LIMIT 5
 ;
 
 -- --------------------------------------------------------------------------- DEMODB_TIMETABLE_I_03
@@ -118,6 +117,5 @@ FROM timetable
 WHERE actual_departure IS NOT NULL
 GROUP BY departure_airport
 HAVING COUNT(*) >= 100
-ORDER BY average_delay DESC, departure_airport
-LIMIT 10
+ORDER BY average_delay DESC, departure_airport LIMIT 10
 ;

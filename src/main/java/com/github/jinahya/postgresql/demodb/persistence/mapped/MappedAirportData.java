@@ -232,13 +232,13 @@ public abstract class MappedAirportData {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "airportCode=" + airportCode +
-               ",airportName=" + airportName +
-               ",city=" + city +
-               ",country=" + country +
-               ",coordinates=" + coordinates +
-               ",timezone=" + timezone +
-               '}';
+                "airportCode=" + airportCode +
+                ",airportName=" + airportName +
+                ",city=" + city +
+                ",country=" + country +
+                ",coordinates=" + coordinates +
+                ",timezone=" + timezone +
+                '}';
     }
 
     /**
@@ -247,7 +247,7 @@ public abstract class MappedAirportData {
      * @param obj {@inheritDoc}
      * @return {@inheritDoc}
      * @implSpec Equality is by the {@link Id @Id} attribute,
-     *         {@value #ATTRIBUTE_NAME_AIRPORT_CODE}, alone.
+     * {@value #ATTRIBUTE_NAME_AIRPORT_CODE}, alone.
      */
     @Override
     public final boolean equals(final Object obj) {
@@ -262,7 +262,7 @@ public abstract class MappedAirportData {
      *
      * @return {@inheritDoc}
      * @implSpec The hash is over the {@link Id @Id} attribute, consistent with
-     *         {@link #equals(Object)}.
+     * {@link #equals(Object)}.
      */
     @Override
     public final int hashCode() {
@@ -281,19 +281,19 @@ public abstract class MappedAirportData {
      * {@link jakarta.validation.constraints.AssertTrue @AssertTrue}.
      *
      * @return {@code true} if the longitude and the latitude are within their ranges, or the
-     *         attribute, or either coordinate, is {@code null}, or the attribute has fewer than two
-     *         coordinates; {@code false} otherwise.
+     * attribute, or either coordinate, is {@code null}, or the attribute has fewer than two
+     * coordinates; {@code false} otherwise.
      */
     protected boolean isCoordinatesInRange() {
         final var coordinates = getCoordinates();
         if (coordinates == null || coordinates.size() < SIZE_MIN_COORDINATES
-            || coordinates.get(0) == null || coordinates.get(1) == null) {
+                || coordinates.get(0) == null || coordinates.get(1) == null) {
             return true;
         }
         final double longitude = coordinates.get(0);
         final double latitude = coordinates.get(1);
         return longitude >= -180.0d && longitude <= 180.0d
-               && latitude >= -90.0d && latitude <= 90.0d;
+                && latitude >= -90.0d && latitude <= 90.0d;
     }
 
     // --------------------------------------------------------------------------------- airportCode
@@ -359,7 +359,7 @@ public abstract class MappedAirportData {
      *
      * @param locale the locale whose {@link Locale#getLanguage() language} names the airport.
      * @return the name of the airport in the language of {@code locale}; {@code null} if there is
-     *         none.
+     * none.
      * @throws NullPointerException     if {@code locale} is {@code null}.
      * @throws IllegalArgumentException if the language of {@code locale} does not match
      *                                  {@link LocalizedNameUtils#REGEXP_LANGUAGE}.
@@ -379,7 +379,7 @@ public abstract class MappedAirportData {
      *                                  {@link LocalizedNameUtils#REGEXP_LANGUAGE}, or {@code name}
      *                                  is blank.
      * @implNote The names are replaced with a new object, not changed in place, so that the
-     *         change is seen as a change of the attribute.
+     * change is seen as a change of the attribute.
      * @see #removeAirportName(String)
      */
     public void setAirportName(final String language, final String name) {
@@ -411,8 +411,8 @@ public abstract class MappedAirportData {
      * @throws IllegalArgumentException if {@code language} does not match
      *                                  {@link LocalizedNameUtils#REGEXP_LANGUAGE}.
      * @implNote The names are replaced with a new object, not changed in place, so that the
-     *         change is seen as a change of the attribute; nothing is replaced when there was no
-     *         name.
+     * change is seen as a change of the attribute; nothing is replaced when there was no
+     * name.
      */
     public String removeAirportName(final String language) {
         final var removed = getAirportName(language);
@@ -455,7 +455,7 @@ public abstract class MappedAirportData {
      *
      * @param city new value for {@value #ATTRIBUTE_NAME_CITY} attribute.
      * @implNote The names are replaced with a new map, not changed in place, so that the
-     *         change is seen as a change of the attribute.
+     * change is seen as a change of the attribute.
      * @see #setCityName(Locale, String)
      */
     void setCity(final Map<String, String> city) {
@@ -481,7 +481,7 @@ public abstract class MappedAirportData {
      *
      * @param locale the locale whose {@link Locale#getLanguage() language} names the city.
      * @return the name of the city in the language of {@code locale}; {@code null} if there is
-     *         none.
+     * none.
      * @throws NullPointerException     if {@code locale} is {@code null}.
      * @throws IllegalArgumentException if the language of {@code locale} does not match
      *                                  {@link LocalizedNameUtils#REGEXP_LANGUAGE}.
@@ -501,7 +501,7 @@ public abstract class MappedAirportData {
      *                                  {@link LocalizedNameUtils#REGEXP_LANGUAGE}, or {@code name}
      *                                  is blank.
      * @implNote The names are replaced with a new map, not changed in place, so that the
-     *         change is seen as a change of the attribute.
+     * change is seen as a change of the attribute.
      * @see #removeCityName(String)
      */
     public void setCityName(final String language, final String name) {
@@ -536,8 +536,8 @@ public abstract class MappedAirportData {
      * @throws IllegalArgumentException if {@code language} does not match
      *                                  {@link LocalizedNameUtils#REGEXP_LANGUAGE}.
      * @implNote The names are replaced with a new map, not changed in place, so that the
-     *         change is seen as a change of the attribute; nothing is replaced when there was no
-     *         name.
+     * change is seen as a change of the attribute; nothing is replaced when there was no
+     * name.
      */
     public String removeCityName(final String language) {
         final var removed = getCityName(language);
@@ -583,7 +583,7 @@ public abstract class MappedAirportData {
      *
      * @param country new value for {@value #ATTRIBUTE_NAME_COUNTRY} attribute.
      * @implNote The names are replaced with a new map, not changed in place, so that the
-     *         change is seen as a change of the attribute.
+     * change is seen as a change of the attribute.
      * @see #setCountryName(Locale, String)
      */
     void setCountry(final Map<String, String> country) {
@@ -609,7 +609,7 @@ public abstract class MappedAirportData {
      *
      * @param locale the locale whose {@link Locale#getLanguage() language} names the country.
      * @return the name of the country in the language of {@code locale}; {@code null} if there is
-     *         none.
+     * none.
      * @throws NullPointerException     if {@code locale} is {@code null}.
      * @throws IllegalArgumentException if the language of {@code locale} does not match
      *                                  {@link LocalizedNameUtils#REGEXP_LANGUAGE}.
@@ -629,7 +629,7 @@ public abstract class MappedAirportData {
      *                                  {@link LocalizedNameUtils#REGEXP_LANGUAGE}, or {@code name}
      *                                  is blank.
      * @implNote The names are replaced with a new map, not changed in place, so that the
-     *         change is seen as a change of the attribute.
+     * change is seen as a change of the attribute.
      * @see #removeCountryName(String)
      */
     public void setCountryName(final String language, final String name) {
@@ -664,8 +664,8 @@ public abstract class MappedAirportData {
      * @throws IllegalArgumentException if {@code language} does not match
      *                                  {@link LocalizedNameUtils#REGEXP_LANGUAGE}.
      * @implNote The names are replaced with a new map, not changed in place, so that the
-     *         change is seen as a change of the attribute; nothing is replaced when there was no
-     *         name.
+     * change is seen as a change of the attribute; nothing is replaced when there was no
+     * name.
      */
     public String removeCountryName(final String language) {
         final var removed = getCountryName(language);
@@ -740,7 +740,7 @@ public abstract class MappedAirportData {
      * Returns current value of {@value #ATTRIBUTE_NAME_TIMEZONE} attribute as a {@link TimeZone}.
      *
      * @return current value of {@value #ATTRIBUTE_NAME_TIMEZONE} attribute as a {@link TimeZone};
-     *         {@code null} if it is {@code null}.
+     * {@code null} if it is {@code null}.
      */
     @Transient
     public TimeZone getTimezoneAsTimeZone() {

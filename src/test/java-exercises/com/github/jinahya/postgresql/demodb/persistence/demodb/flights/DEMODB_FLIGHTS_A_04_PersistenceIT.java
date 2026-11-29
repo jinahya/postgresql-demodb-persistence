@@ -28,6 +28,6 @@ import org.junit.jupiter.api.DisplayName;
  */
 @DisplayName(
         "DEMODB_FLIGHTS_A_04: the time since the previous flight of the route PG0001, in October " +
-        "2025")
+                "2025")
 class DEMODB_FLIGHTS_A_04_PersistenceIT {
 }

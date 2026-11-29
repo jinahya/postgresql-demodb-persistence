@@ -232,9 +232,9 @@ public abstract class MappedSeat {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "id=" + id +
-               ",fareConditions=" + fareConditions +
-               '}';
+                "id=" + id +
+                ",fareConditions=" + fareConditions +
+                '}';
     }
 
     /**
@@ -289,7 +289,7 @@ public abstract class MappedSeat {
      * Returns the {@value SeatId#ATTRIBUTE_NAME_AIRPLANE_CODE} of the identifier.
      *
      * @return the {@value SeatId#ATTRIBUTE_NAME_AIRPLANE_CODE} of the identifier;
-     *         {@code null} when the identifier is {@code null}.
+     * {@code null} when the identifier is {@code null}.
      */
     public String getAirplaneCode() {
         return Optional.ofNullable(getId())
@@ -303,7 +303,7 @@ public abstract class MappedSeat {
      * Returns the {@value SeatId#ATTRIBUTE_NAME_SEAT_NO} of the identifier.
      *
      * @return the {@value SeatId#ATTRIBUTE_NAME_SEAT_NO} of the identifier; {@code null} when
-     *         the identifier is {@code null}.
+     * the identifier is {@code null}.
      */
     public String getSeatNo() {
         return Optional.ofNullable(getId())

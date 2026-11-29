@@ -65,6 +65,7 @@ ORDER BY EXTRACT(DOW FROM book_date)
 --   12000 | 38625
 -- (1 row)
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY total_amount) AS median,
-       PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY total_amount) AS p90
+       PERCENTILE_CONT(0.9) WITHIN
+GROUP (ORDER BY total_amount) AS p90
 FROM bookings
 ;

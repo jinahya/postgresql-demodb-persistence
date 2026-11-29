@@ -185,12 +185,12 @@ public abstract class MappedTicket {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "ticketNo=" + ticketNo +
-               ",bookRef=" + bookRef +
-               ",passengerId=" + passengerId +
-               ",passengerName=" + passengerName +
-               ",outbound=" + outbound +
-               '}';
+                "ticketNo=" + ticketNo +
+                ",bookRef=" + bookRef +
+                ",passengerId=" + passengerId +
+                ",passengerName=" + passengerName +
+                ",outbound=" + outbound +
+                '}';
     }
 
     /**
@@ -199,7 +199,7 @@ public abstract class MappedTicket {
      * @param obj {@inheritDoc}
      * @return {@inheritDoc}
      * @implSpec Equality is by the {@link Id @Id} attribute,
-     *         {@value #ATTRIBUTE_NAME_TICKET_NO}, alone.
+     * {@value #ATTRIBUTE_NAME_TICKET_NO}, alone.
      */
     @Override
     public final boolean equals(final Object obj) {
@@ -214,7 +214,7 @@ public abstract class MappedTicket {
      *
      * @return {@inheritDoc}
      * @implSpec The hash is over the {@link Id @Id} attribute, consistent with
-     *         {@link #equals(Object)}.
+     * {@link #equals(Object)}.
      */
     @Override
     public final int hashCode() {
@@ -261,8 +261,8 @@ public abstract class MappedTicket {
      *
      * @param bookRef new value for {@value #ATTRIBUTE_NAME_BOOK_REF} attribute.
      * @apiNote The attribute is read-only, so the value is never written: an extending
-     *         entity which maps the column's writable side, an association, calls this method to
-     *         keep the attribute in step with what the association writes.
+     * entity which maps the column's writable side, an association, calls this method to
+     * keep the attribute in step with what the association writes.
      */
     protected void setBookRef(final String bookRef) {
         this.bookRef = bookRef;

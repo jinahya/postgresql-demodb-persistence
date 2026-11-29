@@ -62,23 +62,23 @@ class DEMODB_ROUTES_I_01_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Route::getRouteNo,
-                            e -> e.getValidityRange((from, to) -> from),
-                            e -> e.getValidityRange((from, to) -> to),
-                            Route::getAirplaneCode,
-                            e -> e.getDaysOfWeekSet().stream().map(DayOfWeek::getValue).toList())
+                        e -> e.getValidityRange((from, to) -> from),
+                        e -> e.getValidityRange((from, to) -> to),
+                        Route::getAirplaneCode,
+                        e -> e.getDaysOfWeekSet().stream().map(DayOfWeek::getValue).toList())
                 .containsExactly(
                         tuple("PG0001", Instant.parse("2025-10-01T00:00:00Z"),
-                              Instant.parse("2025-11-01T00:00:00Z"), "339",
-                              List.of(1, 2, 3, 5, 6, 7)),
+                                Instant.parse("2025-11-01T00:00:00Z"), "339",
+                                List.of(1, 2, 3, 5, 6, 7)),
                         tuple("PG0001", Instant.parse("2025-11-01T00:00:00Z"),
-                              Instant.parse("2025-12-01T00:00:00Z"), "789",
-                              List.of(1, 2, 3, 5, 6, 7)),
+                                Instant.parse("2025-12-01T00:00:00Z"), "789",
+                                List.of(1, 2, 3, 5, 6, 7)),
                         tuple("PG0001", Instant.parse("2025-12-01T00:00:00Z"),
-                              Instant.parse("2026-01-01T00:00:00Z"), "789",
-                              List.of(2, 3, 4, 5, 6, 7)),
+                                Instant.parse("2026-01-01T00:00:00Z"), "789",
+                                List.of(2, 3, 4, 5, 6, 7)),
                         tuple("PG0001", Instant.parse("2026-01-01T00:00:00Z"),
-                              Instant.parse("2026-02-01T00:00:00Z"), "77W",
-                              List.of(2, 4, 6, 7)));
+                                Instant.parse("2026-02-01T00:00:00Z"), "77W",
+                                List.of(2, 4, 6, 7)));
     }
 
     @Test
@@ -97,23 +97,23 @@ class DEMODB_ROUTES_I_01_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Route::getRouteNo,
-                            e -> e.getValidityRange((from, to) -> from),
-                            e -> e.getValidityRange((from, to) -> to),
-                            Route::getAirplaneCode,
-                            e -> e.getDaysOfWeekSet().stream().map(DayOfWeek::getValue).toList())
+                        e -> e.getValidityRange((from, to) -> from),
+                        e -> e.getValidityRange((from, to) -> to),
+                        Route::getAirplaneCode,
+                        e -> e.getDaysOfWeekSet().stream().map(DayOfWeek::getValue).toList())
                 .containsExactly(
                         tuple("PG0001", Instant.parse("2025-10-01T00:00:00Z"),
-                              Instant.parse("2025-11-01T00:00:00Z"), "339",
-                              List.of(1, 2, 3, 5, 6, 7)),
+                                Instant.parse("2025-11-01T00:00:00Z"), "339",
+                                List.of(1, 2, 3, 5, 6, 7)),
                         tuple("PG0001", Instant.parse("2025-11-01T00:00:00Z"),
-                              Instant.parse("2025-12-01T00:00:00Z"), "789",
-                              List.of(1, 2, 3, 5, 6, 7)),
+                                Instant.parse("2025-12-01T00:00:00Z"), "789",
+                                List.of(1, 2, 3, 5, 6, 7)),
                         tuple("PG0001", Instant.parse("2025-12-01T00:00:00Z"),
-                              Instant.parse("2026-01-01T00:00:00Z"), "789",
-                              List.of(2, 3, 4, 5, 6, 7)),
+                                Instant.parse("2026-01-01T00:00:00Z"), "789",
+                                List.of(2, 3, 4, 5, 6, 7)),
                         tuple("PG0001", Instant.parse("2026-01-01T00:00:00Z"),
-                              Instant.parse("2026-02-01T00:00:00Z"), "77W",
-                              List.of(2, 4, 6, 7)));
+                                Instant.parse("2026-02-01T00:00:00Z"), "77W",
+                                List.of(2, 4, 6, 7)));
     }
 
 }

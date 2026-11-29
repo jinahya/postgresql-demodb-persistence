@@ -136,11 +136,11 @@ public abstract class MappedAirplane {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "airplaneCode=" + airplaneCode +
-               ",model=" + model +
-               ",range=" + range +
-               ",speed=" + speed +
-               '}';
+                "airplaneCode=" + airplaneCode +
+                ",model=" + model +
+                ",range=" + range +
+                ",speed=" + speed +
+                '}';
     }
 
     /**
@@ -149,7 +149,7 @@ public abstract class MappedAirplane {
      * @param obj {@inheritDoc}
      * @return {@inheritDoc}
      * @implSpec Equality is by the {@link Id @Id} attribute,
-     *         {@value #ATTRIBUTE_NAME_AIRPLANE_CODE}, alone.
+     * {@value #ATTRIBUTE_NAME_AIRPLANE_CODE}, alone.
      */
     @Override
     public final boolean equals(final Object obj) {
@@ -164,7 +164,7 @@ public abstract class MappedAirplane {
      *
      * @return {@inheritDoc}
      * @implSpec The hash is over the {@link Id @Id} attribute, consistent with
-     *         {@link #equals(Object)}.
+     * {@link #equals(Object)}.
      */
     @Override
     public final int hashCode() {

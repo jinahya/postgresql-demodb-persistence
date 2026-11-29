@@ -21,7 +21,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
  */
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedAirportData;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
@@ -68,7 +67,7 @@ public class AirportData
      *
      * @param airportCode {@inheritDoc}
      * @implNote Widened to {@code public}: the identifier is assigned, not generated, so
-     *         whoever creates an instance sets it.
+     * whoever creates an instance sets it.
      */
     @Override
     public void setAirportCode(final String airportCode) {

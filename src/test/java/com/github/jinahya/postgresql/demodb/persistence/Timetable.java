@@ -21,7 +21,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
  */
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedTimetable;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
@@ -106,24 +105,24 @@ public class Timetable
     // ---------------------------------------------------------------------------------------------
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = COLUMN_NAME_FLIGHT_ID, nullable = false, insertable = false,
-                updatable = false)
+            updatable = false)
     private Flight flight;
 
     // ---------------------------------------------------------------------------------------------
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = COLUMN_NAME_DEPARTURE_AIRPORT, nullable = false, insertable = false,
-                updatable = false)
+            updatable = false)
     private AirportData departureAirportData;
 
     // ---------------------------------------------------------------------------------------------
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = COLUMN_NAME_ARRIVAL_AIRPORT, nullable = false, insertable = false,
-                updatable = false)
+            updatable = false)
     private AirportData arrivalAirportData;
 
     // ---------------------------------------------------------------------------------------------
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = COLUMN_NAME_AIRPLANE_CODE, nullable = false, insertable = false,
-                updatable = false)
+            updatable = false)
     private AirplaneData airplaneData;
 }

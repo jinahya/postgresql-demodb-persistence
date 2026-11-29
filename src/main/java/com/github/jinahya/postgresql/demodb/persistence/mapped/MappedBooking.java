@@ -181,10 +181,10 @@ public abstract class MappedBooking {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "bookRef=" + bookRef +
-               ",bookDate=" + bookDate +
-               ",totalAmount=" + totalAmount +
-               '}';
+                "bookRef=" + bookRef +
+                ",bookDate=" + bookDate +
+                ",totalAmount=" + totalAmount +
+                '}';
     }
 
     /**
@@ -193,7 +193,7 @@ public abstract class MappedBooking {
      * @param obj {@inheritDoc}
      * @return {@inheritDoc}
      * @implSpec Equality is by the {@link Id @Id} attribute,
-     *         {@value #ATTRIBUTE_NAME_BOOK_REF}, alone.
+     * {@value #ATTRIBUTE_NAME_BOOK_REF}, alone.
      */
     @Override
     public final boolean equals(final Object obj) {
@@ -208,7 +208,7 @@ public abstract class MappedBooking {
      *
      * @return {@inheritDoc}
      * @implSpec The hash is over the {@link Id @Id} attribute, consistent with
-     *         {@link #equals(Object)}.
+     * {@link #equals(Object)}.
      */
     @Override
     public final int hashCode() {

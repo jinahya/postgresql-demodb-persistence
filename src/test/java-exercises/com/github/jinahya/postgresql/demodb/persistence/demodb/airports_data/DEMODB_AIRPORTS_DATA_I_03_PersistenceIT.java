@@ -28,6 +28,6 @@ import org.junit.jupiter.api.DisplayName;
  */
 @DisplayName(
         "DEMODB_AIRPORTS_DATA_I_03: the five countries with the most airports south of the " +
-        "equator")
+                "equator")
 class DEMODB_AIRPORTS_DATA_I_03_PersistenceIT {
 }

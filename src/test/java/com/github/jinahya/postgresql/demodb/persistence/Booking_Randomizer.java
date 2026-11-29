@@ -22,7 +22,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
 
 import com.github.jinahya.object.randomizer.PodamObjectRandomizer;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedBooking;
-
 import uk.co.jemos.podam.api.ClassInfoStrategy;
 import uk.co.jemos.podam.api.DataProviderStrategy;
 import uk.co.jemos.podam.api.PodamFactory;
@@ -67,7 +66,7 @@ class Booking_Randomizer
         instance.setBookRef(__Random_TestUtils.code(MappedBooking.COLUMN_LENGTH_BOOK_REF));
         instance.setTotalAmount(
                 __Random_TestUtils.amount(MappedBooking.COLUMN_PRECISION_TOTAL_AMOUNT,
-                                          MappedBooking.COLUMN_SCALE_TOTAL_AMOUNT));
+                        MappedBooking.COLUMN_SCALE_TOTAL_AMOUNT));
         return instance;
     }
 }

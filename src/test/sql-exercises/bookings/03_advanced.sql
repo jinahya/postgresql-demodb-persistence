@@ -58,8 +58,7 @@ SELECT b.book_ref, b.book_date, b.total_amount, COUNT(*) AS tickets
 FROM bookings b
          JOIN tickets t ON t.book_ref = b.book_ref
 GROUP BY b.book_ref, b.book_date, b.total_amount
-ORDER BY tickets DESC, b.book_ref
-LIMIT 5
+ORDER BY tickets DESC, b.book_ref LIMIT 5
 ;
 
 -- ---------------------------------------------------------------------------- DEMODB_BOOKINGS_A_03

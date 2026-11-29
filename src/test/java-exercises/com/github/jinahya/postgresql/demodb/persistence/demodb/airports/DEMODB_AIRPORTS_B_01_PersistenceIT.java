@@ -67,27 +67,27 @@ class DEMODB_AIRPORTS_B_01_PersistenceIT {
         assertThat(list)
                 .hasSize(55)
                 .extracting(Airport::getAirportCode,
-                            Airport::getAirportName,
-                            Airport::getCity,
-                            Airport::getCountry,
-                            Airport::getCoordinates,
-                            Airport::getTimezone)
+                        Airport::getAirportName,
+                        Airport::getCity,
+                        Airport::getCountry,
+                        Airport::getCoordinates,
+                        Airport::getTimezone)
                 .startsWith(
                         tuple("AES", "Vigra", "Ålesund", "Norway", List.of(6.1197, 62.5625), oslo),
                         tuple("ALF", "Alta", "Alta", "Norway", List.of(23.3717, 69.9761), oslo),
                         tuple("ANX", "Andøya", "Andenes", "Norway", List.of(16.1442, 69.2925),
-                              oslo),
+                                oslo),
                         tuple("BDU", "Bardufoss", "Bardufoss", "Norway", List.of(18.5404, 69.0558),
-                              oslo),
+                                oslo),
                         tuple("BGO", "Flesland", "Bergen", "Norway", List.of(5.2181, 60.2934),
-                              oslo),
+                                oslo),
                         tuple("BJF", "Båtsfjord", "Båtsfjord", "Norway", List.of(29.6914, 70.6005),
-                              oslo),
+                                oslo),
                         tuple("BNN", "Brønnøysund", "Brønnøysund", "Norway",
-                              List.of(12.2175, 65.4611), oslo),
+                                List.of(12.2175, 65.4611), oslo),
                         tuple("BOO", "Bodø", "Bodø", "Norway", List.of(14.3653, 67.2692), oslo),
                         tuple("BVG", "Berlevåg", "Berlevåg", "Norway", List.of(29.0342, 70.8714),
-                              oslo),
+                                oslo),
                         tuple("DLD", "Dagali", "Geilo", "Norway", List.of(8.5183, 60.4173), oslo));
     }
 
@@ -109,27 +109,27 @@ class DEMODB_AIRPORTS_B_01_PersistenceIT {
         assertThat(list)
                 .hasSize(55)
                 .extracting(Airport::getAirportCode,
-                            Airport::getAirportName,
-                            Airport::getCity,
-                            Airport::getCountry,
-                            Airport::getCoordinates,
-                            Airport::getTimezone)
+                        Airport::getAirportName,
+                        Airport::getCity,
+                        Airport::getCountry,
+                        Airport::getCoordinates,
+                        Airport::getTimezone)
                 .startsWith(
                         tuple("AES", "Vigra", "Ålesund", "Norway", List.of(6.1197, 62.5625), oslo),
                         tuple("ALF", "Alta", "Alta", "Norway", List.of(23.3717, 69.9761), oslo),
                         tuple("ANX", "Andøya", "Andenes", "Norway", List.of(16.1442, 69.2925),
-                              oslo),
+                                oslo),
                         tuple("BDU", "Bardufoss", "Bardufoss", "Norway", List.of(18.5404, 69.0558),
-                              oslo),
+                                oslo),
                         tuple("BGO", "Flesland", "Bergen", "Norway", List.of(5.2181, 60.2934),
-                              oslo),
+                                oslo),
                         tuple("BJF", "Båtsfjord", "Båtsfjord", "Norway", List.of(29.6914, 70.6005),
-                              oslo),
+                                oslo),
                         tuple("BNN", "Brønnøysund", "Brønnøysund", "Norway",
-                              List.of(12.2175, 65.4611), oslo),
+                                List.of(12.2175, 65.4611), oslo),
                         tuple("BOO", "Bodø", "Bodø", "Norway", List.of(14.3653, 67.2692), oslo),
                         tuple("BVG", "Berlevåg", "Berlevåg", "Norway", List.of(29.0342, 70.8714),
-                              oslo),
+                                oslo),
                         tuple("DLD", "Dagali", "Geilo", "Norway", List.of(8.5183, 60.4173), oslo));
     }
 

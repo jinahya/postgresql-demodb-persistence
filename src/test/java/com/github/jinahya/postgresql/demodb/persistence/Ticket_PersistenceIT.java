@@ -46,7 +46,7 @@ class Ticket_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param instance {@inheritDoc}
+     * @param instance             {@inheritDoc}
      * @implNote The booking, a lazy association, resolves.
      */
     @Override

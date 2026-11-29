@@ -86,12 +86,12 @@ class DEMODB_AIRPORTS_DATA_I_01_PersistenceIT {
             cq.select(cb.array(
                             a,
                             cb.function("jsonb_extract_path_text", String.class,
-                                        a.get(MappedAirportData_.airportName), en),
+                                    a.get(MappedAirportData_.airportName), en),
                             cb.function("jsonb_extract_path_text", String.class,
-                                        a.get(MappedAirportData_.city), en)))
+                                    a.get(MappedAirportData_.city), en)))
                     .where(cb.equal(cb.function("jsonb_extract_path_text", String.class,
-                                                a.get(MappedAirportData_.country), en),
-                                    "Finland"))
+                                    a.get(MappedAirportData_.country), en),
+                            "Finland"))
                     .orderBy(cb.asc(a.get(MappedAirportData_.airportCode)));
             return em.createQuery(cq)
                     .getResultList();

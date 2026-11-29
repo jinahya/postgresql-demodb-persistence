@@ -47,11 +47,11 @@ WHERE o.outbound
 --  2025-10 |       39.2
 --  2025-11 |       37.0
 -- (3 rows)
-SELECT TO_CHAR(b.book_date AT TIME ZONE 'UTC', 'YYYY-MM')                                     AS month,
+SELECT TO_CHAR(b.book_date AT TIME ZONE 'UTC', 'YYYY-MM') AS month,
        ROUND(100.0 * COUNT(*) FILTER (WHERE NOT t.outbound) / COUNT(*), 1) AS return_pct
 FROM tickets t
-         JOIN bookings b
-              ON b.book_ref = t.book_ref
+    JOIN bookings b
+ON b.book_ref = t.book_ref
 GROUP BY month
 ORDER BY month
 ;

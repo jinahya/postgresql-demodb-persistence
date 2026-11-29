@@ -81,8 +81,8 @@ public abstract class _Entity_PersistenceIT<T, U> {
      *
      * @return an optional of the reference selected; {@code empty} when there is no instance.
      * @apiNote The entity manager is closed when this method returns, so the reference is
-     *         detached; only its identifier is safe to read, for its state may never have been
-     *         loaded.
+     * detached; only its identifier is safe to read, for its state may never have been
+     * loaded.
      */
     Optional<T> selectRandomEntityReference_() {
         return applyEntityManager_(
@@ -145,8 +145,8 @@ public abstract class _Entity_PersistenceIT<T, U> {
      * {@link org.junit.jupiter.api.Disabled @Disabled} with the reason.
      *
      * @implNote The flush is what makes the {@code INSERT} reach the database, with its
-     *         constraints and triggers; the transaction is rolled back, so without it nothing would
-     *         be written, and nothing tested.
+     * constraints and triggers; the transaction is rolled back, so without it nothing would
+     * be written, and nothing tested.
      */
     @DisplayName("a new randomized instance is persisted")
     @Test
@@ -173,7 +173,7 @@ public abstract class _Entity_PersistenceIT<T, U> {
      * @param entityManager        the entity manager which persisted the instance.
      * @param entityInstance       the persisted instance.
      * @implSpec This class does nothing; a subclass overrides it to assert what its table
-     *         does with a new row.
+     * does with a new row.
      */
     protected void randomizedEntityInstancePersisted__(
             final EntityManagerFactory entityManagerFactory,
@@ -193,14 +193,14 @@ public abstract class _Entity_PersistenceIT<T, U> {
      * updates, or removes it, never when it loads it.
      *
      * @implNote The selection and the callback both run inside a transaction which is
-     *         rolled back, so the instance handed over is still managed, and nothing the callback
-     *         does reaches the sample data.
+     * rolled back, so the instance handed over is still managed, and nothing the callback
+     * does reaches the sample data.
      * @implSpec An empty table is not a failure; the test aborts, since the table's content
-     *         is the installer's.
+     * is the installer's.
      */
     @DisplayName(
             "a randomly selected installed row is valid, and is handed to " +
-            "randomEntityInstanceSelected__")
+                    "randomEntityInstanceSelected__")
     @Test
     protected void selectRandomEntityInstance__() {
         final var selected = Optional.ofNullable(applyEntityManagerFactory(
@@ -215,7 +215,7 @@ public abstract class _Entity_PersistenceIT<T, U> {
                 )
         ));
         assumeTrue(selected.isPresent(),
-                   () -> "no row of " + entityClass.getSimpleName() + " is installed");
+                () -> "no row of " + entityClass.getSimpleName() + " is installed");
     }
 
     /**
@@ -226,7 +226,7 @@ public abstract class _Entity_PersistenceIT<T, U> {
      * @param entityManager        the entity manager which selected the instance.
      * @param entityInstance       the randomly selected instance.
      * @implSpec This class does nothing; a subclass overrides it to assert what its entity
-     *         promises of an installed row.
+     * promises of an installed row.
      */
     protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
                                                   final EntityManager entityManager,

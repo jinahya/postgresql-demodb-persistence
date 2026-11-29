@@ -44,8 +44,7 @@
 SELECT airplane_code,
        model,
        speed,
-       RANK() OVER (ORDER BY speed DESC)       AS rank,
-       DENSE_RANK() OVER (ORDER BY speed DESC) AS dense_rank
+       RANK() OVER (ORDER BY speed DESC)       AS rank, DENSE_RANK() OVER (ORDER BY speed DESC) AS dense_rank
 FROM airplanes
 ORDER BY speed DESC, airplane_code
 ;

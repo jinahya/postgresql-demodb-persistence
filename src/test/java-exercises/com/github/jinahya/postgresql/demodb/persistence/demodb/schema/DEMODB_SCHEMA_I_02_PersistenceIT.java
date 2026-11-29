@@ -80,8 +80,8 @@ class DEMODB_SCHEMA_I_02_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((AirportData) r[0]).getAirportCode(),
-                            r -> ((AirportData) r[0]).getAirportName(Locale.ENGLISH),
-                            r -> ((Number) r[1]).longValue())
+                        r -> ((AirportData) r[0]).getAirportName(Locale.ENGLISH),
+                        r -> ((Number) r[1]).longValue())
                 .containsExactly(
                         tuple("PVG", "Pudong", 11468L),
                         tuple("ATL", "Hartsfield-Jackson", 10666L),
@@ -103,21 +103,21 @@ class DEMODB_SCHEMA_I_02_PersistenceIT {
             final var bp = cq.from(BoardingPass.class);
             final var f = bp.join(Flight.class);
             f.on(cb.equal(f.get(MappedFlight_.flightId),
-                          bp.get(MappedBoardingPass_.id).get(SegmentId_.flightId)));
+                    bp.get(MappedBoardingPass_.id).get(SegmentId_.flightId)));
             final var r = f.join(Flight_.route);
             final var a = r.join(Route_.departureAirportData);
             cq.select(cb.array(a, cb.count(bp)))
                     .where(cb.greaterThanOrEqualTo(f.get(MappedFlight_.scheduledDeparture),
-                                                   Instant.parse("2025-10-01T00:00:00Z")),
-                           cb.lessThan(f.get(MappedFlight_.scheduledDeparture),
-                                       Instant.parse("2025-10-08T00:00:00Z")),
-                           cb.isNotNull(bp.get(MappedBoardingPass_.boardingNo)))
+                                    Instant.parse("2025-10-01T00:00:00Z")),
+                            cb.lessThan(f.get(MappedFlight_.scheduledDeparture),
+                                    Instant.parse("2025-10-08T00:00:00Z")),
+                            cb.isNotNull(bp.get(MappedBoardingPass_.boardingNo)))
                     // grouped by the airport's code, not by the airport: here Hibernate ORM would
                     // list all the columns of the airport, and its coordinates, a point, has no
                     // equality operator to group by
                     .groupBy(a.get(MappedAirportData_.airportCode))
                     .orderBy(cb.desc(cb.count(bp)),
-                             cb.asc(a.get(MappedAirportData_.airportCode)));
+                            cb.asc(a.get(MappedAirportData_.airportCode)));
             return em.createQuery(cq)
                     .setMaxResults(10)
                     .getResultList();
@@ -125,8 +125,8 @@ class DEMODB_SCHEMA_I_02_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((AirportData) r[0]).getAirportCode(),
-                            r -> ((AirportData) r[0]).getAirportName(Locale.ENGLISH),
-                            r -> ((Number) r[1]).longValue())
+                        r -> ((AirportData) r[0]).getAirportName(Locale.ENGLISH),
+                        r -> ((Number) r[1]).longValue())
                 .containsExactly(
                         tuple("PVG", "Pudong", 11468L),
                         tuple("ATL", "Hartsfield-Jackson", 10666L),

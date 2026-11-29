@@ -21,7 +21,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
  */
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedSegment;
-
 import jakarta.persistence.CheckConstraint;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -39,14 +38,14 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = MappedSegment.TABLE_NAME,
-       check = {
-               @CheckConstraint(
-                       name = "segments_fare_conditions_check",
-                       constraint = "fare_conditions IN ('Economy', 'Comfort', 'Business')"),
-               @CheckConstraint(
-                       name = "segments_price_check",
-                       constraint = "price >= 0")
-       }
+        check = {
+                @CheckConstraint(
+                        name = "segments_fare_conditions_check",
+                        constraint = "fare_conditions IN ('Economy', 'Comfort', 'Business')"),
+                @CheckConstraint(
+                        name = "segments_price_check",
+                        constraint = "price >= 0")
+        }
 )
 public class Segment
         extends MappedSegment {
@@ -101,11 +100,11 @@ public class Segment
     // ---------------------------------------------------------------------------------------------
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = COLUMN_NAME_TICKET_NO, nullable = false, insertable = false,
-                updatable = false)
+            updatable = false)
     private Ticket ticket;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = COLUMN_NAME_FLIGHT_ID, nullable = false, insertable = false,
-                updatable = false)
+            updatable = false)
     private Flight flight;
 }

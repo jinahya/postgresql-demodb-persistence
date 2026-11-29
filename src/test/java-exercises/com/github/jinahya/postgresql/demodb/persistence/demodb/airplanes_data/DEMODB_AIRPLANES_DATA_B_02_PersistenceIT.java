@@ -39,7 +39,7 @@ import static org.assertj.core.api.Assertions.tuple;
  */
 @DisplayName(
         "DEMODB_AIRPLANES_DATA_B_02: the airplanes with a range of 10000 km or more, the longest " +
-        "first")
+                "first")
 @Slf4j
 class DEMODB_AIRPLANES_DATA_B_02_PersistenceIT {
 
@@ -60,9 +60,9 @@ class DEMODB_AIRPLANES_DATA_B_02_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(AirplaneData::getAirplaneCode,
-                            e -> e.getModelName(Locale.ENGLISH),
-                            AirplaneData::getRange,
-                            AirplaneData::getSpeed)
+                        e -> e.getModelName(Locale.ENGLISH),
+                        AirplaneData::getRange,
+                        AirplaneData::getSpeed)
                 .containsExactly(
                         tuple("351", "Airbus A350-1000", 16700, 913),
                         tuple("77W", "Boeing 777-300ER", 14600, 905),
@@ -79,16 +79,16 @@ class DEMODB_AIRPLANES_DATA_B_02_PersistenceIT {
             cq.select(a)
                     .where(cb.greaterThanOrEqualTo(a.get(MappedAirplaneData_.range), 10000))
                     .orderBy(cb.desc(a.get(MappedAirplaneData_.range)),
-                             cb.asc(a.get(MappedAirplaneData_.airplaneCode)));
+                            cb.asc(a.get(MappedAirplaneData_.airplaneCode)));
             return em.createQuery(cq)
                     .getResultList();
         });
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(AirplaneData::getAirplaneCode,
-                            e -> e.getModelName(Locale.ENGLISH),
-                            AirplaneData::getRange,
-                            AirplaneData::getSpeed)
+                        e -> e.getModelName(Locale.ENGLISH),
+                        AirplaneData::getRange,
+                        AirplaneData::getSpeed)
                 .containsExactly(
                         tuple("351", "Airbus A350-1000", 16700, 913),
                         tuple("77W", "Boeing 777-300ER", 14600, 905),

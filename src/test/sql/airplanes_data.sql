@@ -49,8 +49,7 @@ WHERE a.airplane_code IS NULL
 -- ------------------------------------------------------------------------------------------- model
 -- model is jsonb; what it holds, and in which languages. Every row an object, with an en and a ru name.
 SELECT k AS language, COUNT(*) AS airplanes
-FROM airplanes_data,
-     jsonb_object_keys(model) k
+FROM airplanes_data, jsonb_object_keys(model) k
 GROUP BY k
 ORDER BY k
 ;
@@ -88,8 +87,8 @@ FROM airplanes_data
 SELECT a.airplane_code, a.model ->> 'en' AS model
 FROM airplanes_data a
 WHERE NOT EXISTS (SELECT 1
-                  FROM seats s
-                  WHERE s.airplane_code = a.airplane_code)
+    FROM seats s
+    WHERE s.airplane_code = a.airplane_code)
 ORDER BY a.airplane_code
 ;
 
@@ -97,7 +96,7 @@ ORDER BY a.airplane_code
 SELECT a.airplane_code, a.model ->> 'en' AS model
 FROM airplanes_data a
 WHERE NOT EXISTS (SELECT 1
-                  FROM routes r
-                  WHERE r.airplane_code = a.airplane_code)
+    FROM routes r
+    WHERE r.airplane_code = a.airplane_code)
 ORDER BY a.airplane_code
 ;

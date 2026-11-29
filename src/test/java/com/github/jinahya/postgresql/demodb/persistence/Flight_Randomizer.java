@@ -72,7 +72,7 @@ class Flight_Randomizer
         instance.setStatus(__Random_TestUtils.pick(FlightStatus.values()));
         final var departure = __Random_TestUtils.instant();
         final var arrival = departure.plus(ThreadLocalRandom.current().nextInt(30, 900),
-                                           ChronoUnit.MINUTES);
+                ChronoUnit.MINUTES);
         instance.setScheduledDeparture(departure);
         instance.setScheduledArrival(arrival);
         if (ThreadLocalRandom.current().nextBoolean()) {

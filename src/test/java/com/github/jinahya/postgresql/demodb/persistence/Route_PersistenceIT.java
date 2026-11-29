@@ -55,11 +55,11 @@ class Route_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param entityInstance {@inheritDoc}
+     * @param entityInstance       {@inheritDoc}
      * @implNote The duration, written as an interval, is read back as it was, by the
-     *         server, as its number of seconds, and by a new find; the validity, written as a
-     *         range, is read back as it was, from the server's text, by the converter and by
-     *         jooq-postgres-extensions alike, and by a new find, by its identifier.
+     * server, as its number of seconds, and by a new find; the validity, written as a
+     * range, is read back as it was, from the server's text, by the converter and by
+     * jooq-postgres-extensions alike, and by a new find, by its identifier.
      */
     @Override
     protected void randomizedEntityInstancePersisted__(
@@ -81,12 +81,12 @@ class Route_PersistenceIT
                 .isEqualTo(duration.toSeconds());
         final var text = (String) entityManager.createNativeQuery(
                         "SELECT CAST(validity AS text) FROM routes"
-                        + " WHERE route_no = ?1 AND validity = CAST(?2 AS tstzrange)")
+                                + " WHERE route_no = ?1 AND validity = CAST(?2 AS tstzrange)")
                 .setParameter(1, entityInstance.getRouteNo())
                 .setParameter(2, validity)
                 .getSingleResult();
         log.info("validity: {}, written: {}, the server's text: {}",
-                 entityInstance.getValidityRange(BOUNDS), validity, text);
+                entityInstance.getValidityRange(BOUNDS), validity, text);
         assertThat(List.of(new RouteId.ValidityConverter().convertToEntityAttribute(text)))
                 .as("validity of %s, from the server's text, by the converter", entityInstance)
                 .isEqualTo(entityInstance.getValidityRange(BOUNDS));
@@ -95,7 +95,7 @@ class Route_PersistenceIT
         assertThat(range.upperIncluding()).as("upper inclusive").isFalse();
         assertThat(List.of(range.lower().toInstant(), range.upper().toInstant()))
                 .as("validity of %s, from the server's text, by jooq-postgres-extensions",
-                    entityInstance)
+                        entityInstance)
                 .isEqualTo(entityInstance.getValidityRange(BOUNDS));
         entityManager.clear();
         final var found = entityManager.find(Route.class, entityInstance.getId());
@@ -117,9 +117,9 @@ class Route_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param instance {@inheritDoc}
+     * @param instance             {@inheritDoc}
      * @implNote The identifier agrees with the two attributes it reads a second time, the
-     *         days of the week are within the week, and the three lazy associations resolve.
+     * days of the week are within the week, and the three lazy associations resolve.
      */
     @Override
     protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,

@@ -43,13 +43,13 @@ class AirplaneData_Test
      * {@inheritDoc}
      *
      * @implNote {@link AirplaneData#equals(Object) equals} compares only the {@code @Id},
-     *         because every other attribute is mutable state.
+     * because every other attribute is mutable state.
      */
     @Override
     public SingleTypeEqualsVerifierApi<AirplaneData> equals_verifier_() {
         return super.equals_verifier_()
                 .suppress(Warning.SURROGATE_KEY,
-                          Warning.IDENTICAL_COPY_FOR_VERSIONED_ENTITY,
-                          Warning.STRICT_HASHCODE);
+                        Warning.IDENTICAL_COPY_FOR_VERSIONED_ENTITY,
+                        Warning.STRICT_HASHCODE);
     }
 }

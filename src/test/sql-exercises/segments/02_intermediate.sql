@@ -56,8 +56,7 @@ ORDER BY fare_conditions
 SELECT flight_id, SUM(price) AS revenue, COUNT(*) AS passengers
 FROM segments
 GROUP BY flight_id
-ORDER BY revenue DESC, flight_id
-LIMIT 5
+ORDER BY revenue DESC, flight_id LIMIT 5
 ;
 
 -- ---------------------------------------------------------------------------- DEMODB_SEGMENTS_I_04

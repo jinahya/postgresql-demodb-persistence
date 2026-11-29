@@ -74,7 +74,7 @@ FROM routes
 -- ... 288 rows in all.
 SELECT route_no, departure_airport, arrival_airport, scheduled_time, validity
 FROM routes
-WHERE days_of_week @> ARRAY [1, 2, 3, 4, 5, 6, 7]
+WHERE days_of_week @ > ARRAY[1, 2, 3, 4, 5, 6, 7]
 ORDER BY route_no, validity
 ;
 

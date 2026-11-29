@@ -42,10 +42,9 @@ SELECT f.flight_id,
        r.arrival_airport,
        f.actual_arrival - f.actual_departure AS flown
 FROM flights f
-         JOIN routes r ON r.route_no = f.route_no AND r.validity @> f.scheduled_departure
+         JOIN routes r ON r.route_no = f.route_no AND r.validity @ > f.scheduled_departure
 WHERE f.status = 'Arrived'
-ORDER BY flown DESC, f.flight_id
-LIMIT 5
+ORDER BY flown DESC, f.flight_id LIMIT 5
 ;
 
 -- ----------------------------------------------------------------------------- DEMODB_FLIGHTS_A_02
@@ -60,12 +59,13 @@ LIMIT 5
 --  2025-10-06 |     175 |          1075
 --  2025-10-07 |     187 |          1262
 -- (7 rows)
-SELECT (scheduled_departure AT TIME ZONE 'UTC')::date                         AS day,
+SELECT (scheduled_departure AT TIME ZONE 'UTC') ::date AS day,
        COUNT(*)                                                         AS flights,
        SUM(COUNT(*)) OVER (ORDER BY (scheduled_departure AT TIME ZONE 'UTC')::date) AS running_total
 FROM flights
 WHERE scheduled_departure >= TIMESTAMPTZ '2025-10-01 00:00:00+00'
-  AND scheduled_departure < TIMESTAMPTZ '2025-10-08 00:00:00+00'
+  AND scheduled_departure
+    < TIMESTAMPTZ '2025-10-08 00:00:00+00'
 GROUP BY day
 ORDER BY day
 ;
@@ -83,19 +83,20 @@ ORDER BY day
 SELECT f.flight_id,
        f.route_no,
        r.airplane_code,
-       COUNT(bp.boarding_no)                            AS boarded,
+       COUNT(bp.boarding_no)                             AS boarded,
        s.seats,
        ROUND(100.0 * COUNT(bp.boarding_no) / s.seats, 1) AS boarded_pct
 FROM flights f
-         JOIN routes r ON r.route_no = f.route_no AND r.validity @> f.scheduled_departure
-         JOIN (SELECT airplane_code, COUNT(*) AS seats FROM seats GROUP BY airplane_code) s ON s.airplane_code = r.airplane_code
+         JOIN routes r ON r.route_no = f.route_no AND r.validity @ > f.scheduled_departure
+         JOIN (SELECT airplane_code, COUNT(*) AS seats FROM seats GROUP BY airplane_code) s
+              ON s.airplane_code = r.airplane_code
          LEFT JOIN boarding_passes bp ON bp.flight_id = f.flight_id
 WHERE f.status = 'Arrived'
   AND f.scheduled_departure >= TIMESTAMPTZ '2025-10-01 00:00:00+00'
   AND f.scheduled_departure < TIMESTAMPTZ '2025-10-02 00:00:00+00'
 GROUP BY f.flight_id, f.route_no, r.airplane_code, s.seats
-ORDER BY 100.0 * COUNT(bp.boarding_no) / s.seats DESC, f.flight_id
-LIMIT 5
+ORDER BY 100.0 * COUNT (bp.boarding_no) / s.seats DESC, f.flight_id
+    LIMIT 5
 ;
 
 -- ----------------------------------------------------------------------------- DEMODB_FLIGHTS_A_04

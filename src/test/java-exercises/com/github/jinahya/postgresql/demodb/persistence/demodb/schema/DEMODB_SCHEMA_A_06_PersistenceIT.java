@@ -75,14 +75,14 @@ class DEMODB_SCHEMA_A_06_PersistenceIT {
         assertThat(list)
                 .hasSize(240)
                 .extracting(r -> ((Flight) r[0]).getFlightId(),
-                            r -> ((Segment) r[1]).getTicketNo(),
-                            r -> ((Ticket) r[2]).getPassengerName(),
-                            r -> Optional.ofNullable((BoardingPass) r[3])
-                                    .map(BoardingPass::getSeatNo)
-                                    .orElse(null),
-                            r -> Optional.ofNullable((BoardingPass) r[3])
-                                    .map(BoardingPass::getBoardingNo)
-                                    .orElse(null))
+                        r -> ((Segment) r[1]).getTicketNo(),
+                        r -> ((Ticket) r[2]).getPassengerName(),
+                        r -> Optional.ofNullable((BoardingPass) r[3])
+                                .map(BoardingPass::getSeatNo)
+                                .orElse(null),
+                        r -> Optional.ofNullable((BoardingPass) r[3])
+                                .map(BoardingPass::getBoardingNo)
+                                .orElse(null))
                 .startsWith(
                         tuple(11048, "0005433234672", "Kamla Reddy", "15F", null),
                         tuple(11048, "0005433296114", "Amrita Verma", "50D", null),
@@ -108,9 +108,9 @@ class DEMODB_SCHEMA_A_06_PersistenceIT {
             bp.on(cb.equal(bp.get(BoardingPass_.segment), s));
             cq.select(cb.array(f, s, t, bp))
                     .where(cb.equal(f.get(MappedFlight_.status), FlightStatus.BOARDING),
-                           cb.isNull(bp.get(MappedBoardingPass_.boardingTime)))
+                            cb.isNull(bp.get(MappedBoardingPass_.boardingTime)))
                     .orderBy(cb.asc(f.get(MappedFlight_.flightId)),
-                             cb.asc(s.get(MappedSegment_.id).get(SegmentId_.ticketNo)));
+                            cb.asc(s.get(MappedSegment_.id).get(SegmentId_.ticketNo)));
             return em.createQuery(cq)
                     .getResultList();
         });
@@ -119,14 +119,14 @@ class DEMODB_SCHEMA_A_06_PersistenceIT {
         assertThat(list)
                 .hasSize(240)
                 .extracting(r -> ((Flight) r[0]).getFlightId(),
-                            r -> ((Segment) r[1]).getTicketNo(),
-                            r -> ((Ticket) r[2]).getPassengerName(),
-                            r -> Optional.ofNullable((BoardingPass) r[3])
-                                    .map(BoardingPass::getSeatNo)
-                                    .orElse(null),
-                            r -> Optional.ofNullable((BoardingPass) r[3])
-                                    .map(BoardingPass::getBoardingNo)
-                                    .orElse(null))
+                        r -> ((Segment) r[1]).getTicketNo(),
+                        r -> ((Ticket) r[2]).getPassengerName(),
+                        r -> Optional.ofNullable((BoardingPass) r[3])
+                                .map(BoardingPass::getSeatNo)
+                                .orElse(null),
+                        r -> Optional.ofNullable((BoardingPass) r[3])
+                                .map(BoardingPass::getBoardingNo)
+                                .orElse(null))
                 .startsWith(
                         tuple(11048, "0005433234672", "Kamla Reddy", "15F", null),
                         tuple(11048, "0005433296114", "Amrita Verma", "50D", null),

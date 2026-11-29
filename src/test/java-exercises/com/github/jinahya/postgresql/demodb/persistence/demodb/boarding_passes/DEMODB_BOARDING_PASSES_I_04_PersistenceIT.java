@@ -43,7 +43,7 @@ import static org.assertj.core.api.Assertions.tuple;
  */
 @DisplayName(
         "DEMODB_BOARDING_PASSES_I_04: the five arrived flights with the most passengers checked " +
-        "in but not boarded")
+                "in but not boarded")
 @Slf4j
 class DEMODB_BOARDING_PASSES_I_04_PersistenceIT {
 
@@ -71,9 +71,9 @@ class DEMODB_BOARDING_PASSES_I_04_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((Flight) r[0]).getFlightId(),
-                            r -> ((Number) r[1]).longValue(),
-                            r -> ((Number) r[2]).longValue(),
-                            r -> ((Number) r[3]).longValue())
+                        r -> ((Number) r[1]).longValue(),
+                        r -> ((Number) r[2]).longValue(),
+                        r -> ((Number) r[3]).longValue())
                 .containsExactly(
                         tuple(8953, 247L, 65L, 182L),
                         tuple(9761, 404L, 248L, 156L),
@@ -90,7 +90,7 @@ class DEMODB_BOARDING_PASSES_I_04_PersistenceIT {
             final var bp = cq.from(BoardingPass.class);
             final var f = bp.join(Flight.class);
             f.on(cb.equal(f.get(MappedFlight_.flightId),
-                          bp.get(MappedBoardingPass_.id).get(SegmentId_.flightId)));
+                    bp.get(MappedBoardingPass_.id).get(SegmentId_.flightId)));
             final var checkedIn = cb.count(bp);
             final var boarded = cb.count(bp.get(MappedBoardingPass_.boardingNo));
             final var notBoarded = cb.diff(checkedIn, boarded);
@@ -111,9 +111,9 @@ class DEMODB_BOARDING_PASSES_I_04_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((Flight) r[0]).getFlightId(),
-                            r -> ((Number) r[1]).longValue(),
-                            r -> ((Number) r[2]).longValue(),
-                            r -> ((Number) r[3]).longValue())
+                        r -> ((Number) r[1]).longValue(),
+                        r -> ((Number) r[2]).longValue(),
+                        r -> ((Number) r[3]).longValue())
                 .containsExactly(
                         tuple(8953, 247L, 65L, 182L),
                         tuple(9761, 404L, 248L, 156L),

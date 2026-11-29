@@ -114,12 +114,12 @@ public class RouteId {
          *
          * @param attribute {@inheritDoc} -- the lower bound and the upper bound.
          * @return {@code attribute} as {@code ["lower","upper")}, each bound in UTC, as the server
-         *         prints it, {@code 2025-10-01 00:00:00+00}; or {@code null} if {@code attribute}
-         *         is {@code null}.
+         * prints it, {@code 2025-10-01 00:00:00+00}; or {@code null} if {@code attribute}
+         * is {@code null}.
          * @throws IllegalArgumentException if {@code attribute} is not two bounds.
          * @implNote The text is the one {@link #convertToEntityAttribute(String)} reads, as
-         *         it has to be: Hibernate ORM copies an attribute it deems mutable, an array,
-         *         through both methods.
+         * it has to be: Hibernate ORM copies an attribute it deems mutable, an array,
+         * through both methods.
          */
         @Override
         public String convertToDatabaseColumn(final Instant[] attribute) {
@@ -130,10 +130,10 @@ public class RouteId {
                 throw new IllegalArgumentException("not two bounds: " + Arrays.toString(attribute));
             }
             return "[\""
-                   + BOUND.format(attribute[0].atOffset(ZoneOffset.UTC))
-                   + "\",\""
-                   + BOUND.format(attribute[1].atOffset(ZoneOffset.UTC))
-                   + "\")";
+                    + BOUND.format(attribute[0].atOffset(ZoneOffset.UTC))
+                    + "\",\""
+                    + BOUND.format(attribute[1].atOffset(ZoneOffset.UTC))
+                    + "\")";
         }
 
         /**
@@ -141,7 +141,7 @@ public class RouteId {
          *
          * @param dbData {@inheritDoc} -- the column's text, {@code ["lower","upper")}.
          * @return the lower bound and the upper bound {@code dbData} denotes, or {@code null} if
-         *         {@code dbData} is {@code null}.
+         * {@code dbData} is {@code null}.
          * @throws IllegalArgumentException if {@code dbData} is not a range of the shape
          *                                  {@code [lower,upper)}.
          */
@@ -212,7 +212,7 @@ public class RouteId {
      * @param fromInclusive the lower bound, inclusive.
      * @param toExclusive   the upper bound, exclusive.
      * @return a new array of {@code fromInclusive} and {@code toExclusive}, each truncated to
-     *         microseconds, the precision of the column.
+     * microseconds, the precision of the column.
      * @throws NullPointerException     if either bound is {@code null}.
      * @throws IllegalArgumentException if {@code fromInclusive} is not before {@code toExclusive};
      *                                  the server would store the range as {@code empty}, which is
@@ -224,7 +224,7 @@ public class RouteId {
         if (!fromInclusive.isBefore(toExclusive)) {
             throw new IllegalArgumentException(
                     "fromInclusive(" + fromInclusive + ") is not before toExclusive(" + toExclusive
-                    + ")");
+                            + ")");
         }
         return new Instant[]{fromInclusive.truncatedTo(ChronoUnit.MICROS),
                 toExclusive.truncatedTo(ChronoUnit.MICROS)};
@@ -245,9 +245,9 @@ public class RouteId {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "routeNo=" + routeNo +
-               ",validity=" + Arrays.toString(validity) +
-               '}';
+                "routeNo=" + routeNo +
+                ",validity=" + Arrays.toString(validity) +
+                '}';
     }
 
     /**
@@ -256,7 +256,7 @@ public class RouteId {
      * @param obj {@inheritDoc}
      * @return {@inheritDoc}
      * @implSpec Equality is by {@value #ATTRIBUTE_NAME_ROUTE_NO} and
-     *         {@value #ATTRIBUTE_NAME_VALIDITY}, the latter's bounds compared as instants.
+     * {@value #ATTRIBUTE_NAME_VALIDITY}, the latter's bounds compared as instants.
      */
     @Override
     public final boolean equals(final Object obj) {
@@ -264,7 +264,7 @@ public class RouteId {
             return false;
         }
         return Objects.equals(getRouteNo(), that.getRouteNo())
-               && Arrays.equals(validity, that.validity);
+                && Arrays.equals(validity, that.validity);
     }
 
     /**
@@ -272,7 +272,7 @@ public class RouteId {
      *
      * @return {@inheritDoc}
      * @implSpec The hash is over {@value #ATTRIBUTE_NAME_ROUTE_NO} and
-     *         {@value #ATTRIBUTE_NAME_VALIDITY}, consistent with {@link #equals(Object)}.
+     * {@value #ATTRIBUTE_NAME_VALIDITY}, consistent with {@link #equals(Object)}.
      */
     @Override
     public final int hashCode() {
@@ -288,8 +288,8 @@ public class RouteId {
      * {@code empty}.
      *
      * @return {@code true} if the lower bound is before the upper bound, or the attribute, or
-     *         either bound, is {@code null}, or the attribute has fewer than two bounds;
-     *         {@code false} otherwise.
+     * either bound, is {@code null}, or the attribute has fewer than two bounds;
+     * {@code false} otherwise.
      */
     @AssertTrue
     protected boolean isValidityLowerBeforeUpper() {

@@ -48,9 +48,9 @@ class Flight_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param entityInstance {@inheritDoc}
+     * @param entityInstance       {@inheritDoc}
      * @implNote The flight, found again, flies the route its persister made for it: one
-     *         valid at its scheduled departure, whose duration is its scheduled block time.
+     * valid at its scheduled departure, whose duration is its scheduled block time.
      */
     @Override
     protected void randomizedEntityInstancePersisted__(
@@ -73,11 +73,11 @@ class Flight_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param instance {@inheritDoc}
+     * @param instance             {@inheritDoc}
      * @implNote The scheduled arrival is after the scheduled departure, as the check
-     *         constraint requires; and the route, joined by the route number and a formula, is the
-     *         one of the route number valid at the scheduled departure, whose duration is the
-     *         flight's scheduled block time.
+     * constraint requires; and the route, joined by the route number and a formula, is the
+     * one of the route number valid at the scheduled departure, whose duration is the
+     * flight's scheduled block time.
      */
     @Override
     protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,

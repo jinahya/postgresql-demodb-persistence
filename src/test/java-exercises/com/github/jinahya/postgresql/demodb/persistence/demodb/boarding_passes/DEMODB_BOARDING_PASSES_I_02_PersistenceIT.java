@@ -70,7 +70,7 @@ class DEMODB_BOARDING_PASSES_I_02_PersistenceIT {
             final var sid = s.get(MappedSegment_.id);
             final var bpid = bp.get(MappedBoardingPass_.id);
             bp.on(cb.equal(bpid.get(SegmentId_.ticketNo), sid.get(SegmentId_.ticketNo)),
-                  cb.equal(bpid.get(SegmentId_.flightId), sid.get(SegmentId_.flightId)));
+                    cb.equal(bpid.get(SegmentId_.flightId), sid.get(SegmentId_.flightId)));
             cq.select(cb.count(s))
                     .where(cb.isNull(bpid.get(SegmentId_.ticketNo)));
             return em.createQuery(cq)

@@ -61,8 +61,8 @@ class DEMODB_AIRPORTS_DATA_B_01_PersistenceIT {
         assertThat(list)
                 .hasSize(65)
                 .extracting(AirportData::getAirportCode,
-                            e -> e.getAirportName(Locale.ENGLISH),
-                            e -> e.getCityName(Locale.ENGLISH))
+                        e -> e.getAirportName(Locale.ENGLISH),
+                        e -> e.getCityName(Locale.ENGLISH))
                 .startsWith(
                         tuple("AAQ", "Vityazevo", "Anapa"),
                         tuple("AER", "Sochi", "Sochi"),
@@ -84,7 +84,7 @@ class DEMODB_AIRPORTS_DATA_B_01_PersistenceIT {
             final var a = cq.from(AirportData.class);
             cq.select(a)
                     .where(cb.equal(a.get(MappedAirportData_.timezone),
-                                    ZoneId.of("Europe/Moscow")))
+                            ZoneId.of("Europe/Moscow")))
                     .orderBy(cb.asc(a.get(MappedAirportData_.airportCode)));
             return em.createQuery(cq)
                     .getResultList();
@@ -94,8 +94,8 @@ class DEMODB_AIRPORTS_DATA_B_01_PersistenceIT {
         assertThat(list)
                 .hasSize(65)
                 .extracting(AirportData::getAirportCode,
-                            e -> e.getAirportName(Locale.ENGLISH),
-                            e -> e.getCityName(Locale.ENGLISH))
+                        e -> e.getAirportName(Locale.ENGLISH),
+                        e -> e.getCityName(Locale.ENGLISH))
                 .startsWith(
                         tuple("AAQ", "Vityazevo", "Anapa"),
                         tuple("AER", "Sochi", "Sochi"),

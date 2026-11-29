@@ -124,9 +124,9 @@ public class SeatId {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "airplaneCode=" + airplaneCode +
-               ",seatNo=" + seatNo +
-               '}';
+                "airplaneCode=" + airplaneCode +
+                ",seatNo=" + seatNo +
+                '}';
     }
 
     /**
@@ -135,7 +135,7 @@ public class SeatId {
      * @param obj {@inheritDoc}
      * @return {@inheritDoc}
      * @implSpec Equality is by {@value #ATTRIBUTE_NAME_AIRPLANE_CODE} and
-     *         {@value #ATTRIBUTE_NAME_SEAT_NO}.
+     * {@value #ATTRIBUTE_NAME_SEAT_NO}.
      */
     @Override
     public final boolean equals(final Object obj) {
@@ -143,7 +143,7 @@ public class SeatId {
             return false;
         }
         return Objects.equals(getAirplaneCode(), that.getAirplaneCode())
-               && Objects.equals(getSeatNo(), that.getSeatNo());
+                && Objects.equals(getSeatNo(), that.getSeatNo());
     }
 
     /**
@@ -151,7 +151,7 @@ public class SeatId {
      *
      * @return {@inheritDoc}
      * @implSpec The hash is over {@value #ATTRIBUTE_NAME_AIRPLANE_CODE} and
-     *         {@value #ATTRIBUTE_NAME_SEAT_NO}, consistent with {@link #equals(Object)}.
+     * {@value #ATTRIBUTE_NAME_SEAT_NO}, consistent with {@link #equals(Object)}.
      */
     @Override
     public final int hashCode() {

@@ -21,7 +21,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
  */
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedAirport;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
@@ -79,6 +78,6 @@ public class Airport
     // ---------------------------------------------------------------------------------------------
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = COLUMN_NAME_AIRPORT_CODE, nullable = false, insertable = false,
-                updatable = false)
+            updatable = false)
     private AirportData airportData;
 }

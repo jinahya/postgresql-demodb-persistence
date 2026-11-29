@@ -63,39 +63,39 @@ class DEMODB_ROUTES_B_01_PersistenceIT {
         assertThat(list)
                 .hasSize(34)
                 .extracting(Route::getRouteNo,
-                            e -> e.getValidityRange((from, to) -> from + "/" + to),
-                            Route::getDepartureAirport,
-                            Route::getArrivalAirport,
-                            Route::getAirplaneCode,
-                            e -> e.getDaysOfWeekSet().stream().map(DayOfWeek::getValue).toList(),
-                            Route::getScheduledTime,
-                            Route::getDuration)
+                        e -> e.getValidityRange((from, to) -> from + "/" + to),
+                        Route::getDepartureAirport,
+                        Route::getArrivalAirport,
+                        Route::getAirplaneCode,
+                        e -> e.getDaysOfWeekSet().stream().map(DayOfWeek::getValue).toList(),
+                        Route::getScheduledTime,
+                        Route::getDuration)
                 .startsWith(
                         tuple("PG0006", "2025-10-01T00:00:00Z/2025-11-01T00:00:00Z", "SVO", "KJA",
-                              "789", List.of(6), LocalTime.of(17, 15), Duration.parse("PT4H30M")),
+                                "789", List.of(6), LocalTime.of(17, 15), Duration.parse("PT4H30M")),
                         tuple("PG0006", "2025-11-01T00:00:00Z/2025-12-01T00:00:00Z", "SVO", "KJA",
-                              "E70", List.of(1, 2, 4, 6), LocalTime.of(17, 15),
-                              Duration.parse("PT5H5M")),
+                                "E70", List.of(1, 2, 4, 6), LocalTime.of(17, 15),
+                                Duration.parse("PT5H5M")),
                         tuple("PG0006", "2025-12-01T00:00:00Z/2026-01-01T00:00:00Z", "SVO", "KJA",
-                              "339", List.of(3), LocalTime.of(17, 15), Duration.parse("PT4H40M")),
+                                "339", List.of(3), LocalTime.of(17, 15), Duration.parse("PT4H40M")),
                         tuple("PG0006", "2026-01-01T00:00:00Z/2026-02-01T00:00:00Z", "SVO", "KJA",
-                              "32N", List.of(4), LocalTime.of(17, 15), Duration.parse("PT4H55M")),
+                                "32N", List.of(4), LocalTime.of(17, 15), Duration.parse("PT4H55M")),
                         tuple("PG0012", "2025-10-01T00:00:00Z/2025-11-01T00:00:00Z", "SVO", "UFA",
-                              "351", List.of(2), LocalTime.of(13, 55), Duration.parse("PT1H55M")),
+                                "351", List.of(2), LocalTime.of(13, 55), Duration.parse("PT1H55M")),
                         tuple("PG0012", "2025-11-01T00:00:00Z/2025-12-01T00:00:00Z", "SVO", "UFA",
-                              "E70", List.of(2, 3, 5, 6, 7), LocalTime.of(13, 55),
-                              Duration.parse("PT2H5M")),
+                                "E70", List.of(2, 3, 5, 6, 7), LocalTime.of(13, 55),
+                                Duration.parse("PT2H5M")),
                         tuple("PG0012", "2025-12-01T00:00:00Z/2026-01-01T00:00:00Z", "SVO", "UFA",
-                              "E70", List.of(1, 2, 3, 5, 6, 7), LocalTime.of(13, 55),
-                              Duration.parse("PT2H5M")),
+                                "E70", List.of(1, 2, 3, 5, 6, 7), LocalTime.of(13, 55),
+                                Duration.parse("PT2H5M")),
                         tuple("PG0012", "2026-01-01T00:00:00Z/2026-02-01T00:00:00Z", "SVO", "UFA",
-                              "E70", List.of(1, 2, 3, 4, 5, 6), LocalTime.of(13, 55),
-                              Duration.parse("PT2H5M")),
+                                "E70", List.of(1, 2, 3, 4, 5, 6), LocalTime.of(13, 55),
+                                Duration.parse("PT2H5M")),
                         tuple("PG0018", "2025-10-01T00:00:00Z/2025-11-01T00:00:00Z", "SVO", "KZN",
-                              "339", List.of(3, 7), LocalTime.of(2, 5), Duration.parse("PT1H25M")),
+                                "339", List.of(3, 7), LocalTime.of(2, 5), Duration.parse("PT1H25M")),
                         tuple("PG0018", "2025-11-01T00:00:00Z/2025-12-01T00:00:00Z", "SVO", "KZN",
-                              "7M7", List.of(2, 4, 6, 7), LocalTime.of(2, 5),
-                              Duration.parse("PT1H30M")));
+                                "7M7", List.of(2, 4, 6, 7), LocalTime.of(2, 5),
+                                Duration.parse("PT1H30M")));
     }
 
     @Test
@@ -108,7 +108,7 @@ class DEMODB_ROUTES_B_01_PersistenceIT {
             cq.select(r)
                     .where(cb.equal(r.get(MappedRoute_.departureAirport), "SVO"))
                     .orderBy(cb.asc(id.get(RouteId_.routeNo)),
-                             cb.asc(id.get(RouteId_.validity)));
+                            cb.asc(id.get(RouteId_.validity)));
             return em.createQuery(cq)
                     .getResultList();
         });
@@ -117,39 +117,39 @@ class DEMODB_ROUTES_B_01_PersistenceIT {
         assertThat(list)
                 .hasSize(34)
                 .extracting(Route::getRouteNo,
-                            e -> e.getValidityRange((from, to) -> from + "/" + to),
-                            Route::getDepartureAirport,
-                            Route::getArrivalAirport,
-                            Route::getAirplaneCode,
-                            e -> e.getDaysOfWeekSet().stream().map(DayOfWeek::getValue).toList(),
-                            Route::getScheduledTime,
-                            Route::getDuration)
+                        e -> e.getValidityRange((from, to) -> from + "/" + to),
+                        Route::getDepartureAirport,
+                        Route::getArrivalAirport,
+                        Route::getAirplaneCode,
+                        e -> e.getDaysOfWeekSet().stream().map(DayOfWeek::getValue).toList(),
+                        Route::getScheduledTime,
+                        Route::getDuration)
                 .startsWith(
                         tuple("PG0006", "2025-10-01T00:00:00Z/2025-11-01T00:00:00Z", "SVO", "KJA",
-                              "789", List.of(6), LocalTime.of(17, 15), Duration.parse("PT4H30M")),
+                                "789", List.of(6), LocalTime.of(17, 15), Duration.parse("PT4H30M")),
                         tuple("PG0006", "2025-11-01T00:00:00Z/2025-12-01T00:00:00Z", "SVO", "KJA",
-                              "E70", List.of(1, 2, 4, 6), LocalTime.of(17, 15),
-                              Duration.parse("PT5H5M")),
+                                "E70", List.of(1, 2, 4, 6), LocalTime.of(17, 15),
+                                Duration.parse("PT5H5M")),
                         tuple("PG0006", "2025-12-01T00:00:00Z/2026-01-01T00:00:00Z", "SVO", "KJA",
-                              "339", List.of(3), LocalTime.of(17, 15), Duration.parse("PT4H40M")),
+                                "339", List.of(3), LocalTime.of(17, 15), Duration.parse("PT4H40M")),
                         tuple("PG0006", "2026-01-01T00:00:00Z/2026-02-01T00:00:00Z", "SVO", "KJA",
-                              "32N", List.of(4), LocalTime.of(17, 15), Duration.parse("PT4H55M")),
+                                "32N", List.of(4), LocalTime.of(17, 15), Duration.parse("PT4H55M")),
                         tuple("PG0012", "2025-10-01T00:00:00Z/2025-11-01T00:00:00Z", "SVO", "UFA",
-                              "351", List.of(2), LocalTime.of(13, 55), Duration.parse("PT1H55M")),
+                                "351", List.of(2), LocalTime.of(13, 55), Duration.parse("PT1H55M")),
                         tuple("PG0012", "2025-11-01T00:00:00Z/2025-12-01T00:00:00Z", "SVO", "UFA",
-                              "E70", List.of(2, 3, 5, 6, 7), LocalTime.of(13, 55),
-                              Duration.parse("PT2H5M")),
+                                "E70", List.of(2, 3, 5, 6, 7), LocalTime.of(13, 55),
+                                Duration.parse("PT2H5M")),
                         tuple("PG0012", "2025-12-01T00:00:00Z/2026-01-01T00:00:00Z", "SVO", "UFA",
-                              "E70", List.of(1, 2, 3, 5, 6, 7), LocalTime.of(13, 55),
-                              Duration.parse("PT2H5M")),
+                                "E70", List.of(1, 2, 3, 5, 6, 7), LocalTime.of(13, 55),
+                                Duration.parse("PT2H5M")),
                         tuple("PG0012", "2026-01-01T00:00:00Z/2026-02-01T00:00:00Z", "SVO", "UFA",
-                              "E70", List.of(1, 2, 3, 4, 5, 6), LocalTime.of(13, 55),
-                              Duration.parse("PT2H5M")),
+                                "E70", List.of(1, 2, 3, 4, 5, 6), LocalTime.of(13, 55),
+                                Duration.parse("PT2H5M")),
                         tuple("PG0018", "2025-10-01T00:00:00Z/2025-11-01T00:00:00Z", "SVO", "KZN",
-                              "339", List.of(3, 7), LocalTime.of(2, 5), Duration.parse("PT1H25M")),
+                                "339", List.of(3, 7), LocalTime.of(2, 5), Duration.parse("PT1H25M")),
                         tuple("PG0018", "2025-11-01T00:00:00Z/2025-12-01T00:00:00Z", "SVO", "KZN",
-                              "7M7", List.of(2, 4, 6, 7), LocalTime.of(2, 5),
-                              Duration.parse("PT1H30M")));
+                                "7M7", List.of(2, 4, 6, 7), LocalTime.of(2, 5),
+                                Duration.parse("PT1H30M")));
     }
 
 }

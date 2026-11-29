@@ -51,10 +51,12 @@ SELECT a.flight_id                                 AS arriving,
        d.scheduled_departure - a.scheduled_arrival AS layover
 FROM timetable a
          JOIN timetable d ON d.departure_airport = a.arrival_airport
-    AND d.scheduled_departure BETWEEN a.scheduled_arrival + INTERVAL '1 hour' AND a.scheduled_arrival + INTERVAL '4 hours'
+    AND
+                             d.scheduled_departure BETWEEN a.scheduled_arrival + INTERVAL '1 hour' AND a.scheduled_arrival + INTERVAL '4 hours'
 WHERE a.arrival_airport = 'SVO'
   AND a.scheduled_arrival_local >= TIMESTAMP '2025-10-01 00:00:00'
-  AND a.scheduled_arrival_local < TIMESTAMP '2025-10-02 00:00:00'
+  AND a.scheduled_arrival_local
+    < TIMESTAMP '2025-10-02 00:00:00'
 ORDER BY a.flight_id, d.flight_id
-LIMIT 10
+    LIMIT 10
 ;

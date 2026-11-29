@@ -58,8 +58,7 @@ ORDER BY validity
 SELECT route_no, COUNT(*) AS periods
 FROM routes
 GROUP BY route_no
-ORDER BY periods DESC, route_no
-LIMIT 5
+ORDER BY periods DESC, route_no LIMIT 5
 ;
 
 -- ------------------------------------------------------------------------------ DEMODB_ROUTES_I_03
@@ -75,10 +74,10 @@ LIMIT 5
 --  339           | Airbus A330-900neo      |     80
 --  32N           | Airbus A320neo          |     40
 -- (8 rows)
-SELECT r.airplane_code, a.model ->> 'en' AS model, COUNT(*) AS routes
+SELECT r.airplane_code, a.model ->> 'en' AS model, COUNT (*) AS routes
 FROM routes r
-         JOIN airplanes_data a
-              ON a.airplane_code = r.airplane_code
+    JOIN airplanes_data a
+ON a.airplane_code = r.airplane_code
 GROUP BY r.airplane_code, a.model
 ORDER BY routes DESC, r.airplane_code
 ;
@@ -91,7 +90,7 @@ ORDER BY routes DESC, r.airplane_code
 -- (1 row)
 SELECT COUNT(*) AS valid_today
 FROM routes
-WHERE validity @> bookings.now()
+WHERE validity @ > bookings.now()
 ;
 
 -- ------------------------------------------------------------------------------ DEMODB_ROUTES_I_05
@@ -107,7 +106,7 @@ WHERE validity @> bookings.now()
 SELECT route_no, arrival_airport, scheduled_time, days_of_week
 FROM routes
 WHERE departure_airport = 'SVO'
-  AND validity @> bookings.now()
+  AND validity @ > bookings.now()
   AND 1 = ANY (days_of_week)
 ORDER BY scheduled_time, route_no
 ;
@@ -127,7 +126,7 @@ ORDER BY scheduled_time, route_no
 SELECT d.day_of_week, COUNT(*) AS routes
 FROM routes r
          CROSS JOIN UNNEST(r.days_of_week) AS d(day_of_week)
-WHERE r.validity @> bookings.now()
+WHERE r.validity @ > bookings.now()
 GROUP BY d.day_of_week
 ORDER BY d.day_of_week
 ;

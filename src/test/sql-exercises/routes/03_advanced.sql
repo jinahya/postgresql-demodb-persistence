@@ -42,13 +42,13 @@
 --  CAN               | PG0492   | AKL             | 11:50:00
 -- (10 rows)
 SELECT DISTINCT
-    ON (departure_airport) departure_airport,
-                           route_no,
-                           arrival_airport,
-                           duration
+ON (departure_airport) departure_airport,
+    route_no,
+    arrival_airport,
+    duration
 FROM routes
 ORDER BY departure_airport, duration DESC, route_no, validity
-LIMIT 10
+    LIMIT 10
 ;
 
 -- ------------------------------------------------------------------------------ DEMODB_ROUTES_A_02
@@ -76,7 +76,7 @@ FROM routes r1
     AND r2.validity && r1.validity
 WHERE r1.departure_airport < r1.arrival_airport
 ORDER BY r1.route_no, r2.route_no
-LIMIT 10
+    LIMIT 10
 ;
 
 -- ------------------------------------------------------------------------------ DEMODB_ROUTES_A_03
@@ -96,7 +96,7 @@ LIMIT 10
 -- ... 250 rows in all.
 SELECT route_no, valid_from, previous_airplane, airplane_code
 FROM (SELECT route_no,
-             LOWER(validity)                                                   AS valid_from,
+             LOWER(validity) AS valid_from,
              airplane_code,
              LAG(airplane_code) OVER (PARTITION BY route_no ORDER BY validity) AS previous_airplane
       FROM routes) r
@@ -124,12 +124,11 @@ SELECT r.route_no,
        r.arrival_airport,
        r.airplane_code,
        a.range,
-       ROUND(((dep.coordinates <@> arr.coordinates) * 1.609344)::numeric) AS distance_km
+       ROUND(((dep.coordinates < @ > arr.coordinates) * 1.609344):: numeric) AS distance_km
 FROM routes r
          JOIN airports_data dep ON dep.airport_code = r.departure_airport
          JOIN airports_data arr ON arr.airport_code = r.arrival_airport
          JOIN airplanes_data a ON a.airplane_code = r.airplane_code
-WHERE r.validity @> bookings.now()
-ORDER BY distance_km DESC, r.route_no
-LIMIT 10
+WHERE r.validity @ > bookings.now()
+ORDER BY distance_km DESC, r.route_no LIMIT 10
 ;

@@ -73,7 +73,7 @@ public class PointAttributeConverter
      *
      * @param attribute {@inheritDoc} -- {@code x} and {@code y}.
      * @return {@code attribute} as {@code (x,y)}, or {@code null} if {@code attribute} is
-     *         {@code null}.
+     * {@code null}.
      * @throws IllegalArgumentException if {@code attribute} is not two coordinates.
      */
     @Override
@@ -92,11 +92,11 @@ public class PointAttributeConverter
      *
      * @param dbData {@inheritDoc} -- the column's text, {@code (x,y)}.
      * @return an unmodifiable list of {@code x} and {@code y} {@code dbData} denotes, or
-     *         {@code null} if {@code dbData} is {@code null}.
+     * {@code null} if {@code dbData} is {@code null}.
      * @throws IllegalArgumentException if {@code dbData} is not a point.
      * @implNote {@link Double#parseDouble(String)} reads each number as the server prints it,
-     *         {@code 1e+16}, {@code 1e-06}, {@code NaN}, {@code Infinity}; the driver sets
-     *         {@code extra_float_digits} to {@code 3}, so a value reads back exactly.
+     * {@code 1e+16}, {@code 1e-06}, {@code NaN}, {@code Infinity}; the driver sets
+     * {@code extra_float_digits} to {@code 3}, so a value reads back exactly.
      */
     @Override
     public List<Double> convertToEntityAttribute(final String dbData) {
@@ -109,7 +109,7 @@ public class PointAttributeConverter
         }
         try {
             return List.of(Double.parseDouble(matcher.group(1)),
-                           Double.parseDouble(matcher.group(2)));
+                    Double.parseDouble(matcher.group(2)));
         } catch (final NumberFormatException nfe) {
             throw new IllegalArgumentException("not a point: " + dbData, nfe);
         }

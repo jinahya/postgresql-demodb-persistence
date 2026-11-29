@@ -18,20 +18,20 @@
   #L%
   -->
 <configuration>
-  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
-    <encoder>
-      <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} -%kvp- %msg%n</pattern>
-    </encoder>
-  </appender>
-  <root level="info">
-    <appender-ref ref="CONSOLE"/>
-  </root>
-  <logger name="com.github.jinahya" level="DEBUG"/>
-  <logger name="org.hibernate" level="WARN"/>
-  <!--  <logger name="org.hibernate.SQL" level="DEBUG"/>-->
-  <!-- https://stackoverflow.com/a/1713464/330457 -->
-  <logger name="org.hibernate.orm.jdbc.bind" level="TRACE"/>
-  <logger name="uk.co.jemos.podam.api" level="INFO"/>
-  <!--  <logger name="uk.co.jemos.podam." level="ERROR"/>-->
-  <!--  <logger name="uk.co.jemos.podam.api" level="ERROR"/>-->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} -%kvp- %msg%n</pattern>
+        </encoder>
+    </appender>
+    <root level="info">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+    <logger name="com.github.jinahya" level="DEBUG"/>
+    <logger name="org.hibernate" level="WARN"/>
+    <!--  <logger name="org.hibernate.SQL" level="DEBUG"/>-->
+    <!-- https://stackoverflow.com/a/1713464/330457 -->
+    <logger name="org.hibernate.orm.jdbc.bind" level="TRACE"/>
+    <logger name="uk.co.jemos.podam.api" level="INFO"/>
+    <!--  <logger name="uk.co.jemos.podam." level="ERROR"/>-->
+    <!--  <logger name="uk.co.jemos.podam.api" level="ERROR"/>-->
 </configuration>

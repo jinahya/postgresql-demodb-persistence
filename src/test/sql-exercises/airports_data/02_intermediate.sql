@@ -65,8 +65,7 @@ ORDER BY airport_code
 SELECT timezone, COUNT(*) AS airports
 FROM airports_data
 GROUP BY timezone
-ORDER BY airports DESC, timezone
-LIMIT 10
+ORDER BY airports DESC, timezone LIMIT 10
 ;
 
 -- ----------------------------------------------------------------------- DEMODB_AIRPORTS_DATA_I_03
@@ -79,12 +78,12 @@ LIMIT 10
 --  Indonesia    |       75
 --  South Africa |       56
 -- (5 rows)
-SELECT country ->> 'en' AS country, COUNT(*) AS airports
+SELECT country ->> 'en' AS country, COUNT (*) AS airports
 FROM airports_data
 WHERE coordinates[1] < 0
 GROUP BY country ->> 'en'
 ORDER BY airports DESC, country
-LIMIT 5
+    LIMIT 5
 ;
 
 -- ----------------------------------------------------------------------- DEMODB_AIRPORTS_DATA_I_04
@@ -93,15 +92,16 @@ LIMIT 5
 -- --------------+--------------+------+---------
 -- (0 rows)
 SELECT airport_code,
-       airport_name ->> 'en' AS airport_name,
-       city ->> 'en'         AS city,
-       country ->> 'en'      AS country
+       airport_name ->> 'en' AS airport_name, city ->> 'en' AS city, country ->> 'en' AS country
 FROM airports_data
-WHERE JSONB_TYPEOF(airport_name -> 'en') IS DISTINCT FROM 'string'
-   OR JSONB_TYPEOF(city -> 'en') IS DISTINCT FROM 'string'
-   OR JSONB_TYPEOF(country -> 'en') IS DISTINCT FROM 'string'
-   OR BTRIM(airport_name ->> 'en') = ''
-   OR BTRIM(city ->> 'en') = ''
-   OR BTRIM(country ->> 'en') = ''
+WHERE JSONB_TYPEOF(airport_name -> 'en') IS DISTINCT
+FROM 'string'
+    OR JSONB_TYPEOF(city -> 'en') IS DISTINCT
+FROM 'string'
+    OR JSONB_TYPEOF(country -> 'en') IS DISTINCT
+FROM 'string'
+    OR BTRIM(airport_name ->> 'en') = ''
+    OR BTRIM(city ->> 'en') = ''
+    OR BTRIM(country ->> 'en') = ''
 ORDER BY airport_code
 ;

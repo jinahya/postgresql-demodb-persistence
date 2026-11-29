@@ -22,7 +22,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedRoute;
 import lombok.extern.slf4j.Slf4j;
-
 import nl.jqno.equalsverifier.Warning;
 import nl.jqno.equalsverifier.api.SingleTypeEqualsVerifierApi;
 import org.junit.jupiter.api.DisplayName;
@@ -88,17 +87,17 @@ class Route_Test
      * {@inheritDoc}
      *
      * @implNote {@link Route#equals(Object) equals} compares the
-     *         {@value MappedRoute#COLUMN_NAME_ROUTE_NO} and
-     *         {@value MappedRoute#COLUMN_NAME_VALIDITY} attributes, the pair the table's exclusion
-     *         constraint keeps apart, not the {@code
+     * {@value MappedRoute#COLUMN_NAME_ROUTE_NO} and
+     * {@value MappedRoute#COLUMN_NAME_VALIDITY} attributes, the pair the table's exclusion
+     * constraint keeps apart, not the {@code
      * @EmbeddedId} which reads the same two columns; every other attribute is mutable
-     *         state.
+     * state.
      */
     @Override
     public SingleTypeEqualsVerifierApi<Route> equals_verifier_() {
         return super.equals_verifier_()
                 .suppress(Warning.ALL_FIELDS_SHOULD_BE_USED,
-                          Warning.IDENTICAL_COPY_FOR_VERSIONED_ENTITY,
-                          Warning.STRICT_HASHCODE);
+                        Warning.IDENTICAL_COPY_FOR_VERSIONED_ENTITY,
+                        Warning.STRICT_HASHCODE);
     }
 }

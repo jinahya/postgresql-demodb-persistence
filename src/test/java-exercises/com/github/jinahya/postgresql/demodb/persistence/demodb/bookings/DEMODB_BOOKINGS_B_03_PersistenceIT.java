@@ -60,11 +60,11 @@ class DEMODB_BOOKINGS_B_03_PersistenceIT {
                 .extracting(Booking::getBookRef, Booking::getBookDate, Booking::getTotalAmount)
                 .containsExactly(
                         tuple("7UU4BE", Instant.parse("2025-09-20T04:54:14.10585Z"),
-                              new BigDecimal("915250.00")),
+                                new BigDecimal("915250.00")),
                         tuple("3OSUL8", Instant.parse("2025-10-13T09:23:52.261287Z"),
-                              new BigDecimal("741100.00")),
+                                new BigDecimal("741100.00")),
                         tuple("613WY4", Instant.parse("2025-10-14T03:44:02.154647Z"),
-                              new BigDecimal("717450.00")));
+                                new BigDecimal("717450.00")));
     }
 
     @Test
@@ -85,11 +85,11 @@ class DEMODB_BOOKINGS_B_03_PersistenceIT {
                 .extracting(Booking::getBookRef, Booking::getBookDate, Booking::getTotalAmount)
                 .containsExactly(
                         tuple("7UU4BE", Instant.parse("2025-09-20T04:54:14.10585Z"),
-                              new BigDecimal("915250.00")),
+                                new BigDecimal("915250.00")),
                         tuple("3OSUL8", Instant.parse("2025-10-13T09:23:52.261287Z"),
-                              new BigDecimal("741100.00")),
+                                new BigDecimal("741100.00")),
                         tuple("613WY4", Instant.parse("2025-10-14T03:44:02.154647Z"),
-                              new BigDecimal("717450.00")));
+                                new BigDecimal("717450.00")));
     }
 
 }

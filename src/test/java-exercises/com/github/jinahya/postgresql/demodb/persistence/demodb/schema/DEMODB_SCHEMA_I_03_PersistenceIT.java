@@ -71,8 +71,8 @@ class DEMODB_SCHEMA_I_03_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((AirplaneData) r[0]).getAirplaneCode(),
-                            r -> ((AirplaneData) r[0]).getModelName(Locale.ENGLISH),
-                            r -> r[1])
+                        r -> ((AirplaneData) r[0]).getModelName(Locale.ENGLISH),
+                        r -> r[1])
                 .containsExactly(
                         tuple("77W", "Boeing 777-300ER", new BigDecimal("7669794850.00")),
                         tuple("789", "Boeing 787-9 Dreamliner", new BigDecimal("5208898700.00")),
@@ -103,8 +103,8 @@ class DEMODB_SCHEMA_I_03_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((AirplaneData) r[0]).getAirplaneCode(),
-                            r -> ((AirplaneData) r[0]).getModelName(Locale.ENGLISH),
-                            r -> r[1])
+                        r -> ((AirplaneData) r[0]).getModelName(Locale.ENGLISH),
+                        r -> r[1])
                 .containsExactly(
                         tuple("77W", "Boeing 777-300ER", new BigDecimal("7669794850.00")),
                         tuple("789", "Boeing 787-9 Dreamliner", new BigDecimal("5208898700.00")),

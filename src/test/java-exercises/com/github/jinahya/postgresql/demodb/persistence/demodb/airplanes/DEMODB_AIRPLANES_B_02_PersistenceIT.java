@@ -61,9 +61,9 @@ class DEMODB_AIRPLANES_B_02_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Airplane::getAirplaneCode,
-                            Airplane::getModel,
-                            Airplane::getRange,
-                            Airplane::getSpeed)
+                        Airplane::getModel,
+                        Airplane::getRange,
+                        Airplane::getSpeed)
                 .containsExactly(
                         tuple("76F", "Boeing 767-300F", 6000, 850),
                         tuple("77W", "Boeing 777-300ER", 14600, 905),
@@ -86,9 +86,9 @@ class DEMODB_AIRPLANES_B_02_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Airplane::getAirplaneCode,
-                            Airplane::getModel,
-                            Airplane::getRange,
-                            Airplane::getSpeed)
+                        Airplane::getModel,
+                        Airplane::getRange,
+                        Airplane::getSpeed)
                 .containsExactly(
                         tuple("76F", "Boeing 767-300F", 6000, 850),
                         tuple("77W", "Boeing 777-300ER", 14600, 905),

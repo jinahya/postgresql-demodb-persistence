@@ -92,5 +92,6 @@ FROM bookings
 WHERE book_date >= TIMESTAMPTZ '2025-10-01 00:00:00+00'
   AND book_date < TIMESTAMPTZ '2025-10-02 00:00:00+00'
 ORDER BY book_date, book_ref
-LIMIT 20 OFFSET 20
+    LIMIT 20
+OFFSET 20
 ;

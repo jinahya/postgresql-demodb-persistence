@@ -77,7 +77,7 @@ class DEMODB_TIMETABLE_I_02_PersistenceIT {
             cq.select(cb.array(departureAirport, arrivalAirport, cb.count(t)))
                     .groupBy(departureAirport, arrivalAirport)
                     .orderBy(cb.desc(cb.count(t)), cb.asc(departureAirport),
-                             cb.asc(arrivalAirport));
+                            cb.asc(arrivalAirport));
             return em.createQuery(cq)
                     .setMaxResults(5)
                     .getResultList();

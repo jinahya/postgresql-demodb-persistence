@@ -66,25 +66,25 @@ class DEMODB_BOOKINGS_B_04_PersistenceIT {
                 .extracting(Booking::getBookRef, Booking::getBookDate, Booking::getTotalAmount)
                 .startsWith(
                         tuple("0GLNZI", Instant.parse("2025-10-01T00:01:30.918125Z"),
-                              new BigDecimal("12075.00")),
+                                new BigDecimal("12075.00")),
                         tuple("M9ZJIV", Instant.parse("2025-10-01T00:01:34.386935Z"),
-                              new BigDecimal("9750.00")),
+                                new BigDecimal("9750.00")),
                         tuple("WU45PM", Instant.parse("2025-10-01T00:01:35.027927Z"),
-                              new BigDecimal("2500.00")),
+                                new BigDecimal("2500.00")),
                         tuple("2L26GJ", Instant.parse("2025-10-01T00:01:36.898209Z"),
-                              new BigDecimal("12250.00")),
+                                new BigDecimal("12250.00")),
                         tuple("Z5FA7T", Instant.parse("2025-10-01T00:01:44.870713Z"),
-                              new BigDecimal("33500.00")),
+                                new BigDecimal("33500.00")),
                         tuple("04UWDM", Instant.parse("2025-10-01T00:01:48.064918Z"),
-                              new BigDecimal("47750.00")),
+                                new BigDecimal("47750.00")),
                         tuple("5SODYM", Instant.parse("2025-10-01T00:01:52.593366Z"),
-                              new BigDecimal("44000.00")),
+                                new BigDecimal("44000.00")),
                         tuple("6C54DM", Instant.parse("2025-10-01T00:02:09.186487Z"),
-                              new BigDecimal("46850.00")),
+                                new BigDecimal("46850.00")),
                         tuple("7VE52V", Instant.parse("2025-10-01T00:02:10.809042Z"),
-                              new BigDecimal("1750.00")),
+                                new BigDecimal("1750.00")),
                         tuple("I32M88", Instant.parse("2025-10-01T00:02:17.050868Z"),
-                              new BigDecimal("30500.00")));
+                                new BigDecimal("30500.00")));
     }
 
     @Test
@@ -96,7 +96,7 @@ class DEMODB_BOOKINGS_B_04_PersistenceIT {
             final var bookDate = b.get(MappedBooking_.bookDate);
             cq.select(b)
                     .where(cb.greaterThanOrEqualTo(bookDate, Instant.parse("2025-10-01T00:00:00Z")),
-                           cb.lessThan(bookDate, Instant.parse("2025-10-02T00:00:00Z")))
+                            cb.lessThan(bookDate, Instant.parse("2025-10-02T00:00:00Z")))
                     .orderBy(cb.asc(bookDate), cb.asc(b.get(MappedBooking_.bookRef)));
             return em.createQuery(cq)
                     .setFirstResult(20)
@@ -110,25 +110,25 @@ class DEMODB_BOOKINGS_B_04_PersistenceIT {
                 .extracting(Booking::getBookRef, Booking::getBookDate, Booking::getTotalAmount)
                 .startsWith(
                         tuple("0GLNZI", Instant.parse("2025-10-01T00:01:30.918125Z"),
-                              new BigDecimal("12075.00")),
+                                new BigDecimal("12075.00")),
                         tuple("M9ZJIV", Instant.parse("2025-10-01T00:01:34.386935Z"),
-                              new BigDecimal("9750.00")),
+                                new BigDecimal("9750.00")),
                         tuple("WU45PM", Instant.parse("2025-10-01T00:01:35.027927Z"),
-                              new BigDecimal("2500.00")),
+                                new BigDecimal("2500.00")),
                         tuple("2L26GJ", Instant.parse("2025-10-01T00:01:36.898209Z"),
-                              new BigDecimal("12250.00")),
+                                new BigDecimal("12250.00")),
                         tuple("Z5FA7T", Instant.parse("2025-10-01T00:01:44.870713Z"),
-                              new BigDecimal("33500.00")),
+                                new BigDecimal("33500.00")),
                         tuple("04UWDM", Instant.parse("2025-10-01T00:01:48.064918Z"),
-                              new BigDecimal("47750.00")),
+                                new BigDecimal("47750.00")),
                         tuple("5SODYM", Instant.parse("2025-10-01T00:01:52.593366Z"),
-                              new BigDecimal("44000.00")),
+                                new BigDecimal("44000.00")),
                         tuple("6C54DM", Instant.parse("2025-10-01T00:02:09.186487Z"),
-                              new BigDecimal("46850.00")),
+                                new BigDecimal("46850.00")),
                         tuple("7VE52V", Instant.parse("2025-10-01T00:02:10.809042Z"),
-                              new BigDecimal("1750.00")),
+                                new BigDecimal("1750.00")),
                         tuple("I32M88", Instant.parse("2025-10-01T00:02:17.050868Z"),
-                              new BigDecimal("30500.00")));
+                                new BigDecimal("30500.00")));
     }
 
 }

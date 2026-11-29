@@ -55,10 +55,10 @@ class DEMODB_TICKETS_B_01_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Ticket::getTicketNo,
-                            Ticket::getBookRef,
-                            Ticket::getPassengerId,
-                            Ticket::getPassengerName,
-                            Ticket::getOutbound)
+                        Ticket::getBookRef,
+                        Ticket::getPassengerId,
+                        Ticket::getPassengerName,
+                        Ticket::getOutbound)
                 .containsExactly(
                         tuple("0005434564147", "0000EG", "CA 1985281597520", "John Beland", true),
                         tuple("0005434564152", "0000EG", "CA 1985281597520", "John Beland", false));
@@ -79,10 +79,10 @@ class DEMODB_TICKETS_B_01_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Ticket::getTicketNo,
-                            Ticket::getBookRef,
-                            Ticket::getPassengerId,
-                            Ticket::getPassengerName,
-                            Ticket::getOutbound)
+                        Ticket::getBookRef,
+                        Ticket::getPassengerId,
+                        Ticket::getPassengerName,
+                        Ticket::getOutbound)
                 .containsExactly(
                         tuple("0005434564147", "0000EG", "CA 1985281597520", "John Beland", true),
                         tuple("0005434564152", "0000EG", "CA 1985281597520", "John Beland", false));

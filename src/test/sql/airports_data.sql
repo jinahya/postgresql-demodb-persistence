@@ -43,8 +43,7 @@ WHERE airport_code !~ '^[A-Z]{3}$'
 -- --------------------------------------------------------------------- airport_name, city, country
 -- the three are jsonb; in which languages. Every row an object, with an en and a ru name.
 SELECT k AS language, COUNT(*) AS airports
-FROM airports_data,
-     jsonb_object_keys(airport_name) k
+FROM airports_data, jsonb_object_keys(airport_name) k
 GROUP BY k
 ORDER BY k
 ;
@@ -72,19 +71,19 @@ FROM airports_data
 ;
 
 -- the countries with the most airports; the United States has 1129.
-SELECT country ->> 'en' AS country, COUNT(*) AS airports
+SELECT country ->> 'en' AS country, COUNT (*) AS airports
 FROM airports_data
 GROUP BY country ->> 'en'
 ORDER BY airports DESC, country ASC
-LIMIT 5
+    LIMIT 5
 ;
 
 -- the cities with the most airports; London has 8.
-SELECT city ->> 'en' AS city, COUNT(*) AS airports
+SELECT city ->> 'en' AS city, COUNT (*) AS airports
 FROM airports_data
 GROUP BY city ->> 'en'
 ORDER BY airports DESC, city ASC
-LIMIT 5
+    LIMIT 5
 ;
 
 
@@ -125,8 +124,7 @@ WHERE NOT EXISTS (SELECT 1
 SELECT timezone, COUNT(*) AS airports
 FROM airports_data
 GROUP BY timezone
-ORDER BY airports DESC, timezone ASC
-LIMIT 5
+ORDER BY airports DESC, timezone ASC LIMIT 5
 ;
 
 

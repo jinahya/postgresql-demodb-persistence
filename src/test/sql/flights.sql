@@ -61,7 +61,7 @@ WHERE route_no !~ '^PG[0-9]{4}$'
 -- no rows: every flight has its route.
 SELECT f.flight_id, f.route_no, f.scheduled_departure
 FROM flights f
-         LEFT OUTER JOIN routes r ON r.route_no = f.route_no AND r.validity @> f.scheduled_departure
+         LEFT OUTER JOIN routes r ON r.route_no = f.route_no AND r.validity @ > f.scheduled_departure
 WHERE r.route_no IS NULL
 ;
 
@@ -69,8 +69,7 @@ WHERE r.route_no IS NULL
 SELECT route_no, COUNT(*) AS flights
 FROM flights
 GROUP BY route_no
-ORDER BY flights DESC, route_no ASC
-LIMIT 5
+ORDER BY flights DESC, route_no ASC LIMIT 5
 ;
 
 
@@ -118,9 +117,7 @@ HAVING COUNT(*) > 1
 -- ---------------------------------------------------------------- actual_departure, actual_arrival
 -- which statuses have the two; Arrived has both, Departed the departure only, every other status neither.
 SELECT status,
-       COUNT(*) FILTER (WHERE actual_departure IS NULL) AS no_departure,
-       COUNT(*) FILTER (WHERE actual_arrival IS NULL)   AS no_arrival,
-       COUNT(*)                                         AS flights
+       COUNT(*) FILTER (WHERE actual_departure IS NULL) AS no_departure, COUNT(*) FILTER (WHERE actual_arrival IS NULL)   AS no_arrival, COUNT(*) AS flights
 FROM flights
 GROUP BY status
 ORDER BY status

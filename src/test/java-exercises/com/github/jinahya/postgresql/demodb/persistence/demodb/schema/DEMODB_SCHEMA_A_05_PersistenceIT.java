@@ -28,6 +28,6 @@ import org.junit.jupiter.api.DisplayName;
  */
 @DisplayName(
         "DEMODB_SCHEMA_A_05: the segments which do not connect to the previous one of their " +
-        "ticket")
+                "ticket")
 class DEMODB_SCHEMA_A_05_PersistenceIT {
 }

@@ -16,7 +16,7 @@
  * @author Jin Kwon &lt;onacit_at_gmail.com&gt;
  * @see <a href="https://postgrespro.com/community/demodb">The demonstration database</a>
  * @see <a href="https://postgrespro.com/docs/postgrespro/current/demodb-bookings">Schema
- *         description</a>
+ * description</a>
  */
 package com.github.jinahya.postgresql.demodb.persistence.mapped;
 

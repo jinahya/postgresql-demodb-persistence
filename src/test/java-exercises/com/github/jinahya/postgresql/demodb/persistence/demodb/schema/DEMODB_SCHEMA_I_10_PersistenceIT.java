@@ -66,31 +66,31 @@ class DEMODB_SCHEMA_I_10_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((Booking) r[0]).getBookRef(),
-                            r -> ((Booking) r[0]).getBookDate(),
-                            r -> ((Ticket) r[1]).getPassengerId(),
-                            r -> ((Ticket) r[1]).getTicketNo(),
-                            r -> ((Ticket) r[2]).getTicketNo())
+                        r -> ((Booking) r[0]).getBookDate(),
+                        r -> ((Ticket) r[1]).getPassengerId(),
+                        r -> ((Ticket) r[1]).getTicketNo(),
+                        r -> ((Ticket) r[2]).getTicketNo())
                 .containsExactly(
                         tuple("0000EG", Instant.parse("2025-11-16T21:21:48.411495Z"),
-                              "CA 1985281597520", "0005434564147", "0005434564152"),
+                                "CA 1985281597520", "0005434564147", "0005434564152"),
                         tuple("00040W", Instant.parse("2025-10-13T09:50:50.314587Z"),
-                              "IN 2849974177127", "0005433488169", "0005433488174"),
+                                "IN 2849974177127", "0005433488169", "0005433488174"),
                         tuple("000562", Instant.parse("2025-09-11T10:21:54.084444Z"),
-                              "CN 8124086130640", "0005432379163", "0005432379166"),
+                                "CN 8124086130640", "0005432379163", "0005432379166"),
                         tuple("000562", Instant.parse("2025-09-11T10:21:54.084444Z"),
-                              "CN 8278780386895", "0005432379152", "0005432379162"),
+                                "CN 8278780386895", "0005432379152", "0005432379162"),
                         tuple("000AB9", Instant.parse("2025-09-14T09:38:24.862062Z"),
-                              "FR 9136453193331", "0005432484130", "0005432484139"),
+                                "FR 9136453193331", "0005432484130", "0005432484139"),
                         tuple("000CTL", Instant.parse("2025-09-12T03:00:50.050639Z"),
-                              "CA 1858375121919", "0005432403569", "0005432403579"),
+                                "CA 1858375121919", "0005432403569", "0005432403579"),
                         tuple("000CTL", Instant.parse("2025-09-12T03:00:50.050639Z"),
-                              "CA 4214750109906", "0005432403583", "0005432403584"),
+                                "CA 4214750109906", "0005432403583", "0005432403584"),
                         tuple("000FHR", Instant.parse("2025-09-20T01:23:24.977241Z"),
-                              "US 6852803198732", "0005432684628", "0005432684637"),
+                                "US 6852803198732", "0005432684628", "0005432684637"),
                         tuple("000J03", Instant.parse("2025-09-21T10:36:16.247585Z"),
-                              "DE 5115949846908", "0005432733791", "0005432733800"),
+                                "DE 5115949846908", "0005432733791", "0005432733800"),
                         tuple("000J03", Instant.parse("2025-09-21T10:36:16.247585Z"),
-                              "DE 9841850206654", "0005432733806", "0005432733808"));
+                                "DE 9841850206654", "0005432733806", "0005432733808"));
     }
 
     @Test
@@ -101,14 +101,14 @@ class DEMODB_SCHEMA_I_10_PersistenceIT {
             final var b = cq.from(Booking.class);
             final var o = b.join(Ticket.class);
             o.on(cb.equal(o.get(Ticket_.booking), b),
-                 cb.isTrue(o.get(MappedTicket_.outbound)));
+                    cb.isTrue(o.get(MappedTicket_.outbound)));
             final var i = b.join(Ticket.class);
             i.on(cb.equal(i.get(Ticket_.booking), o.get(Ticket_.booking)),
-                 cb.equal(i.get(MappedTicket_.passengerId), o.get(MappedTicket_.passengerId)),
-                 cb.isFalse(i.get(MappedTicket_.outbound)));
+                    cb.equal(i.get(MappedTicket_.passengerId), o.get(MappedTicket_.passengerId)),
+                    cb.isFalse(i.get(MappedTicket_.outbound)));
             cq.select(cb.array(b, o, i))
                     .orderBy(cb.asc(b.get(MappedBooking_.bookRef)),
-                             cb.asc(o.get(MappedTicket_.passengerId)));
+                            cb.asc(o.get(MappedTicket_.passengerId)));
             return em.createQuery(cq)
                     .setMaxResults(10)
                     .getResultList();
@@ -116,31 +116,31 @@ class DEMODB_SCHEMA_I_10_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((Booking) r[0]).getBookRef(),
-                            r -> ((Booking) r[0]).getBookDate(),
-                            r -> ((Ticket) r[1]).getPassengerId(),
-                            r -> ((Ticket) r[1]).getTicketNo(),
-                            r -> ((Ticket) r[2]).getTicketNo())
+                        r -> ((Booking) r[0]).getBookDate(),
+                        r -> ((Ticket) r[1]).getPassengerId(),
+                        r -> ((Ticket) r[1]).getTicketNo(),
+                        r -> ((Ticket) r[2]).getTicketNo())
                 .containsExactly(
                         tuple("0000EG", Instant.parse("2025-11-16T21:21:48.411495Z"),
-                              "CA 1985281597520", "0005434564147", "0005434564152"),
+                                "CA 1985281597520", "0005434564147", "0005434564152"),
                         tuple("00040W", Instant.parse("2025-10-13T09:50:50.314587Z"),
-                              "IN 2849974177127", "0005433488169", "0005433488174"),
+                                "IN 2849974177127", "0005433488169", "0005433488174"),
                         tuple("000562", Instant.parse("2025-09-11T10:21:54.084444Z"),
-                              "CN 8124086130640", "0005432379163", "0005432379166"),
+                                "CN 8124086130640", "0005432379163", "0005432379166"),
                         tuple("000562", Instant.parse("2025-09-11T10:21:54.084444Z"),
-                              "CN 8278780386895", "0005432379152", "0005432379162"),
+                                "CN 8278780386895", "0005432379152", "0005432379162"),
                         tuple("000AB9", Instant.parse("2025-09-14T09:38:24.862062Z"),
-                              "FR 9136453193331", "0005432484130", "0005432484139"),
+                                "FR 9136453193331", "0005432484130", "0005432484139"),
                         tuple("000CTL", Instant.parse("2025-09-12T03:00:50.050639Z"),
-                              "CA 1858375121919", "0005432403569", "0005432403579"),
+                                "CA 1858375121919", "0005432403569", "0005432403579"),
                         tuple("000CTL", Instant.parse("2025-09-12T03:00:50.050639Z"),
-                              "CA 4214750109906", "0005432403583", "0005432403584"),
+                                "CA 4214750109906", "0005432403583", "0005432403584"),
                         tuple("000FHR", Instant.parse("2025-09-20T01:23:24.977241Z"),
-                              "US 6852803198732", "0005432684628", "0005432684637"),
+                                "US 6852803198732", "0005432684628", "0005432684637"),
                         tuple("000J03", Instant.parse("2025-09-21T10:36:16.247585Z"),
-                              "DE 5115949846908", "0005432733791", "0005432733800"),
+                                "DE 5115949846908", "0005432733791", "0005432733800"),
                         tuple("000J03", Instant.parse("2025-09-21T10:36:16.247585Z"),
-                              "DE 9841850206654", "0005432733806", "0005432733808"));
+                                "DE 9841850206654", "0005432733806", "0005432733808"));
     }
 
 }

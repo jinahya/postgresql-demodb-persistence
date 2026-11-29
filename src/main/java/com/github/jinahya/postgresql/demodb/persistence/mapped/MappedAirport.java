@@ -191,13 +191,13 @@ public abstract class MappedAirport {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "airportCode=" + airportCode +
-               ",airportName=" + airportName +
-               ",city=" + city +
-               ",country=" + country +
-               ",coordinates=" + coordinates +
-               ",timezone=" + timezone +
-               '}';
+                "airportCode=" + airportCode +
+                ",airportName=" + airportName +
+                ",city=" + city +
+                ",country=" + country +
+                ",coordinates=" + coordinates +
+                ",timezone=" + timezone +
+                '}';
     }
 
     /**
@@ -206,7 +206,7 @@ public abstract class MappedAirport {
      * @param obj {@inheritDoc}
      * @return {@inheritDoc}
      * @implSpec Equality is by the {@link Id @Id} attribute,
-     *         {@value #ATTRIBUTE_NAME_AIRPORT_CODE}, alone.
+     * {@value #ATTRIBUTE_NAME_AIRPORT_CODE}, alone.
      */
     @Override
     public final boolean equals(final Object obj) {
@@ -221,7 +221,7 @@ public abstract class MappedAirport {
      *
      * @return {@inheritDoc}
      * @implSpec The hash is over the {@link Id @Id} attribute, consistent with
-     *         {@link #equals(Object)}.
+     * {@link #equals(Object)}.
      */
     @Override
     public final int hashCode() {
@@ -240,19 +240,19 @@ public abstract class MappedAirport {
      * {@link jakarta.validation.constraints.AssertTrue @AssertTrue}.
      *
      * @return {@code true} if the longitude and the latitude are within their ranges, or the
-     *         attribute, or either coordinate, is {@code null}, or the attribute has fewer than two
-     *         coordinates; {@code false} otherwise.
+     * attribute, or either coordinate, is {@code null}, or the attribute has fewer than two
+     * coordinates; {@code false} otherwise.
      */
     protected boolean isCoordinatesInRange() {
         final var coordinates = getCoordinates();
         if (coordinates == null || coordinates.size() < SIZE_MIN_COORDINATES
-            || coordinates.get(0) == null || coordinates.get(1) == null) {
+                || coordinates.get(0) == null || coordinates.get(1) == null) {
             return true;
         }
         final double longitude = coordinates.get(0);
         final double latitude = coordinates.get(1);
         return longitude >= -180.0d && longitude <= 180.0d
-               && latitude >= -90.0d && latitude <= 90.0d;
+                && latitude >= -90.0d && latitude <= 90.0d;
     }
 
     // --------------------------------------------------------------------------------- airportCode
@@ -328,7 +328,7 @@ public abstract class MappedAirport {
      * Returns current value of {@value #ATTRIBUTE_NAME_TIMEZONE} attribute as a {@link TimeZone}.
      *
      * @return current value of {@value #ATTRIBUTE_NAME_TIMEZONE} attribute as a {@link TimeZone};
-     *         {@code null} if it is {@code null}.
+     * {@code null} if it is {@code null}.
      */
     @Transient
     public TimeZone getTimezoneAsTimeZone() {

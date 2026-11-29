@@ -28,6 +28,6 @@ import org.junit.jupiter.api.DisplayName;
  */
 @DisplayName(
         "DEMODB_SCHEMA_I_05: the passengers and the seats of the flights from Sheremetyevo in " +
-        "the next 24 hours")
+                "the next 24 hours")
 class DEMODB_SCHEMA_I_05_PersistenceIT {
 }

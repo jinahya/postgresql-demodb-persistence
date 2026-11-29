@@ -44,8 +44,7 @@
 SELECT country, COUNT(*) AS airports
 FROM airports
 GROUP BY country
-ORDER BY airports DESC, country
-LIMIT 10
+ORDER BY airports DESC, country LIMIT 10
 ;
 
 -- ---------------------------------------------------------------------------- DEMODB_AIRPORTS_I_02

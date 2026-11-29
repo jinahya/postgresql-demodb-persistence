@@ -46,9 +46,9 @@ class Segment_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param instance {@inheritDoc}
+     * @param instance             {@inheritDoc}
      * @implNote The ticket and the flight, lazy associations over the identifier, resolve
-     *         to the ones of the identifier.
+     * to the ones of the identifier.
      */
     @Override
     protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,

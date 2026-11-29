@@ -54,9 +54,9 @@ class BoardingPass_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param entityInstance {@inheritDoc}
+     * @param entityInstance       {@inheritDoc}
      * @implNote The pass, found again, is of a seat of the airplane of its flight's route,
-     *         which its persister made, of the segment's fare conditions.
+     * which its persister made, of the segment's fare conditions.
      */
     @Override
     protected void randomizedEntityInstancePersisted__(
@@ -81,9 +81,9 @@ class BoardingPass_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param instance {@inheritDoc}
+     * @param instance             {@inheritDoc}
      * @implNote The segment, a lazy association over the identifier, resolves to the one of
-     *         the identifier.
+     * the identifier.
      */
     @Override
     protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
@@ -144,7 +144,7 @@ class BoardingPass_PersistenceIT
         void __NamedQuery() {
             applyEntityManager(PERSISTENCE_UNIT_NAME, em -> {
                 final var found = em.createNamedQuery("selectByFlightIdAndBoardingNo",
-                                                      BoardingPass.class)
+                                BoardingPass.class)
                         .setParameter("flightId", FLIGHT_ID)
                         .setParameter("boardingNo", 1)
                         .getSingleResult();
@@ -233,7 +233,7 @@ class BoardingPass_PersistenceIT
         void __NamedQuery() {
             applyEntityManager(PERSISTENCE_UNIT_NAME, em -> {
                 final var found = em.createNamedQuery("selectByFlightIdAndSeatNo",
-                                                      BoardingPass.class)
+                                BoardingPass.class)
                         .setParameter("flightId", FLIGHT_ID)
                         .setParameter("seatNo", "9C")
                         .getSingleResult();
@@ -323,7 +323,7 @@ class BoardingPass_PersistenceIT
         void __NamedQuery() {
             applyEntityManager(PERSISTENCE_UNIT_NAME, em -> {
                 final var all = em.createNamedQuery("selectAllByFlightIdOrderByBoardingNoAac",
-                                                    BoardingPass.class)
+                                BoardingPass.class)
                         .setParameter("flightId", FLIGHT_ID)
                         .getResultList();
                 assertThat(all).as("passes of flight %s", FLIGHT_ID)
@@ -410,7 +410,7 @@ class BoardingPass_PersistenceIT
         void __NamedQuery() {
             applyEntityManager(PERSISTENCE_UNIT_NAME, em -> {
                 final var all = em.createNamedQuery("selectAllByFlightIdOrderBySeatNoAsc",
-                                                    BoardingPass.class)
+                                BoardingPass.class)
                         .setParameter("flightId", FLIGHT_ID)
                         .getResultList();
                 assertThat(all).as("passes of flight %s", FLIGHT_ID)

@@ -22,7 +22,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
 
 import com.github.jinahya.persistence.test.util.AbstractEntityPersister;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedAirplaneData;
-
 import jakarta.persistence.EntityManager;
 
 import java.util.Locale;

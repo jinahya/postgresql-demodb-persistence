@@ -66,9 +66,9 @@ class Airplane_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param instance {@inheritDoc}
+     * @param instance             {@inheritDoc}
      * @implNote The model is the name in the session's language, no longer JSON, and the
-     *         association reaches the airplane data of the code.
+     * association reaches the airplane data of the code.
      */
     @Override
     protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
@@ -88,9 +88,9 @@ class Airplane_PersistenceIT
      * the same query, and checks that the fetch join, an inner join, loses no row of the view.
      *
      * @implNote The number of instances is counted with
-     *         {@link JinahyaEntityManagerUtils#selectEntityCount(jakarta.persistence.EntityManager,
-     *         Class)}, of the view and of the table alike; the view reads every row of the table,
-     *         so the three numbers are the same.
+     * {@link JinahyaEntityManagerUtils#selectEntityCount(jakarta.persistence.EntityManager,
+     * Class)}, of the view and of the table alike; the view reads every row of the table,
+     * so the three numbers are the same.
      */
     @DisplayName("a fetch join loads the airplane data with every airplane")
     @Test

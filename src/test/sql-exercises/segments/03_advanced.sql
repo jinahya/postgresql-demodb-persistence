@@ -37,15 +37,13 @@
 --          5 |  5250.00 | 10500.00 |  2.00
 -- (5 rows)
 SELECT flight_id,
-       MIN(price) FILTER (WHERE fare_conditions = 'Economy')  AS economy,
-       MIN(price) FILTER (WHERE fare_conditions = 'Business') AS business,
-       ROUND(MIN(price) FILTER (WHERE fare_conditions = 'Business') / MIN(price) FILTER (WHERE fare_conditions = 'Economy'), 2) AS ratio
+       MIN(price) FILTER (WHERE fare_conditions = 'Economy')  AS economy, MIN(price) FILTER (WHERE fare_conditions = 'Business') AS business, ROUND(MIN(price) FILTER (WHERE fare_conditions = 'Business') / MIN(price) FILTER (WHERE fare_conditions = 'Economy'), 2) AS ratio
 FROM segments
 GROUP BY flight_id
 HAVING MIN(price) FILTER (WHERE fare_conditions = 'Economy') > 0
    AND COUNT(*) FILTER (WHERE fare_conditions = 'Business') > 0
 ORDER BY ratio DESC, flight_id
-LIMIT 5
+    LIMIT 5
 ;
 
 -- ---------------------------------------------------------------------------- DEMODB_SEGMENTS_A_02
@@ -60,7 +58,7 @@ LIMIT 5
 SELECT COUNT(*) AS segments
 FROM segments s
          JOIN flights f ON f.flight_id = s.flight_id
-         JOIN routes r ON r.route_no = f.route_no AND r.validity @> f.scheduled_departure
+         JOIN routes r ON r.route_no = f.route_no AND r.validity @ > f.scheduled_departure
 WHERE f.scheduled_departure >= TIMESTAMPTZ '2025-10-01 00:00:00+00'
   AND f.scheduled_departure < TIMESTAMPTZ '2025-10-02 00:00:00+00'
   AND NOT EXISTS (SELECT 1

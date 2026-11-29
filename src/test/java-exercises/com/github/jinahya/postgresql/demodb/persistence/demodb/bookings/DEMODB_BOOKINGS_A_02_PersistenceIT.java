@@ -62,20 +62,20 @@ class DEMODB_BOOKINGS_A_02_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((Booking) r[0]).getBookRef(),
-                            r -> ((Booking) r[0]).getBookDate(),
-                            r -> ((Booking) r[0]).getTotalAmount(),
-                            r -> ((Number) r[1]).longValue())
+                        r -> ((Booking) r[0]).getBookDate(),
+                        r -> ((Booking) r[0]).getTotalAmount(),
+                        r -> ((Number) r[1]).longValue())
                 .containsExactly(
                         tuple("033CTO", Instant.parse("2025-09-07T01:15:43.363826Z"),
-                              new BigDecimal("87500.00"), 10L),
+                                new BigDecimal("87500.00"), 10L),
                         tuple("1OP3KI", Instant.parse("2025-10-14T22:12:29.76249Z"),
-                              new BigDecimal("114000.00"), 10L),
+                                new BigDecimal("114000.00"), 10L),
                         tuple("25XXZL", Instant.parse("2025-09-08T06:49:23.980094Z"),
-                              new BigDecimal("72500.00"), 10L),
+                                new BigDecimal("72500.00"), 10L),
                         tuple("3WXRTI", Instant.parse("2025-09-11T03:13:41.930626Z"),
-                              new BigDecimal("36725.00"), 10L),
+                                new BigDecimal("36725.00"), 10L),
                         tuple("49Z3NQ", Instant.parse("2025-11-03T11:03:13.2549Z"),
-                              new BigDecimal("86100.00"), 10L));
+                                new BigDecimal("86100.00"), 10L));
     }
 
     @Test
@@ -95,20 +95,20 @@ class DEMODB_BOOKINGS_A_02_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((Booking) r[0]).getBookRef(),
-                            r -> ((Booking) r[0]).getBookDate(),
-                            r -> ((Booking) r[0]).getTotalAmount(),
-                            r -> ((Number) r[1]).longValue())
+                        r -> ((Booking) r[0]).getBookDate(),
+                        r -> ((Booking) r[0]).getTotalAmount(),
+                        r -> ((Number) r[1]).longValue())
                 .containsExactly(
                         tuple("033CTO", Instant.parse("2025-09-07T01:15:43.363826Z"),
-                              new BigDecimal("87500.00"), 10L),
+                                new BigDecimal("87500.00"), 10L),
                         tuple("1OP3KI", Instant.parse("2025-10-14T22:12:29.76249Z"),
-                              new BigDecimal("114000.00"), 10L),
+                                new BigDecimal("114000.00"), 10L),
                         tuple("25XXZL", Instant.parse("2025-09-08T06:49:23.980094Z"),
-                              new BigDecimal("72500.00"), 10L),
+                                new BigDecimal("72500.00"), 10L),
                         tuple("3WXRTI", Instant.parse("2025-09-11T03:13:41.930626Z"),
-                              new BigDecimal("36725.00"), 10L),
+                                new BigDecimal("36725.00"), 10L),
                         tuple("49Z3NQ", Instant.parse("2025-11-03T11:03:13.2549Z"),
-                              new BigDecimal("86100.00"), 10L));
+                                new BigDecimal("86100.00"), 10L));
     }
 
 }

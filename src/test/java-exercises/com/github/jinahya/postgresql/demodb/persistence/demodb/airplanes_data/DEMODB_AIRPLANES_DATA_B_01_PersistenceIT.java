@@ -56,9 +56,9 @@ class DEMODB_AIRPLANES_DATA_B_01_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(AirplaneData::getAirplaneCode,
-                            e -> e.getModelName(Locale.ENGLISH),
-                            AirplaneData::getRange,
-                            AirplaneData::getSpeed)
+                        e -> e.getModelName(Locale.ENGLISH),
+                        AirplaneData::getRange,
+                        AirplaneData::getSpeed)
                 .containsExactly(
                         tuple("32N", "Airbus A320neo", 6500, 830),
                         tuple("339", "Airbus A330-900neo", 13300, 870),
@@ -86,9 +86,9 @@ class DEMODB_AIRPLANES_DATA_B_01_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(AirplaneData::getAirplaneCode,
-                            e -> e.getModelName(Locale.ENGLISH),
-                            AirplaneData::getRange,
-                            AirplaneData::getSpeed)
+                        e -> e.getModelName(Locale.ENGLISH),
+                        AirplaneData::getRange,
+                        AirplaneData::getSpeed)
                 .containsExactly(
                         tuple("32N", "Airbus A320neo", 6500, 830),
                         tuple("339", "Airbus A330-900neo", 13300, 870),

@@ -118,7 +118,7 @@ public final class LocalizedNameUtils {
      * @param names    the names; may be {@code null}, for none.
      * @param language the language of the name.
      * @return the name in {@code language}; {@code null} if there is none, or it is not a JSON
-     *         string.
+     * string.
      * @throws NullPointerException     if {@code language} is {@code null}.
      * @throws IllegalArgumentException if {@code language} does not match
      *                                  {@link #REGEXP_LANGUAGE}.

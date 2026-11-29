@@ -22,7 +22,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedFlight;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedRoute;
-
 import jakarta.persistence.CheckConstraint;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -51,26 +50,26 @@ import jakarta.persistence.UniqueConstraint;
  */
 @Entity
 @Table(name = MappedFlight.TABLE_NAME,
-       uniqueConstraints = {
-               @UniqueConstraint(name = "flights_route_no_scheduled_departure_key",
-                                 columnNames = {MappedFlight.COLUMN_NAME_ROUTE_NO,
-                                         MappedFlight.COLUMN_NAME_SCHEDULED_DEPARTURE})
-       },
-       check = {
-               @CheckConstraint(
-                       name = "flight_actual_check",
-                       constraint = "actual_arrival IS NULL"
-                                    + " OR (actual_departure IS NOT NULL"
-                                    + " AND actual_arrival IS NOT NULL"
-                                    + " AND actual_arrival > actual_departure)"),
-               @CheckConstraint(
-                       name = "flight_scheduled_check",
-                       constraint = "scheduled_arrival > scheduled_departure"),
-               @CheckConstraint(
-                       name = "flight_status_check",
-                       constraint = "status IN ('Scheduled', 'On Time', 'Delayed', 'Boarding',"
-                                    + " 'Departed', 'Arrived', 'Cancelled')")
-       }
+        uniqueConstraints = {
+                @UniqueConstraint(name = "flights_route_no_scheduled_departure_key",
+                        columnNames = {MappedFlight.COLUMN_NAME_ROUTE_NO,
+                                MappedFlight.COLUMN_NAME_SCHEDULED_DEPARTURE})
+        },
+        check = {
+                @CheckConstraint(
+                        name = "flight_actual_check",
+                        constraint = "actual_arrival IS NULL"
+                                + " OR (actual_departure IS NOT NULL"
+                                + " AND actual_arrival IS NOT NULL"
+                                + " AND actual_arrival > actual_departure)"),
+                @CheckConstraint(
+                        name = "flight_scheduled_check",
+                        constraint = "scheduled_arrival > scheduled_departure"),
+                @CheckConstraint(
+                        name = "flight_status_check",
+                        constraint = "status IN ('Scheduled', 'On Time', 'Delayed', 'Boarding',"
+                                + " 'Departed', 'Arrived', 'Cancelled')")
+        }
 )
 public class Flight
         extends MappedFlight {
@@ -88,11 +87,11 @@ public class Flight
      * Returns the route this flight flies, the one valid at its scheduled departure; read-only.
      *
      * @return the route; {@code null} when no route of the flight's route number is valid at its
-     *         scheduled departure, which no foreign key forbids.
+     * scheduled departure, which no foreign key forbids.
      * @implNote The association is optional, so that a flight without a route loads with
-     *         none, and a {@code LEFT JOIN} keeps it; an inner {@code JOIN} on it leaves such a
-     *         flight out. More than one route never matches: the table's exclusion constraint keeps
-     *         the validities of a route number apart.
+     * none, and a {@code LEFT JOIN} keeps it; an inner {@code JOIN} on it leaves such a
+     * flight out. More than one route never matches: the table's exclusion constraint keeps
+     * the validities of a route number apart.
      */
     public Route getRoute() {
         return route;

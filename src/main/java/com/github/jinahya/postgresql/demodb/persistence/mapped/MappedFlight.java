@@ -308,14 +308,14 @@ public abstract class MappedFlight {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "flightId=" + flightId +
-               ",routeNo=" + routeNo +
-               ",status=" + status +
-               ",scheduledDeparture=" + scheduledDeparture +
-               ",scheduledArrival=" + scheduledArrival +
-               ",actualDeparture=" + actualDeparture +
-               ",actualArrival=" + actualArrival +
-               '}';
+                "flightId=" + flightId +
+                ",routeNo=" + routeNo +
+                ",status=" + status +
+                ",scheduledDeparture=" + scheduledDeparture +
+                ",scheduledArrival=" + scheduledArrival +
+                ",actualDeparture=" + actualDeparture +
+                ",actualArrival=" + actualArrival +
+                '}';
     }
 
     /**
@@ -324,10 +324,10 @@ public abstract class MappedFlight {
      * @param obj {@inheritDoc}
      * @return {@inheritDoc}
      * @implSpec Equality is by the natural key, the {@value #ATTRIBUTE_NAME_ROUTE_NO} and
-     *         the {@value #ATTRIBUTE_NAME_SCHEDULED_DEPARTURE}, which the table holds unique; not
-     *         by the {@link Id @Id} attribute, {@value #ATTRIBUTE_NAME_FLIGHT_ID}, an identity
-     *         which a new instance does not have until it is persisted, or, under EclipseLink,
-     *         flushed.
+     * the {@value #ATTRIBUTE_NAME_SCHEDULED_DEPARTURE}, which the table holds unique; not
+     * by the {@link Id @Id} attribute, {@value #ATTRIBUTE_NAME_FLIGHT_ID}, an identity
+     * which a new instance does not have until it is persisted, or, under EclipseLink,
+     * flushed.
      */
     @Override
     public final boolean equals(final Object obj) {
@@ -335,7 +335,7 @@ public abstract class MappedFlight {
             return false;
         }
         return Objects.equals(getRouteNo(), that.getRouteNo())
-               && Objects.equals(getScheduledDeparture(), that.getScheduledDeparture());
+                && Objects.equals(getScheduledDeparture(), that.getScheduledDeparture());
     }
 
     /**
@@ -358,9 +358,9 @@ public abstract class MappedFlight {
      * requires.
      *
      * @return {@code true} if the current value of the {@value #ATTRIBUTE_NAME_SCHEDULED_ARRIVAL}
-     *         attribute is after the current value of the
-     *         {@value #ATTRIBUTE_NAME_SCHEDULED_DEPARTURE} attribute, or either of them is
-     *         {@code null}; {@code false} otherwise.
+     * attribute is after the current value of the
+     * {@value #ATTRIBUTE_NAME_SCHEDULED_DEPARTURE} attribute, or either of them is
+     * {@code null}; {@code false} otherwise.
      */
     @AssertTrue
     protected boolean isScheduledArrivalAfterScheduledDeparture() {
@@ -382,8 +382,8 @@ public abstract class MappedFlight {
      * set and {@code actual_arrival > actual_departure} requires.
      *
      * @return {@code true} if the current value of the {@value #ATTRIBUTE_NAME_ACTUAL_ARRIVAL}
-     *         attribute is after the current value of the {@value #ATTRIBUTE_NAME_ACTUAL_DEPARTURE}
-     *         attribute, or either of them is {@code null}; {@code false} otherwise.
+     * attribute is after the current value of the {@value #ATTRIBUTE_NAME_ACTUAL_DEPARTURE}
+     * attribute, or either of them is {@code null}; {@code false} otherwise.
      */
     @AssertTrue
     protected boolean isActualArrivalAfterActualDeparture() {
@@ -628,7 +628,7 @@ public abstract class MappedFlight {
      * {@value #ATTRIBUTE_NAME_ACTUAL_DEPARTURE} to the {@value #ATTRIBUTE_NAME_ACTUAL_ARRIVAL}.
      *
      * @return the actual block time; {@code null} when either end is {@code null}, as it is until
-     *         the flight has arrived.
+     * the flight has arrived.
      */
     @Transient
     public Duration getActualBlockTime() {
@@ -641,7 +641,7 @@ public abstract class MappedFlight {
      * {@value #ATTRIBUTE_NAME_ACTUAL_DEPARTURE}.
      *
      * @return the departure delay, negative for an early departure; {@code null} when either is
-     *         {@code null}, as the actual one is until the flight has departed.
+     * {@code null}, as the actual one is until the flight has departed.
      */
     @Transient
     public Duration getDepartureDelay() {
@@ -653,7 +653,7 @@ public abstract class MappedFlight {
      * to the {@value #ATTRIBUTE_NAME_ACTUAL_ARRIVAL}.
      *
      * @return the arrival delay, negative for an early arrival; {@code null} when either is
-     *         {@code null}, as the actual one is until the flight has arrived.
+     * {@code null}, as the actual one is until the flight has arrived.
      */
     @Transient
     public Duration getArrivalDelay() {

@@ -64,8 +64,8 @@ class DEMODB_SEGMENTS_B_03_PersistenceIT {
                 .hasSize(48)
                 .allSatisfy(e -> assertThat(e.getFlightId()).isEqualTo(1))
                 .extracting(Segment::getTicketNo,
-                            Segment::getFareConditions,
-                            Segment::getPrice)
+                        Segment::getFareConditions,
+                        Segment::getPrice)
                 .startsWith(
                         tuple("0005432037091", FareConditions.ECONOMY, economy),
                         tuple("0005432099637", FareConditions.ECONOMY, economy),
@@ -100,8 +100,8 @@ class DEMODB_SEGMENTS_B_03_PersistenceIT {
                 .hasSize(48)
                 .allSatisfy(e -> assertThat(e.getFlightId()).isEqualTo(1))
                 .extracting(Segment::getTicketNo,
-                            Segment::getFareConditions,
-                            Segment::getPrice)
+                        Segment::getFareConditions,
+                        Segment::getPrice)
                 .startsWith(
                         tuple("0005432037091", FareConditions.ECONOMY, economy),
                         tuple("0005432099637", FareConditions.ECONOMY, economy),

@@ -56,8 +56,7 @@ ORDER BY a.airport_code
 SELECT a.airport_code, a.airport_name, a.city, COUNT(*) AS departures
 FROM airports a
          JOIN routes r ON r.departure_airport = a.airport_code
-         JOIN flights f ON f.route_no = r.route_no AND r.validity @> f.scheduled_departure
+         JOIN flights f ON f.route_no = r.route_no AND r.validity @ > f.scheduled_departure
 GROUP BY a.airport_code, a.airport_name, a.city
-ORDER BY departures DESC, a.airport_code
-LIMIT 10
+ORDER BY departures DESC, a.airport_code LIMIT 10
 ;

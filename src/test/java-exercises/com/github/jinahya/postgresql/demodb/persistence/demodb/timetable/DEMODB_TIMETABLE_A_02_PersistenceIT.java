@@ -70,9 +70,9 @@ class DEMODB_TIMETABLE_A_02_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((Timetable) r[0]).getFlightId(),
-                            r -> ((Timetable) r[1]).getFlightId(),
-                            r -> ((Timetable) r[1]).getArrivalAirport(),
-                            r -> r[2])
+                        r -> ((Timetable) r[1]).getFlightId(),
+                        r -> ((Timetable) r[1]).getArrivalAirport(),
+                        r -> r[2])
                 .containsExactly(
                         tuple(54, 81, "AER", Duration.parse("PT2H30M")),
                         tuple(131, 168, "LED", Duration.parse("PT3H35M")));
@@ -89,19 +89,19 @@ class DEMODB_TIMETABLE_A_02_PersistenceIT {
             final var arrival = a.get(MappedTimetable_.scheduledArrival);
             final var departure = d.get(MappedTimetable_.scheduledDeparture);
             d.on(cb.equal(d.get(MappedTimetable_.departureAirport),
-                          a.get(MappedTimetable_.arrivalAirport)),
-                 cb.between(departure,
+                            a.get(MappedTimetable_.arrivalAirport)),
+                    cb.between(departure,
                             cb.addDuration(arrival, Duration.ofHours(1L)),
                             cb.addDuration(arrival, Duration.ofHours(4L))));
             final var arrivalLocal = a.get(MappedTimetable_.scheduledArrivalLocal);
             // durationBetween(x, y) is x - y
             cq.select(cb.array(a, d, cb.durationBetween(departure, arrival)))
                     .where(cb.equal(a.get(MappedTimetable_.arrivalAirport), "SVO"),
-                           cb.greaterThanOrEqualTo(arrivalLocal,
-                                                   LocalDateTime.parse("2025-10-01T00:00:00")),
-                           cb.lessThan(arrivalLocal, LocalDateTime.parse("2025-10-02T00:00:00")))
+                            cb.greaterThanOrEqualTo(arrivalLocal,
+                                    LocalDateTime.parse("2025-10-01T00:00:00")),
+                            cb.lessThan(arrivalLocal, LocalDateTime.parse("2025-10-02T00:00:00")))
                     .orderBy(cb.asc(a.get(MappedTimetable_.flightId)),
-                             cb.asc(d.get(MappedTimetable_.flightId)));
+                            cb.asc(d.get(MappedTimetable_.flightId)));
             return em.createQuery(cq)
                     .setMaxResults(10)
                     .getResultList();
@@ -109,9 +109,9 @@ class DEMODB_TIMETABLE_A_02_PersistenceIT {
         list.forEach(r -> log.debug("{}", Arrays.toString(r)));
         assertThat(list)
                 .extracting(r -> ((Timetable) r[0]).getFlightId(),
-                            r -> ((Timetable) r[1]).getFlightId(),
-                            r -> ((Timetable) r[1]).getArrivalAirport(),
-                            r -> r[2])
+                        r -> ((Timetable) r[1]).getFlightId(),
+                        r -> ((Timetable) r[1]).getArrivalAirport(),
+                        r -> r[2])
                 .containsExactly(
                         tuple(54, 81, "AER", Duration.parse("PT2H30M")),
                         tuple(131, 168, "LED", Duration.parse("PT3H35M")));

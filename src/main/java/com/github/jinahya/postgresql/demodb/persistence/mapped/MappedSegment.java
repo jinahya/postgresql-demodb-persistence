@@ -206,10 +206,10 @@ public abstract class MappedSegment {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "id=" + id +
-               ",fareConditions=" + fareConditions +
-               ",price=" + price +
-               '}';
+                "id=" + id +
+                ",fareConditions=" + fareConditions +
+                ",price=" + price +
+                '}';
     }
 
     /**
@@ -264,7 +264,7 @@ public abstract class MappedSegment {
      * Returns the {@value SegmentId#ATTRIBUTE_NAME_TICKET_NO} of the identifier.
      *
      * @return the {@value SegmentId#ATTRIBUTE_NAME_TICKET_NO} of the identifier; {@code null}
-     *         when the identifier is {@code null}.
+     * when the identifier is {@code null}.
      */
     public String getTicketNo() {
         return Optional.ofNullable(getId())
@@ -278,7 +278,7 @@ public abstract class MappedSegment {
      * Returns the {@value SegmentId#ATTRIBUTE_NAME_FLIGHT_ID} of the identifier.
      *
      * @return the {@value SegmentId#ATTRIBUTE_NAME_FLIGHT_ID} of the identifier; {@code null}
-     *         when the identifier is {@code null}.
+     * when the identifier is {@code null}.
      */
     public Integer getFlightId() {
         return Optional.ofNullable(getId())

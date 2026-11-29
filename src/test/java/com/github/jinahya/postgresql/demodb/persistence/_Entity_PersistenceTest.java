@@ -94,8 +94,8 @@ public abstract class _Entity_PersistenceTest<T, U>
      * @param attributeName the attribute name to convert; {@code airportCode}, say.
      * @return the converted name; {@code AIRPORT_CODE} for the example above.
      * @implNote An underscore goes wherever a lower-case letter or a digit is followed by
-     *         an upper-case one, which is the boundary the constants in this project are spelled
-     *         with.
+     * an upper-case one, which is the boundary the constants in this project are spelled
+     * with.
      */
     private static String toUpperSnakeCase(final String attributeName) {
         return attributeName.replaceAll("(?<=[a-z0-9])(?=[A-Z])", "_").toUpperCase(Locale.ROOT);
@@ -122,8 +122,8 @@ public abstract class _Entity_PersistenceTest<T, U>
      *
      * @return an optional of the reference selected; {@code empty} when there is no instance.
      * @apiNote The entity manager is closed when this method returns, so the reference is
-     *         detached; only its identifier is safe to read, for its state may never have been
-     *         loaded.
+     * detached; only its identifier is safe to read, for its state may never have been
+     * loaded.
      */
     Optional<T> selectRandomEntityReference_() {
         return applyEntityManager_(
@@ -160,7 +160,7 @@ public abstract class _Entity_PersistenceTest<T, U>
                 }
                 final var modifiers = field.getModifiers();
                 assertThat(Modifier.isStatic(modifiers) && Modifier.isFinal(modifiers)
-                           && field.getType() == String.class)
+                        && field.getType() == String.class)
                         .as("%s.%s is a static final String", c.getSimpleName(), field.getName())
                         .isTrue();
                 field.setAccessible(true);
@@ -181,12 +181,12 @@ public abstract class _Entity_PersistenceTest<T, U>
      * every such constant names a managed attribute of the type.
      *
      * @implNote The first direction runs from the attribute to the constant, so an
-     *         attribute with no constant is skipped. The second runs from the constant to the
-     *         attribute, so a constant holding a name the provider does not manage the type by --
-     *         one left behind by a renamed field, or one naming an attribute of some other class --
-     *         fails. A path into an embedded attribute is not an attribute name; it is declared as
-     *         an {@code ATTRIBUTE_PATH_*} constant and checked by
-     *         {@link #_Resolvable_ATTRIBUTE_PATH_()}.
+     * attribute with no constant is skipped. The second runs from the constant to the
+     * attribute, so a constant holding a name the provider does not manage the type by --
+     * one left behind by a renamed field, or one naming an attribute of some other class --
+     * fails. A path into an embedded attribute is not an attribute name; it is declared as
+     * an {@code ATTRIBUTE_PATH_*} constant and checked by
+     * {@link #_Resolvable_ATTRIBUTE_PATH_()}.
      */
     @DisplayName("every ATTRIBUTE_NAME_* constant names a managed attribute, and vice versa")
     @Test
@@ -204,14 +204,14 @@ public abstract class _Entity_PersistenceTest<T, U>
             }
             assertThat(constants.get(constantName))
                     .as("%s.%s, for the managed attribute %s", targetClass.getSimpleName(),
-                        constantName, attributeName)
+                            constantName, attributeName)
                     .isEqualTo(attributeName);
         }
         constants.forEach(
                 (constantName, value) -> assertThatCode(() -> managedType.getAttribute(value))
                         .as("%s.%s = \"%s\" names a managed attribute of %s",
-                            targetClass.getSimpleName(), constantName, value,
-                            managedType.getJavaType().getSimpleName())
+                                targetClass.getSimpleName(), constantName, value,
+                                managedType.getJavaType().getSimpleName())
                         .doesNotThrowAnyException());
     }
 
@@ -220,10 +220,10 @@ public abstract class _Entity_PersistenceTest<T, U>
      * path which resolves, segment by segment, from the entity, as a query navigates it.
      *
      * @implNote The path is navigated with a criteria {@link Path}, from a root of the
-     *         entity, not with {@code JinayaManagedTypeUtils.resolveAttributePath}, which reads an
-     *         attribute's type where it is declared: {@code MappedRoute}'s {@code id} is
-     *         of its type variable, an {@link Object} there, while a root of the entity knows the
-     *         id class.
+     * entity, not with {@code JinayaManagedTypeUtils.resolveAttributePath}, which reads an
+     * attribute's type where it is declared: {@code MappedRoute}'s {@code id} is
+     * of its type variable, an {@link Object} there, while a root of the entity knows the
+     * id class.
      */
     @DisplayName("every ATTRIBUTE_PATH_* constant resolves through the metamodel")
     @Test
@@ -240,7 +240,7 @@ public abstract class _Entity_PersistenceTest<T, U>
                         path = path.get(name);
                     }
                 }).as("%s.%s = \"%s\" resolves from %s", targetClass.getSimpleName(), constantName,
-                      attributePath, targetClass.getSimpleName())
+                                attributePath, targetClass.getSimpleName())
                         .doesNotThrowAnyException();
             });
             return null;
@@ -260,8 +260,8 @@ public abstract class _Entity_PersistenceTest<T, U>
      * {@code *_PersistenceIT} does.
      *
      * @implNote The flush is what makes the {@code INSERT} reach the database, against the
-     *         schema generated from the mappings; the transaction is always rolled back, so the row
-     *         never survives the test.
+     * schema generated from the mappings; the transaction is always rolled back, so the row
+     * never survives the test.
      */
     @DisplayName("a new randomized instance is persisted")
     @Test
@@ -288,7 +288,7 @@ public abstract class _Entity_PersistenceTest<T, U>
      * @param entityManager        the entity manager which persisted the instance.
      * @param entityInstance       the persisted instance.
      * @implSpec This class does nothing; a subclass overrides it to assert what its mapping
-     *         does with a new row.
+     * does with a new row.
      */
     protected void randomizedEntityInstancePersisted__(
             final EntityManagerFactory entityManagerFactory,
@@ -304,12 +304,12 @@ public abstract class _Entity_PersistenceTest<T, U>
      * {@link #randomEntityInstanceSelected__(EntityManagerFactory, EntityManager, Object)}.
      *
      * @implNote The selection and the callback both run inside a transaction which is
-     *         rolled back, so the instance handed over is still managed, and nothing the callback
-     *         does survives the test.
+     * rolled back, so the instance handed over is still managed, and nothing the callback
+     * does survives the test.
      * @implSpec Selecting from an empty table is not a failure: the schema is generated
-     *         empty, and every test rolls back, so the query is what is tested, and
-     *         {@link #randomEntityInstanceSelected__(EntityManagerFactory, EntityManager, Object)}
-     *         is invoked only when a row is there.
+     * empty, and every test rolls back, so the query is what is tested, and
+     * {@link #randomEntityInstanceSelected__(EntityManagerFactory, EntityManager, Object)}
+     * is invoked only when a row is there.
      */
     @DisplayName("a random instance is selected")
     @Test
@@ -334,7 +334,7 @@ public abstract class _Entity_PersistenceTest<T, U>
      * @param entityManager        the entity manager which selected the instance.
      * @param entityInstance       the randomly selected instance.
      * @implSpec This class does nothing; a subclass overrides it to assert what its entity
-     *         promises of a row.
+     * promises of a row.
      */
     protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
                                                   final EntityManager entityManager,
@@ -354,7 +354,7 @@ public abstract class _Entity_PersistenceTest<T, U>
         for (Class<?> c = targetClass; c != null; c = c.getSuperclass()) {
             for (final var field : c.getDeclaredFields()) {
                 if ((field.isAnnotationPresent(Id.class) || field.isAnnotationPresent(MapsId.class))
-                    && (field.isAnnotationPresent(ManyToOne.class)
+                        && (field.isAnnotationPresent(ManyToOne.class)
                         || field.isAnnotationPresent(OneToOne.class))) {
                     assumeNotWoven(targetClass);
                     return;
@@ -385,8 +385,8 @@ public abstract class _Entity_PersistenceTest<T, U>
      * reference to its row taken once the instance is detached.
      *
      * @implNote This is the direction a {@link java.util.Set Set} of detached instances
-     *         relies on: {@code equals} runs on the instance, with the reference, which may be a
-     *         proxy, as its argument.
+     * relies on: {@code equals} runs on the instance, with the reference, which may be a
+     * proxy, as its argument.
      */
     @DisplayName("persisted.equals(getReference(persisted))")
     @Test
@@ -401,7 +401,7 @@ public abstract class _Entity_PersistenceTest<T, U>
                     .isTrue();
             assertThat(v.hashCode())
                     .as("persisted.hashCode() == reference.hashCode(); reference: %s",
-                        reference.getClass())
+                            reference.getClass())
                     .isEqualTo(reference.hashCode());
         });
     }
@@ -411,7 +411,7 @@ public abstract class _Entity_PersistenceTest<T, U>
      * taken once the instance is detached, equals the instance.
      *
      * @implNote This is the other direction of {@link #_persist_EqualsReference()}; here
-     *         {@code equals} runs on the reference itself.
+     * {@code equals} runs on the reference itself.
      */
     @DisplayName("getReference(persisted).equals(persisted)")
     @Test
@@ -443,19 +443,19 @@ public abstract class _Entity_PersistenceTest<T, U>
             em.flush();
             assertThat(set)
                     .as("the set, after the flush, of the persisted %s",
-                        targetClass.getSimpleName())
+                            targetClass.getSimpleName())
                     .contains(v);
             em.clear();
             final var merged = em.merge(v);
             assertThat(set)
                     .as("the set, of the %s merged into a cleared context",
-                        targetClass.getSimpleName())
+                            targetClass.getSimpleName())
                     .contains(merged);
             em.clear();
             final var reference = em.getReference(v);
             assertThat(set)
                     .as("the set, of the reference to the %s; reference: %s",
-                        targetClass.getSimpleName(), reference.getClass())
+                            targetClass.getSimpleName(), reference.getClass())
                     .contains(reference);
         });
     }

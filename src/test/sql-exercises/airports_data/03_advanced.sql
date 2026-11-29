@@ -41,15 +41,12 @@
 --  Cleveland    | United States  | BKL, CGF, CLE, HDI                |     4
 --  Dallas       | United States  | ADS, DAL, DFW, RBD                |     4
 -- (10 rows)
-SELECT city ->> 'en'                                        AS city,
-       country ->> 'en'                                     AS country,
-       STRING_AGG(airport_code, ', ' ORDER BY airport_code) AS airports,
-       COUNT(*)                                             AS count
+SELECT city ->> 'en' AS city, country ->> 'en' AS country, STRING_AGG(airport_code, ', ' ORDER BY airport_code) AS airports, COUNT (*) AS count
 FROM airports_data
 GROUP BY city ->> 'en', country ->> 'en'
-HAVING COUNT(*) > 1
+HAVING COUNT (*) > 1
 ORDER BY count DESC, city, country
-LIMIT 10
+    LIMIT 10
 ;
 
 -- ----------------------------------------------------------------------- DEMODB_AIRPORTS_DATA_A_02

@@ -66,21 +66,21 @@ class DEMODB_TIMETABLE_B_01_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Timetable::getFlightId,
-                            Timetable::getRouteNo,
-                            Timetable::getArrivalAirport,
-                            Timetable::getScheduledDepartureLocal,
-                            Timetable::getStatus)
+                        Timetable::getRouteNo,
+                        Timetable::getArrivalAirport,
+                        Timetable::getScheduledDepartureLocal,
+                        Timetable::getStatus)
                 .containsExactly(
                         tuple(11120, "PG0012", "UFA", LocalDateTime.parse("2025-12-01T13:55:00"),
-                              FlightStatus.ON_TIME),
+                                FlightStatus.ON_TIME),
                         tuple(11121, "PG0034", "SVX", LocalDateTime.parse("2025-12-01T14:05:00"),
-                              FlightStatus.ON_TIME),
+                                FlightStatus.ON_TIME),
                         tuple(11132, "PG0177", "AER", LocalDateTime.parse("2025-12-01T15:05:00"),
-                              FlightStatus.ON_TIME),
+                                FlightStatus.ON_TIME),
                         tuple(11211, "PG0018", "KZN", LocalDateTime.parse("2025-12-02T02:05:00"),
-                              FlightStatus.ON_TIME),
+                                FlightStatus.ON_TIME),
                         tuple(11216, "PG0106", "LED", LocalDateTime.parse("2025-12-02T02:40:00"),
-                              FlightStatus.ON_TIME));
+                                FlightStatus.ON_TIME));
     }
 
     @Test
@@ -93,31 +93,31 @@ class DEMODB_TIMETABLE_B_01_PersistenceIT {
             final var scheduledDeparture = t.get(MappedTimetable_.scheduledDeparture);
             cq.select(t)
                     .where(cb.equal(t.get(MappedTimetable_.departureAirport), "SVO"),
-                           cb.greaterThanOrEqualTo(scheduledDeparture, now),
-                           cb.lessThan(scheduledDeparture, now.plus(Duration.ofHours(24L))))
+                            cb.greaterThanOrEqualTo(scheduledDeparture, now),
+                            cb.lessThan(scheduledDeparture, now.plus(Duration.ofHours(24L))))
                     .orderBy(cb.asc(scheduledDeparture),
-                             cb.asc(t.get(MappedTimetable_.flightId)));
+                            cb.asc(t.get(MappedTimetable_.flightId)));
             return em.createQuery(cq)
                     .getResultList();
         });
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Timetable::getFlightId,
-                            Timetable::getRouteNo,
-                            Timetable::getArrivalAirport,
-                            Timetable::getScheduledDepartureLocal,
-                            Timetable::getStatus)
+                        Timetable::getRouteNo,
+                        Timetable::getArrivalAirport,
+                        Timetable::getScheduledDepartureLocal,
+                        Timetable::getStatus)
                 .containsExactly(
                         tuple(11120, "PG0012", "UFA", LocalDateTime.parse("2025-12-01T13:55:00"),
-                              FlightStatus.ON_TIME),
+                                FlightStatus.ON_TIME),
                         tuple(11121, "PG0034", "SVX", LocalDateTime.parse("2025-12-01T14:05:00"),
-                              FlightStatus.ON_TIME),
+                                FlightStatus.ON_TIME),
                         tuple(11132, "PG0177", "AER", LocalDateTime.parse("2025-12-01T15:05:00"),
-                              FlightStatus.ON_TIME),
+                                FlightStatus.ON_TIME),
                         tuple(11211, "PG0018", "KZN", LocalDateTime.parse("2025-12-02T02:05:00"),
-                              FlightStatus.ON_TIME),
+                                FlightStatus.ON_TIME),
                         tuple(11216, "PG0106", "LED", LocalDateTime.parse("2025-12-02T02:40:00"),
-                              FlightStatus.ON_TIME));
+                                FlightStatus.ON_TIME));
     }
 
 }

@@ -51,7 +51,7 @@ class DEMODB_FLIGHTS_I_04_PersistenceIT {
     // the wall clock.
     private static Instant[] today(final EntityManager em) {
         final var from = __Exercises_TestUtils.now(em).truncatedTo(ChronoUnit.DAYS);
-        return new Instant[] {from, from.plus(1L, ChronoUnit.DAYS)};
+        return new Instant[]{from, from.plus(1L, ChronoUnit.DAYS)};
     }
 
     @Test
@@ -76,22 +76,22 @@ class DEMODB_FLIGHTS_I_04_PersistenceIT {
         assertThat(list)
                 .hasSize(170)
                 .extracting(r -> ((Flight) r[0]).getFlightId(),
-                            r -> ((Flight) r[0]).getRouteNo(),
-                            r -> ((Route) r[1]).getDepartureAirport(),
-                            r -> ((Route) r[1]).getArrivalAirport(),
-                            r -> ((Flight) r[0]).getScheduledDeparture(),
-                            r -> ((Flight) r[0]).getStatus())
+                        r -> ((Flight) r[0]).getRouteNo(),
+                        r -> ((Route) r[1]).getDepartureAirport(),
+                        r -> ((Route) r[1]).getArrivalAirport(),
+                        r -> ((Flight) r[0]).getScheduledDeparture(),
+                        r -> ((Flight) r[0]).getStatus())
                 .startsWith(
                         tuple(11048, "PG0098", "DEL", "CCU",
-                              Instant.parse("2025-12-01T00:10:00Z"), FlightStatus.BOARDING),
+                                Instant.parse("2025-12-01T00:10:00Z"), FlightStatus.BOARDING),
                         tuple(11049, "PG0456", "KZN", "UFA",
-                              Instant.parse("2025-12-01T00:15:00Z"), FlightStatus.BOARDING),
+                                Instant.parse("2025-12-01T00:15:00Z"), FlightStatus.BOARDING),
                         tuple(11050, "PG0215", "XIY", "SHA",
-                              Instant.parse("2025-12-01T00:25:00Z"), FlightStatus.BOARDING),
+                                Instant.parse("2025-12-01T00:25:00Z"), FlightStatus.BOARDING),
                         tuple(11051, "PG0356", "XIY", "WUH",
-                              Instant.parse("2025-12-01T00:30:00Z"), FlightStatus.DELAYED),
+                                Instant.parse("2025-12-01T00:30:00Z"), FlightStatus.DELAYED),
                         tuple(11052, "PG0191", "LAX", "LAS",
-                              Instant.parse("2025-12-01T00:35:00Z"), FlightStatus.ON_TIME));
+                                Instant.parse("2025-12-01T00:35:00Z"), FlightStatus.ON_TIME));
     }
 
     @Test
@@ -104,10 +104,10 @@ class DEMODB_FLIGHTS_I_04_PersistenceIT {
             final var r = f.join(Flight_.route);
             cq.select(cb.array(f, r))
                     .where(cb.greaterThanOrEqualTo(f.get(MappedFlight_.scheduledDeparture),
-                                                   today[0]),
-                           cb.lessThan(f.get(MappedFlight_.scheduledDeparture), today[1]))
+                                    today[0]),
+                            cb.lessThan(f.get(MappedFlight_.scheduledDeparture), today[1]))
                     .orderBy(cb.asc(f.get(MappedFlight_.scheduledDeparture)),
-                             cb.asc(f.get(MappedFlight_.flightId)));
+                            cb.asc(f.get(MappedFlight_.flightId)));
             return em.createQuery(cq)
                     .getResultList();
         });
@@ -115,22 +115,22 @@ class DEMODB_FLIGHTS_I_04_PersistenceIT {
         assertThat(list)
                 .hasSize(170)
                 .extracting(r -> ((Flight) r[0]).getFlightId(),
-                            r -> ((Flight) r[0]).getRouteNo(),
-                            r -> ((Route) r[1]).getDepartureAirport(),
-                            r -> ((Route) r[1]).getArrivalAirport(),
-                            r -> ((Flight) r[0]).getScheduledDeparture(),
-                            r -> ((Flight) r[0]).getStatus())
+                        r -> ((Flight) r[0]).getRouteNo(),
+                        r -> ((Route) r[1]).getDepartureAirport(),
+                        r -> ((Route) r[1]).getArrivalAirport(),
+                        r -> ((Flight) r[0]).getScheduledDeparture(),
+                        r -> ((Flight) r[0]).getStatus())
                 .startsWith(
                         tuple(11048, "PG0098", "DEL", "CCU",
-                              Instant.parse("2025-12-01T00:10:00Z"), FlightStatus.BOARDING),
+                                Instant.parse("2025-12-01T00:10:00Z"), FlightStatus.BOARDING),
                         tuple(11049, "PG0456", "KZN", "UFA",
-                              Instant.parse("2025-12-01T00:15:00Z"), FlightStatus.BOARDING),
+                                Instant.parse("2025-12-01T00:15:00Z"), FlightStatus.BOARDING),
                         tuple(11050, "PG0215", "XIY", "SHA",
-                              Instant.parse("2025-12-01T00:25:00Z"), FlightStatus.BOARDING),
+                                Instant.parse("2025-12-01T00:25:00Z"), FlightStatus.BOARDING),
                         tuple(11051, "PG0356", "XIY", "WUH",
-                              Instant.parse("2025-12-01T00:30:00Z"), FlightStatus.DELAYED),
+                                Instant.parse("2025-12-01T00:30:00Z"), FlightStatus.DELAYED),
                         tuple(11052, "PG0191", "LAX", "LAS",
-                              Instant.parse("2025-12-01T00:35:00Z"), FlightStatus.ON_TIME));
+                                Instant.parse("2025-12-01T00:35:00Z"), FlightStatus.ON_TIME));
     }
 
 }

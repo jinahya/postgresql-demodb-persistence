@@ -28,6 +28,6 @@ import org.junit.jupiter.api.DisplayName;
  */
 @DisplayName(
         "DEMODB_TIMETABLE_I_04: the airport pairs whose flights land, by the local clocks, " +
-        "before they take off")
+                "before they take off")
 class DEMODB_TIMETABLE_I_04_PersistenceIT {
 }

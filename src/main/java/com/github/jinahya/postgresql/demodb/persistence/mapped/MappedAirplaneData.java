@@ -168,11 +168,11 @@ public abstract class MappedAirplaneData {
     @Override
     public final String toString() {
         return super.toString() + '{' +
-               "airplaneCode=" + airplaneCode +
-               ",model=" + model +
-               ",range=" + range +
-               ",speed=" + speed +
-               '}';
+                "airplaneCode=" + airplaneCode +
+                ",model=" + model +
+                ",range=" + range +
+                ",speed=" + speed +
+                '}';
     }
 
     /**
@@ -181,7 +181,7 @@ public abstract class MappedAirplaneData {
      * @param obj {@inheritDoc}
      * @return {@inheritDoc}
      * @implSpec Equality is by the {@link Id @Id} attribute,
-     *         {@value #ATTRIBUTE_NAME_AIRPLANE_CODE}, alone.
+     * {@value #ATTRIBUTE_NAME_AIRPLANE_CODE}, alone.
      */
     @Override
     public final boolean equals(final Object obj) {
@@ -196,7 +196,7 @@ public abstract class MappedAirplaneData {
      *
      * @return {@inheritDoc}
      * @implSpec The hash is over the {@link Id @Id} attribute, consistent with
-     *         {@link #equals(Object)}.
+     * {@link #equals(Object)}.
      */
     @Override
     public final int hashCode() {
@@ -265,7 +265,7 @@ public abstract class MappedAirplaneData {
      *
      * @param locale the locale whose {@link Locale#getLanguage() language} names the model.
      * @return the name of the model in the language of {@code locale}; {@code null} if there is
-     *         none.
+     * none.
      * @throws NullPointerException     if {@code locale} is {@code null}.
      * @throws IllegalArgumentException if the language of {@code locale} does not match
      *                                  {@link LocalizedNameUtils#REGEXP_LANGUAGE}.
@@ -285,7 +285,7 @@ public abstract class MappedAirplaneData {
      *                                  {@link LocalizedNameUtils#REGEXP_LANGUAGE}, or {@code name}
      *                                  is blank.
      * @implNote The names are replaced with a new object, not changed in place, so that the
-     *         change is seen as a change of the attribute.
+     * change is seen as a change of the attribute.
      * @see #removeModelName(String)
      */
     public void setModelName(final String language, final String name) {
@@ -317,8 +317,8 @@ public abstract class MappedAirplaneData {
      * @throws IllegalArgumentException if {@code language} does not match
      *                                  {@link LocalizedNameUtils#REGEXP_LANGUAGE}.
      * @implNote The names are replaced with a new object, not changed in place, so that the
-     *         change is seen as a change of the attribute; nothing is replaced when there was no
-     *         name.
+     * change is seen as a change of the attribute; nothing is replaced when there was no
+     * name.
      */
     public String removeModelName(final String language) {
         final var removed = getModelName(language);
@@ -423,8 +423,8 @@ public abstract class MappedAirplaneData {
      * {@value #ATTRIBUTE_NAME_RANGE} divided by the {@value #ATTRIBUTE_NAME_SPEED}.
      *
      * @return the time, in whole seconds, flown at the cruising speed; {@code null} when either the
-     *         {@value #ATTRIBUTE_NAME_RANGE} or the {@value #ATTRIBUTE_NAME_SPEED} is
-     *         {@code null}.
+     * {@value #ATTRIBUTE_NAME_RANGE} or the {@value #ATTRIBUTE_NAME_SPEED} is
+     * {@code null}.
      */
     @Transient
     public Duration getEndurance() {

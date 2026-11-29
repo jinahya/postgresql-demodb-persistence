@@ -61,41 +61,41 @@ class DEMODB_FLIGHTS_B_05_PersistenceIT {
                 .hasSize(20)
                 .allSatisfy(e -> assertThat(e.getStatus()).isEqualTo(FlightStatus.DEPARTED))
                 .extracting(Flight::getFlightId,
-                            Flight::getRouteNo,
-                            Flight::getScheduledDeparture,
-                            Flight::getActualDeparture,
-                            Flight::getScheduledArrival)
+                        Flight::getRouteNo,
+                        Flight::getScheduledDeparture,
+                        Flight::getActualDeparture,
+                        Flight::getScheduledArrival)
                 .startsWith(
                         tuple(10976, "PG0328", Instant.parse("2025-11-30T13:45:00Z"),
-                              Instant.parse("2025-11-30T13:47:41.516904Z"),
-                              Instant.parse("2025-12-01T01:35:00Z")),
+                                Instant.parse("2025-11-30T13:47:41.516904Z"),
+                                Instant.parse("2025-12-01T01:35:00Z")),
                         tuple(10984, "PG0384", Instant.parse("2025-11-30T14:10:00Z"),
-                              Instant.parse("2025-11-30T14:14:54.688712Z"),
-                              Instant.parse("2025-12-01T00:15:00Z")),
+                                Instant.parse("2025-11-30T14:14:54.688712Z"),
+                                Instant.parse("2025-12-01T00:15:00Z")),
                         tuple(10966, "PG0292", Instant.parse("2025-11-30T12:50:00Z"),
-                              Instant.parse("2025-11-30T15:47:11.461764Z"),
-                              Instant.parse("2025-12-01T03:25:00Z")),
+                                Instant.parse("2025-11-30T15:47:11.461764Z"),
+                                Instant.parse("2025-12-01T03:25:00Z")),
                         tuple(11024, "PG0381", Instant.parse("2025-11-30T20:25:00Z"),
-                              Instant.parse("2025-11-30T20:29:50.700992Z"),
-                              Instant.parse("2025-12-01T00:10:00Z")),
+                                Instant.parse("2025-11-30T20:29:50.700992Z"),
+                                Instant.parse("2025-12-01T00:10:00Z")),
                         tuple(11025, "PG0211", Instant.parse("2025-11-30T20:45:00Z"),
-                              Instant.parse("2025-11-30T20:49:46.926534Z"),
-                              Instant.parse("2025-12-01T01:40:00Z")),
+                                Instant.parse("2025-11-30T20:49:46.926534Z"),
+                                Instant.parse("2025-12-01T01:40:00Z")),
                         tuple(11027, "PG0290", Instant.parse("2025-11-30T21:35:00Z"),
-                              Instant.parse("2025-11-30T21:40:56.704528Z"),
-                              Instant.parse("2025-12-01T03:30:00Z")),
+                                Instant.parse("2025-11-30T21:40:56.704528Z"),
+                                Instant.parse("2025-12-01T03:30:00Z")),
                         tuple(11031, "PG0301", Instant.parse("2025-11-30T22:05:00Z"),
-                              Instant.parse("2025-11-30T22:11:44.385829Z"),
-                              Instant.parse("2025-12-01T01:20:00Z")),
+                                Instant.parse("2025-11-30T22:11:44.385829Z"),
+                                Instant.parse("2025-12-01T01:20:00Z")),
                         tuple(11033, "PG0043", Instant.parse("2025-11-30T22:35:00Z"),
-                              Instant.parse("2025-11-30T22:42:45.411075Z"),
-                              Instant.parse("2025-12-01T03:00:00Z")),
+                                Instant.parse("2025-11-30T22:42:45.411075Z"),
+                                Instant.parse("2025-12-01T03:00:00Z")),
                         tuple(11037, "PG0406", Instant.parse("2025-11-30T23:10:00Z"),
-                              Instant.parse("2025-11-30T23:16:07.884398Z"),
-                              Instant.parse("2025-12-01T00:25:00Z")),
+                                Instant.parse("2025-11-30T23:16:07.884398Z"),
+                                Instant.parse("2025-12-01T00:25:00Z")),
                         tuple(11036, "PG0011", Instant.parse("2025-11-30T23:10:00Z"),
-                              Instant.parse("2025-11-30T23:16:44.924251Z"),
-                              Instant.parse("2025-12-01T01:15:00Z")));
+                                Instant.parse("2025-11-30T23:16:44.924251Z"),
+                                Instant.parse("2025-12-01T01:15:00Z")));
     }
 
     @Test
@@ -106,9 +106,9 @@ class DEMODB_FLIGHTS_B_05_PersistenceIT {
             final var f = cq.from(Flight.class);
             cq.select(f)
                     .where(cb.isNotNull(f.get(MappedFlight_.actualDeparture)),
-                           cb.isNull(f.get(MappedFlight_.actualArrival)))
+                            cb.isNull(f.get(MappedFlight_.actualArrival)))
                     .orderBy(cb.asc(f.get(MappedFlight_.actualDeparture)),
-                             cb.asc(f.get(MappedFlight_.flightId)));
+                            cb.asc(f.get(MappedFlight_.flightId)));
             return em.createQuery(cq)
                     .getResultList();
         });
@@ -118,41 +118,41 @@ class DEMODB_FLIGHTS_B_05_PersistenceIT {
                 .hasSize(20)
                 .allSatisfy(e -> assertThat(e.getStatus()).isEqualTo(FlightStatus.DEPARTED))
                 .extracting(Flight::getFlightId,
-                            Flight::getRouteNo,
-                            Flight::getScheduledDeparture,
-                            Flight::getActualDeparture,
-                            Flight::getScheduledArrival)
+                        Flight::getRouteNo,
+                        Flight::getScheduledDeparture,
+                        Flight::getActualDeparture,
+                        Flight::getScheduledArrival)
                 .startsWith(
                         tuple(10976, "PG0328", Instant.parse("2025-11-30T13:45:00Z"),
-                              Instant.parse("2025-11-30T13:47:41.516904Z"),
-                              Instant.parse("2025-12-01T01:35:00Z")),
+                                Instant.parse("2025-11-30T13:47:41.516904Z"),
+                                Instant.parse("2025-12-01T01:35:00Z")),
                         tuple(10984, "PG0384", Instant.parse("2025-11-30T14:10:00Z"),
-                              Instant.parse("2025-11-30T14:14:54.688712Z"),
-                              Instant.parse("2025-12-01T00:15:00Z")),
+                                Instant.parse("2025-11-30T14:14:54.688712Z"),
+                                Instant.parse("2025-12-01T00:15:00Z")),
                         tuple(10966, "PG0292", Instant.parse("2025-11-30T12:50:00Z"),
-                              Instant.parse("2025-11-30T15:47:11.461764Z"),
-                              Instant.parse("2025-12-01T03:25:00Z")),
+                                Instant.parse("2025-11-30T15:47:11.461764Z"),
+                                Instant.parse("2025-12-01T03:25:00Z")),
                         tuple(11024, "PG0381", Instant.parse("2025-11-30T20:25:00Z"),
-                              Instant.parse("2025-11-30T20:29:50.700992Z"),
-                              Instant.parse("2025-12-01T00:10:00Z")),
+                                Instant.parse("2025-11-30T20:29:50.700992Z"),
+                                Instant.parse("2025-12-01T00:10:00Z")),
                         tuple(11025, "PG0211", Instant.parse("2025-11-30T20:45:00Z"),
-                              Instant.parse("2025-11-30T20:49:46.926534Z"),
-                              Instant.parse("2025-12-01T01:40:00Z")),
+                                Instant.parse("2025-11-30T20:49:46.926534Z"),
+                                Instant.parse("2025-12-01T01:40:00Z")),
                         tuple(11027, "PG0290", Instant.parse("2025-11-30T21:35:00Z"),
-                              Instant.parse("2025-11-30T21:40:56.704528Z"),
-                              Instant.parse("2025-12-01T03:30:00Z")),
+                                Instant.parse("2025-11-30T21:40:56.704528Z"),
+                                Instant.parse("2025-12-01T03:30:00Z")),
                         tuple(11031, "PG0301", Instant.parse("2025-11-30T22:05:00Z"),
-                              Instant.parse("2025-11-30T22:11:44.385829Z"),
-                              Instant.parse("2025-12-01T01:20:00Z")),
+                                Instant.parse("2025-11-30T22:11:44.385829Z"),
+                                Instant.parse("2025-12-01T01:20:00Z")),
                         tuple(11033, "PG0043", Instant.parse("2025-11-30T22:35:00Z"),
-                              Instant.parse("2025-11-30T22:42:45.411075Z"),
-                              Instant.parse("2025-12-01T03:00:00Z")),
+                                Instant.parse("2025-11-30T22:42:45.411075Z"),
+                                Instant.parse("2025-12-01T03:00:00Z")),
                         tuple(11037, "PG0406", Instant.parse("2025-11-30T23:10:00Z"),
-                              Instant.parse("2025-11-30T23:16:07.884398Z"),
-                              Instant.parse("2025-12-01T00:25:00Z")),
+                                Instant.parse("2025-11-30T23:16:07.884398Z"),
+                                Instant.parse("2025-12-01T00:25:00Z")),
                         tuple(11036, "PG0011", Instant.parse("2025-11-30T23:10:00Z"),
-                              Instant.parse("2025-11-30T23:16:44.924251Z"),
-                              Instant.parse("2025-12-01T01:15:00Z")));
+                                Instant.parse("2025-11-30T23:16:44.924251Z"),
+                                Instant.parse("2025-12-01T01:15:00Z")));
     }
 
 }

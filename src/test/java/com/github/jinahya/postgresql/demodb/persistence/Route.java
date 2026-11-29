@@ -21,7 +21,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
  */
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedRoute;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
@@ -74,7 +73,7 @@ public class Route
      * @param arrivalAirportData   a value for the arrivalAirportData.
      * @param airplaneData         a value for the airplaneData.
      * @return a new instance of {@code id}, {@code departureAirportData},
-     *         {@code arrivalAirportData} and {@code airplaneData}.
+     * {@code arrivalAirportData} and {@code airplaneData}.
      */
     public static Route of(final RouteId id, final AirportData departureAirportData,
                            final AirportData arrivalAirportData, final AirplaneData airplaneData) {
@@ -115,8 +114,8 @@ public class Route
      * @param departureAirportData new value for the departureAirportData; {@code null} clears the
      *                             code too.
      * @apiNote This method is package-private;
-     *         {@link #of(RouteId, AirportData, AirportData, AirplaneData)} sets the
-     *         departureAirportData from outside the package.
+     * {@link #of(RouteId, AirportData, AirportData, AirplaneData)} sets the
+     * departureAirportData from outside the package.
      */
     void setDepartureAirportData(final AirportData departureAirportData) {
         this.departureAirportData = departureAirportData;
@@ -147,8 +146,8 @@ public class Route
      * @param arrivalAirportData new value for the arrivalAirportData; {@code null} clears the code
      *                           too.
      * @apiNote This method is package-private;
-     *         {@link #of(RouteId, AirportData, AirportData, AirplaneData)} sets the
-     *         arrivalAirportData from outside the package.
+     * {@link #of(RouteId, AirportData, AirportData, AirplaneData)} sets the
+     * arrivalAirportData from outside the package.
      */
     void setArrivalAirportData(final AirportData arrivalAirportData) {
         this.arrivalAirportData = arrivalAirportData;
@@ -177,8 +176,8 @@ public class Route
      *
      * @param airplaneData new value for the airplaneData; {@code null} clears the code too.
      * @apiNote This method is package-private;
-     *         {@link #of(RouteId, AirportData, AirportData, AirplaneData)} sets the airplaneData
-     *         from outside the package.
+     * {@link #of(RouteId, AirportData, AirportData, AirplaneData)} sets the airplaneData
+     * from outside the package.
      */
     void setAirplaneData(final AirplaneData airplaneData) {
         this.airplaneData = airplaneData;
@@ -192,18 +191,18 @@ public class Route
     // ---------------------------------------------------------------------------------------------
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = COLUMN_NAME_DEPARTURE_AIRPORT, nullable = false, insertable = true,
-                updatable = false)
+            updatable = false)
     private AirportData departureAirportData;
 
     // ---------------------------------------------------------------------------------------------
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = COLUMN_NAME_ARRIVAL_AIRPORT, nullable = false, insertable = true,
-                updatable = false)
+            updatable = false)
     private AirportData arrivalAirportData;
 
     // ---------------------------------------------------------------------------------------------
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = COLUMN_NAME_AIRPLANE_CODE, nullable = false, insertable = true,
-                updatable = false)
+            updatable = false)
     private AirplaneData airplaneData;
 }

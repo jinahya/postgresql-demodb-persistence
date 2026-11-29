@@ -60,9 +60,9 @@ public interface __Object_Test<T> {
      *
      * @param type the class to check.
      * @return {@code true} when the {@code type}, or one of its superclasses, implements
-     *         {@value #ECLIPSELINK_PERSISTENCE_WEAVED}; {@code false} otherwise.
+     * {@value #ECLIPSELINK_PERSISTENCE_WEAVED}; {@code false} otherwise.
      * @implNote The interface is matched by its name, so this compiles, and answers
-     *         {@code false}, without EclipseLink on the class path.
+     * {@code false}, without EclipseLink on the class path.
      */
     static boolean isWovenByEclipseLink(final Class<?> type) {
         for (Class<?> c = type; c != null; c = c.getSuperclass()) {
@@ -159,15 +159,15 @@ public interface __Object_Test<T> {
             final var reader = descriptor.getReadMethod();
             final var writer = descriptor.getWriteMethod();
             if (reader == null || writer == null
-                || reader.isAnnotationPresent(Transient.class)
-                || writer.isAnnotationPresent(Transient.class)) {
+                    || reader.isAnnotationPresent(Transient.class)
+                    || writer.isAnnotationPresent(Transient.class)) {
                 continue;
             }
             reader.setAccessible(true);
             writer.setAccessible(true);
             assertThatCode(() -> writer.invoke(instance, reader.invoke(instance)))
                     .as("%s.%s(%s())", targetClass.getSimpleName(), writer.getName(),
-                        reader.getName())
+                            reader.getName())
                     .doesNotThrowAnyException();
         }
     }

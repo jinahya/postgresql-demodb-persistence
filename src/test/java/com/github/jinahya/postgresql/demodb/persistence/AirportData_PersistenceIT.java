@@ -49,11 +49,11 @@ class AirportData_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param entityInstance {@inheritDoc}
+     * @param entityInstance       {@inheritDoc}
      * @implNote The city and the country, each renamed in a language they have, are written
-     *         with the rename, and read back with it by the server and by a new find; the
-     *         coordinates, written as a point, are read back as they were, by the server and by a
-     *         new find.
+     * with the rename, and read back with it by the server and by a new find; the
+     * coordinates, written as a point, are read back as they were, by the server and by a
+     * new find.
      */
     @Override
     protected void randomizedEntityInstancePersisted__(
@@ -66,12 +66,12 @@ class AirportData_PersistenceIT
         entityManager.flush();
         final var names = (Object[]) entityManager.createNativeQuery(
                         "SELECT city->>'en', city->>'ru', country->>'en', country->>'ru'"
-                        + " FROM airports_data WHERE airport_code = ?1")
+                                + " FROM airports_data WHERE airport_code = ?1")
                 .setParameter(1, entityInstance.getAirportCode())
                 .getSingleResult();
         assertThat(names).as("names of %s, as the server reads them", entityInstance)
                 .containsExactly("city renamed", entityInstance.getCityName(ru),
-                                 "country renamed", entityInstance.getCountryName(ru));
+                        "country renamed", entityInstance.getCountryName(ru));
         final var cityRu = entityInstance.getCityName(ru);
         final var countryRu = entityInstance.getCountryName(ru);
         final var coordinates = entityInstance.getCoordinates();
@@ -81,7 +81,7 @@ class AirportData_PersistenceIT
                 .getSingleResult();
         log.info("coordinates: {}, text: {}", coordinates, text);
         assertThat(new PointAttributeConverter()
-                           .convertToEntityAttribute(text))
+                .convertToEntityAttribute(text))
                 .as("coordinates of %s, as the server reads them", entityInstance)
                 .isEqualTo(coordinates);
         entityManager.clear();
@@ -105,9 +105,9 @@ class AirportData_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param entityInstance {@inheritDoc}
+     * @param entityInstance       {@inheritDoc}
      * @implNote The names are JSON, the coordinates a point, and the time zone a zone the
-     *         JDK knows.
+     * JDK knows.
      */
     @Override
     protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,

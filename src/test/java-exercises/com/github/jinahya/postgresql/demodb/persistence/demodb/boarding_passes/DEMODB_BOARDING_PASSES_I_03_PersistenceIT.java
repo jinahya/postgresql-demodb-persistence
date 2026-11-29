@@ -28,6 +28,6 @@ import org.junit.jupiter.api.DisplayName;
  */
 @DisplayName(
         "DEMODB_BOARDING_PASSES_I_03: how long before departure the passengers of the first day " +
-        "boarded")
+                "boarded")
 class DEMODB_BOARDING_PASSES_I_03_PersistenceIT {
 }

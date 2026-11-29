@@ -61,9 +61,9 @@ class DEMODB_ROUTES_B_04_PersistenceIT {
         assertThat(list)
                 .hasSize(80)
                 .extracting(Route::getRouteNo,
-                            Route::getDepartureAirport,
-                            Route::getArrivalAirport,
-                            Route::getDuration)
+                        Route::getDepartureAirport,
+                        Route::getArrivalAirport,
+                        Route::getDuration)
                 .startsWith(
                         tuple("PG0129", "SCL", "BOM", Duration.parse("PT19H55M")),
                         tuple("PG0130", "BOM", "SCL", Duration.parse("PT19H55M")),
@@ -87,8 +87,8 @@ class DEMODB_ROUTES_B_04_PersistenceIT {
             cq.select(r)
                     .where(cb.greaterThan(r.get(MappedRoute_.duration), Duration.ofHours(10L)))
                     .orderBy(cb.desc(r.get(MappedRoute_.duration)),
-                             cb.asc(id.get(RouteId_.routeNo)),
-                             cb.asc(id.get(RouteId_.validity)));
+                            cb.asc(id.get(RouteId_.routeNo)),
+                            cb.asc(id.get(RouteId_.validity)));
             return em.createQuery(cq)
                     .getResultList();
         });
@@ -97,9 +97,9 @@ class DEMODB_ROUTES_B_04_PersistenceIT {
         assertThat(list)
                 .hasSize(80)
                 .extracting(Route::getRouteNo,
-                            Route::getDepartureAirport,
-                            Route::getArrivalAirport,
-                            Route::getDuration)
+                        Route::getDepartureAirport,
+                        Route::getArrivalAirport,
+                        Route::getDuration)
                 .startsWith(
                         tuple("PG0129", "SCL", "BOM", Duration.parse("PT19H55M")),
                         tuple("PG0130", "BOM", "SCL", Duration.parse("PT19H55M")),

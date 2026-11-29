@@ -28,6 +28,6 @@ import org.junit.jupiter.api.DisplayName;
  */
 @DisplayName(
         "DEMODB_SEGMENTS_A_02: how many segments of the first day were sold in fare conditions " +
-        "the airplane has not")
+                "the airplane has not")
 class DEMODB_SEGMENTS_A_02_PersistenceIT {
 }

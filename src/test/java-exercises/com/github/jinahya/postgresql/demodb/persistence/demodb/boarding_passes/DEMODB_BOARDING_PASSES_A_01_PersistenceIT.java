@@ -28,6 +28,6 @@ import org.junit.jupiter.api.DisplayName;
  */
 @DisplayName(
         "DEMODB_BOARDING_PASSES_A_01: the passengers of the first day seated in other fare " +
-        "conditions than they paid")
+                "conditions than they paid")
 class DEMODB_BOARDING_PASSES_A_01_PersistenceIT {
 }

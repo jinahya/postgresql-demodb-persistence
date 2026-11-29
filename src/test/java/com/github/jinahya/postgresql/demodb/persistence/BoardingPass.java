@@ -22,7 +22,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedBoardingPass;
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedSegment;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
@@ -77,14 +76,14 @@ import jakarta.persistence.UniqueConstraint;
 )
 @Entity
 @Table(name = MappedBoardingPass.TABLE_NAME,
-       uniqueConstraints = {
-               @UniqueConstraint(name = "boarding_passes_flight_id_boarding_no_key",
-                                 columnNames = {MappedBoardingPass.COLUMN_NAME_FLIGHT_ID,
-                                         MappedBoardingPass.COLUMN_NAME_BOARDING_NO}),
-               @UniqueConstraint(name = "boarding_passes_flight_id_seat_no_key",
-                                 columnNames = {MappedBoardingPass.COLUMN_NAME_FLIGHT_ID,
-                                         MappedBoardingPass.COLUMN_NAME_SEAT_NO})
-       }
+        uniqueConstraints = {
+                @UniqueConstraint(name = "boarding_passes_flight_id_boarding_no_key",
+                        columnNames = {MappedBoardingPass.COLUMN_NAME_FLIGHT_ID,
+                                MappedBoardingPass.COLUMN_NAME_BOARDING_NO}),
+                @UniqueConstraint(name = "boarding_passes_flight_id_seat_no_key",
+                        columnNames = {MappedBoardingPass.COLUMN_NAME_FLIGHT_ID,
+                                MappedBoardingPass.COLUMN_NAME_SEAT_NO})
+        }
 )
 public class BoardingPass
         extends MappedBoardingPass {
@@ -125,16 +124,16 @@ public class BoardingPass
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumns({
             @JoinColumn(name = COLUMN_NAME_TICKET_NO,
-                        referencedColumnName = MappedSegment.COLUMN_NAME_TICKET_NO,
-                        nullable = false,
-                        insertable = false,
-                        updatable = false
+                    referencedColumnName = MappedSegment.COLUMN_NAME_TICKET_NO,
+                    nullable = false,
+                    insertable = false,
+                    updatable = false
             ),
             @JoinColumn(name = COLUMN_NAME_FLIGHT_ID,
-                        referencedColumnName = MappedSegment.COLUMN_NAME_FLIGHT_ID,
-                        nullable = false,
-                        insertable = false,
-                        updatable = false
+                    referencedColumnName = MappedSegment.COLUMN_NAME_FLIGHT_ID,
+                    nullable = false,
+                    insertable = false,
+                    updatable = false
             )
     })
     private Segment segment;

@@ -63,8 +63,7 @@ SELECT route_no,
 FROM flights
 WHERE status = 'Arrived'
 GROUP BY route_no
-ORDER BY delay_minutes DESC, route_no
-LIMIT 10
+ORDER BY delay_minutes DESC, route_no LIMIT 10
 ;
 
 -- ----------------------------------------------------------------------------- DEMODB_FLIGHTS_I_03
@@ -95,9 +94,10 @@ WHERE actual_departure > scheduled_departure + INTERVAL '1 hour'
 -- ... 170 rows in all.
 SELECT f.flight_id, f.route_no, r.departure_airport, r.arrival_airport, f.scheduled_departure, f.status
 FROM flights f
-         JOIN routes r ON r.route_no = f.route_no AND r.validity @> f.scheduled_departure
+         JOIN routes r ON r.route_no = f.route_no AND r.validity @ > f.scheduled_departure
 WHERE f.scheduled_departure >= DATE_TRUNC('day', bookings.now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'
-  AND f.scheduled_departure < (DATE_TRUNC('day', bookings.now() AT TIME ZONE 'UTC') + INTERVAL '1 day') AT TIME ZONE 'UTC'
+    AND f.scheduled_departure <
+        (DATE_TRUNC('day', bookings.now() AT TIME ZONE 'UTC') + INTERVAL '1 day') AT TIME ZONE 'UTC'
 ORDER BY f.scheduled_departure, f.flight_id
 ;
 

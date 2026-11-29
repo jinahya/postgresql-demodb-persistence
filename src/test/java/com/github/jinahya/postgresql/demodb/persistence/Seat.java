@@ -21,7 +21,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
  */
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedSeat;
-
 import jakarta.persistence.CheckConstraint;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -39,11 +38,11 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = MappedSeat.TABLE_NAME,
-       check = {
-               @CheckConstraint(
-                       name = "seat_fare_conditions_check",
-                       constraint = "fare_conditions IN ('Economy', 'Comfort', 'Business')")
-       }
+        check = {
+                @CheckConstraint(
+                        name = "seat_fare_conditions_check",
+                        constraint = "fare_conditions IN ('Economy', 'Comfort', 'Business')")
+        }
 )
 public class Seat
         extends MappedSeat {
@@ -87,6 +86,6 @@ public class Seat
     // ---------------------------------------------------------------------------------------------
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = COLUMN_NAME_AIRPLANE_CODE, nullable = false, insertable = false,
-                updatable = false)
+            updatable = false)
     private AirplaneData airplaneData;
 }

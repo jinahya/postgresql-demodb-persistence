@@ -65,15 +65,15 @@ class DEMODB_TIMETABLE_B_02_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Timetable::getFlightId,
-                            Timetable::getDepartureAirport,
-                            Timetable::getArrivalAirport,
-                            Timetable::getScheduledDeparture,
-                            Timetable::getScheduledDepartureLocal,
-                            Timetable::getScheduledArrivalLocal)
+                        Timetable::getDepartureAirport,
+                        Timetable::getArrivalAirport,
+                        Timetable::getScheduledDeparture,
+                        Timetable::getScheduledDepartureLocal,
+                        Timetable::getScheduledArrivalLocal)
                 .containsExactly(
                         tuple(1, "SVO", "HEL", Instant.parse("2025-10-01T00:00:00Z"),
-                              LocalDateTime.parse("2025-10-01T03:00:00"),
-                              LocalDateTime.parse("2025-10-01T04:40:00")));
+                                LocalDateTime.parse("2025-10-01T03:00:00"),
+                                LocalDateTime.parse("2025-10-01T04:40:00")));
     }
 
     @Test
@@ -85,9 +85,9 @@ class DEMODB_TIMETABLE_B_02_PersistenceIT {
             final var scheduledDeparture = t.get(MappedTimetable_.scheduledDeparture);
             cq.select(t)
                     .where(cb.equal(t.get(MappedTimetable_.routeNo), "PG0078"),
-                           cb.greaterThanOrEqualTo(scheduledDeparture,
-                                                   Instant.parse("2025-10-01T00:00:00Z")),
-                           cb.lessThan(scheduledDeparture, Instant.parse("2025-10-02T00:00:00Z")))
+                            cb.greaterThanOrEqualTo(scheduledDeparture,
+                                    Instant.parse("2025-10-01T00:00:00Z")),
+                            cb.lessThan(scheduledDeparture, Instant.parse("2025-10-02T00:00:00Z")))
                     .orderBy(cb.asc(scheduledDeparture));
             return em.createQuery(cq)
                     .getResultList();
@@ -95,15 +95,15 @@ class DEMODB_TIMETABLE_B_02_PersistenceIT {
         list.forEach(e -> log.debug("{}", e));
         assertThat(list)
                 .extracting(Timetable::getFlightId,
-                            Timetable::getDepartureAirport,
-                            Timetable::getArrivalAirport,
-                            Timetable::getScheduledDeparture,
-                            Timetable::getScheduledDepartureLocal,
-                            Timetable::getScheduledArrivalLocal)
+                        Timetable::getDepartureAirport,
+                        Timetable::getArrivalAirport,
+                        Timetable::getScheduledDeparture,
+                        Timetable::getScheduledDepartureLocal,
+                        Timetable::getScheduledArrivalLocal)
                 .containsExactly(
                         tuple(1, "SVO", "HEL", Instant.parse("2025-10-01T00:00:00Z"),
-                              LocalDateTime.parse("2025-10-01T03:00:00"),
-                              LocalDateTime.parse("2025-10-01T04:40:00")));
+                                LocalDateTime.parse("2025-10-01T03:00:00"),
+                                LocalDateTime.parse("2025-10-01T04:40:00")));
     }
 
 }

@@ -60,10 +60,10 @@ class Timetable_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param instance {@inheritDoc}
+     * @param instance             {@inheritDoc}
      * @implNote The local departure is the departure in the airport's zone, which the view
-     *         computes; and the four read-only associations resolve, each to the row of the code
-     *         the view carries.
+     * computes; and the four read-only associations resolve, each to the row of the code
+     * the view carries.
      */
     @Override
     protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,

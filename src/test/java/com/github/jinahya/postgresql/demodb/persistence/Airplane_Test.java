@@ -22,7 +22,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedAirplane;
 import lombok.extern.slf4j.Slf4j;
-
 import nl.jqno.equalsverifier.Warning;
 import nl.jqno.equalsverifier.api.SingleTypeEqualsVerifierApi;
 import org.junit.jupiter.api.Disabled;
@@ -59,13 +58,13 @@ class Airplane_Test
      * {@inheritDoc}
      *
      * @implNote {@link Airplane#equals(Object) equals} compares only the {@code @Id},
-     *         because every other attribute is mutable state.
+     * because every other attribute is mutable state.
      */
     @Override
     public SingleTypeEqualsVerifierApi<Airplane> equals_verifier_() {
         return super.equals_verifier_()
                 .suppress(Warning.SURROGATE_KEY,
-                          Warning.IDENTICAL_COPY_FOR_VERSIONED_ENTITY,
-                          Warning.STRICT_HASHCODE);
+                        Warning.IDENTICAL_COPY_FOR_VERSIONED_ENTITY,
+                        Warning.STRICT_HASHCODE);
     }
 }

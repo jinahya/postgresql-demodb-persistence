@@ -21,7 +21,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
  */
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedTicket;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
@@ -47,16 +46,16 @@ import java.util.Optional;
  */
 @Entity
 @Table(name = MappedTicket.TABLE_NAME,
-       uniqueConstraints = {
-               @UniqueConstraint(
-                       name = "tickets_book_ref_passenger_id_outbound_key",
-                       columnNames = {
-                               MappedTicket.COLUMN_NAME_BOOK_REF,
-                               MappedTicket.COLUMN_NAME_PASSENGER_ID,
-                               MappedTicket.COLUMN_NAME_OUTBOUND
-                       }
-               )
-       }
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "tickets_book_ref_passenger_id_outbound_key",
+                        columnNames = {
+                                MappedTicket.COLUMN_NAME_BOOK_REF,
+                                MappedTicket.COLUMN_NAME_PASSENGER_ID,
+                                MappedTicket.COLUMN_NAME_OUTBOUND
+                        }
+                )
+        }
 )
 public class Ticket
         extends MappedTicket {
@@ -93,7 +92,7 @@ public class Ticket
      *
      * @param ticketNo {@inheritDoc}
      * @implNote Widened to {@code public}: the identifier is assigned, not generated, so
-     *         whoever creates an instance sets it.
+     * whoever creates an instance sets it.
      */
     @Override
     public void setTicketNo(final String ticketNo) {
@@ -118,18 +117,18 @@ public class Ticket
      *
      * @param booking new value for the booking; {@code null} clears the reference too.
      * @apiNote This method is package-private; {@link #of(Booking, String)} sets the booking
-     *         from outside the package.
+     * from outside the package.
      */
     void setBooking(final Booking booking) {
         this.booking = booking;
         setBookRef(Optional.ofNullable(booking)
-                           .map(Booking::getBookRef)
-                           .orElse(null));
+                .map(Booking::getBookRef)
+                .orElse(null));
     }
 
     // ---------------------------------------------------------------------------------------------
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = COLUMN_NAME_BOOK_REF, nullable = false, insertable = true,
-                updatable = false)
+            updatable = false)
     private Booking booking;
 }

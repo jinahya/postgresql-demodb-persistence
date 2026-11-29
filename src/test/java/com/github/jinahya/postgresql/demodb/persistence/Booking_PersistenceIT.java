@@ -46,7 +46,7 @@ class Booking_PersistenceIT
      *
      * @param entityManagerFactory {@inheritDoc}
      * @param entityManager        {@inheritDoc}
-     * @param instance {@inheritDoc}
+     * @param instance             {@inheritDoc}
      * @implNote The date is there, and the amount is not negative.
      */
     @Override

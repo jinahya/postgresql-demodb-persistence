@@ -40,8 +40,7 @@ SELECT seat_no, COUNT(*) AS boarded
 FROM boarding_passes
 WHERE boarding_no IS NOT NULL
 GROUP BY seat_no
-ORDER BY boarded DESC, seat_no
-LIMIT 5
+ORDER BY boarded DESC, seat_no LIMIT 5
 ;
 
 -- --------------------------------------------------------------------- DEMODB_BOARDING_PASSES_I_02
@@ -93,6 +92,5 @@ FROM boarding_passes bp
 WHERE f.status = 'Arrived'
 GROUP BY bp.flight_id
 HAVING COUNT(*) > COUNT(bp.boarding_no)
-ORDER BY not_boarded DESC, bp.flight_id
-LIMIT 5
+ORDER BY not_boarded DESC, bp.flight_id LIMIT 5
 ;

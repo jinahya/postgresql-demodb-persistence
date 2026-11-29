@@ -21,7 +21,6 @@ package com.github.jinahya.postgresql.demodb.persistence;
  */
 
 import com.github.jinahya.postgresql.demodb.persistence.mapped.MappedBooking;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
@@ -63,7 +62,7 @@ public class Booking
      *
      * @param bookRef {@inheritDoc}
      * @implNote Widened to {@code public}: the identifier is assigned, not generated, so
-     *         whoever creates an instance sets it.
+     * whoever creates an instance sets it.
      */
     @Override
     public void setBookRef(final String bookRef) {

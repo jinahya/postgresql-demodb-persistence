@@ -55,9 +55,10 @@ FROM airplanes
 -- no rows: the view copies the three.
 SELECT v.airplane_code, v.model, d.model ->> 'en' AS en
 FROM airplanes v
-         JOIN airplanes_data d
-              ON d.airplane_code = v.airplane_code
-WHERE v.model IS DISTINCT FROM d.model ->> 'en'
-   OR v.range <> d.range
-   OR v.speed <> d.speed
+    JOIN airplanes_data d
+ON d.airplane_code = v.airplane_code
+WHERE v.model IS DISTINCT
+FROM d.model ->> 'en'
+    OR v.range <> d.range
+    OR v.speed <> d.speed
 ;

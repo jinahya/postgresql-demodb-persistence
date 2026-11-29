@@ -42,10 +42,9 @@ SELECT s.ticket_no,
                   ', ' ORDER BY f.scheduled_departure) AS itinerary
 FROM segments s
          JOIN flights f ON f.flight_id = s.flight_id
-         JOIN routes r ON r.route_no = f.route_no AND r.validity @> f.scheduled_departure
+         JOIN routes r ON r.route_no = f.route_no AND r.validity @ > f.scheduled_departure
 GROUP BY s.ticket_no
-ORDER BY segments DESC, s.ticket_no
-LIMIT 5
+ORDER BY segments DESC, s.ticket_no LIMIT 5
 ;
 
 -- ------------------------------------------------------------------------------ DEMODB_SCHEMA_A_02
@@ -66,15 +65,14 @@ LIMIT 5
 SELECT country, airport_code, departures
 FROM (SELECT a.country,
              a.airport_code,
-             COUNT(*)                                                             AS departures,
+             COUNT(*) AS departures,
              ROW_NUMBER()
-             OVER (PARTITION BY a.country ORDER BY COUNT(*) DESC, a.airport_code) AS rank
+                         OVER (PARTITION BY a.country ORDER BY COUNT(*) DESC, a.airport_code) AS rank
       FROM timetable t
                JOIN airports a ON a.airport_code = t.departure_airport
       GROUP BY a.country, a.airport_code) x
 WHERE rank = 1
-ORDER BY departures DESC, country
-LIMIT 10
+ORDER BY departures DESC, country LIMIT 10
 ;
 
 -- ------------------------------------------------------------------------------ DEMODB_SCHEMA_A_03
@@ -113,16 +111,15 @@ SELECT airport,
        COUNT(*)                           AS connections,
        MIN(layover)                       AS shortest,
        DATE_TRUNC('minute', AVG(layover)) AS average
-FROM (SELECT r.departure_airport                                     AS airport,
+FROM (SELECT r.departure_airport AS                           airport,
              f.scheduled_departure - LAG(f.scheduled_arrival) OVER w AS layover
       FROM segments s
                JOIN flights f ON f.flight_id = s.flight_id
-               JOIN routes r ON r.route_no = f.route_no AND r.validity @> f.scheduled_departure
+               JOIN routes r ON r.route_no = f.route_no AND r.validity @ > f.scheduled_departure
       WINDOW w AS (PARTITION BY s.ticket_no ORDER BY f.scheduled_departure)) c
 WHERE layover IS NOT NULL
 GROUP BY airport
-ORDER BY connections DESC, airport
-LIMIT 5
+ORDER BY connections DESC, airport LIMIT 5
 ;
 
 -- ------------------------------------------------------------------------------ DEMODB_SCHEMA_A_05
@@ -131,15 +128,13 @@ LIMIT 5
 -- -----------+-------------
 --          0 |           0
 -- (1 row)
-SELECT COUNT(*) FILTER (WHERE departure_airport <> previous_airport)  AS elsewhere,
-       COUNT(*) FILTER (WHERE scheduled_departure < previous_arrival) AS overlapping
+SELECT COUNT(*) FILTER (WHERE departure_airport <> previous_airport)  AS elsewhere, COUNT(*) FILTER (WHERE scheduled_departure < previous_arrival) AS overlapping
 FROM (SELECT r.departure_airport,
              f.scheduled_departure,
-             LAG(r.arrival_airport) OVER w   AS previous_airport,
-             LAG(f.scheduled_arrival) OVER w AS previous_arrival
+             LAG(r.arrival_airport) OVER w   AS previous_airport, LAG(f.scheduled_arrival) OVER w AS previous_arrival
       FROM segments s
                JOIN flights f ON f.flight_id = s.flight_id
-               JOIN routes r ON r.route_no = f.route_no AND r.validity @> f.scheduled_departure
+               JOIN routes r ON r.route_no = f.route_no AND r.validity @ > f.scheduled_departure
       WINDOW w AS (PARTITION BY s.ticket_no ORDER BY f.scheduled_departure, f.flight_id)) c
 ;
 
