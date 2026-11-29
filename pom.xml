@@ -4,7 +4,7 @@
 
   <parent>
     <groupId>io.github.jinahya</groupId>
-    <artifactId>jakarta-persistence-applied-parent</artifactId>
+    <artifactId>jakarta-persistence-applied-book-projects</artifactId>
     <version>0.0.1-SNAPSHOT</version>
   </parent>
 
@@ -71,7 +71,7 @@
   </ciManagement>
 
   <properties>
-    <!-- the rest, the versions included, is jakarta-persistence-applied-parent's -->
+    <!-- the rest, the versions included, is jakarta-persistence-applied-book-projects's -->
     <!-- https://central.sonatype.com/artifact/org.jooq/jooq-postgres-extensions/versions -->
     <version.org.jooq>3.21.9</version.org.jooq>
     <!-- the session's bookings.lang, which bookings.lang() returns and the views read their names in; -->
@@ -408,7 +408,7 @@
           </excludes>
         </configuration>
       </plugin>
-      <plugin><!-- the executions are jakarta-persistence-applied-parent's -->
+      <plugin><!-- the executions are jakarta-persistence-applied-book-projects's -->
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
       </plugin>
@@ -505,7 +505,7 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-failsafe-plugin</artifactId>
-            <!-- the configuration is jakarta-persistence-applied-parent's -->
+            <!-- the configuration is jakarta-persistence-applied-book-projects's -->
             <executions>
               <execution>
                 <goals>
